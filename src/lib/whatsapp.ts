@@ -44,3 +44,48 @@ export function whatsappHref(input: WhatsAppMessageInput = {}): string | null {
 export function whatsappHrefOrFallback(input: WhatsAppMessageInput = {}, fallback = "#enquiry"): string {
   return whatsappHref(input) ?? fallback;
 }
+
+export type EnquiryHandoffInput = {
+  name?: string;
+  mobile?: string;
+  packageName?: string;
+  destination?: string;
+  batch?: string;
+  occupancy?: string;
+  travellers?: string;
+  requirements?: string;
+  sourcePage?: string;
+};
+
+/** Keeps a free-text answer on one line so the message stays readable. */
+function oneLine(value: string | undefined): string {
+  return (value ?? "").replace(/\s+/g, " ").trim();
+}
+
+/**
+ * The whole enquiry, prefilled into the traveller's own WhatsApp.
+ *
+ * This is the hand-off used by the enquiry form: the traveller taps Send, so
+ * the message arrives as an ordinary WhatsApp chat from them. No Cloud API, no
+ * business verification and no per-message cost — and because they opened the
+ * conversation, we can reply freely rather than through an approved template.
+ */
+export function buildEnquiryWhatsAppMessage(input: EnquiryHandoffInput = {}): string {
+  const rows: [string, string][] = [
+    ["Name", oneLine(input.name)],
+    ["Mobile", oneLine(input.mobile)],
+    ["Trip", oneLine(input.packageName)],
+    ["Destination", oneLine(input.destination)],
+    ["Batch", oneLine(input.batch)],
+    ["Travellers", oneLine(input.travellers)],
+    ["Occupancy", oneLine(input.occupancy)],
+    ["Requirements", oneLine(input.requirements)],
+    ["Page", oneLine(input.sourcePage)],
+  ];
+
+  const body = rows
+    .filter(([, value]) => value.length > 0)
+    .map(([label, value]) => `${label}: ${value}`);
+
+  return ["New enquiry from the IndiaOnTrip website", "", ...body].join("\n");
+}

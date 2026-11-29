@@ -82,7 +82,47 @@ Upstash if the app is scaled horizontally.
 
 ## WhatsApp lead alerts
 
-Every submitted enquiry is sent to the business WhatsApp number as a message:
+There are two routes, and they run together.
+
+### Route 1 — WhatsApp hand-off (free, no Meta account, on by default)
+
+Set `NEXT_PUBLIC_WHATSAPP_NUMBER` and submitting the enquiry form opens the
+traveller's own WhatsApp with the whole enquiry already written out. They press
+Send and it arrives as a normal chat from them.
+
+```
+New enquiry from the IndiaOnTrip website
+
+Name: Rahul Sharma
+Mobile: +91 9876543210
+Trip: Winter Spiti Valley Group Trip
+Destination: Spiti Valley
+Batch: 12 Dec 2026
+Travellers: 4
+Occupancy: Triple Sharing
+Requirements: Need a pickup from Delhi
+Page: /spiti-valley/winter-spiti-valley-group-trip
+```
+
+Why this is worth having even once Route 2 works:
+
+- No Meta approval, no payment method, no business verification, no per-message cost
+- The traveller opens the conversation, so you can reply freely for 24 hours
+  without an approved template — the reverse of a business-initiated message
+- You get their real WhatsApp number, not just a form field
+
+The cost is that it depends on them pressing Send. `/api/leads` is still called
+on every submit, so an enquiry that is abandoned at that step is not lost — it
+reaches whatever server-side channel is configured below. The success panel also
+keeps a button to the same link, because a popup blocker can refuse the
+automatic open.
+
+Empty fields are dropped and newlines in free text are collapsed, so the message
+stays one field per line.
+
+### Route 2 — Cloud API alert (automatic, needs Meta approval)
+
+Every submitted enquiry is also sent server-side to the business WhatsApp number:
 
 ```
 *New IndiaOnTrip enquiry*
@@ -122,10 +162,32 @@ once the volume justifies it.
 If no key arrives within a couple of minutes, CallMeBot asks you to retry after
 24 hours.
 
-### Option 2 — Meta WhatsApp Cloud API (official, free, recommended)
+### Option 2 — Meta WhatsApp Cloud API (official; approval and a card required)
 
-Meta's free test number sends to up to **5 verified recipients**, which is all an
-owner alert needs. No payment method, no monthly fee.
+Meta's test number sends to up to **5 verified recipients**, which is all an owner
+alert needs.
+
+**It is not free to set up, despite what most third-party guides claim.** Before
+a single message is *delivered* (the API will happily accept and then drop them),
+the account needs all three of:
+
+1. A complete business profile — **Legal Name, Country and Website**
+   (Meta Business Suite → Settings → Business Info)
+2. A **payment method** on the WhatsApp Business Account — without one, every
+   business-initiated message fails with `141006`
+3. **Business verification** — document review, takes days
+
+Until then sends fail with `131031 Business Account locked`. Diagnose with:
+
+```bash
+set -a && . ./.env.local && set +a
+curl -s "https://graph.facebook.com/v26.0/$WHATSAPP_PHONE_NUMBER_ID?fields=health_status" \
+  -H "Authorization: Bearer $WHATSAPP_CLOUD_TOKEN" | python3 -m json.tool
+```
+
+That names the blocking entity and error for each of business, WABA, number and
+app — far more useful than the generic error on the send itself. Per-message cost
+afterwards is small (utility templates to India are a fraction of a rupee).
 
 **A. Create the app and get the test number**
 

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useEffect, useId, useMemo, useState } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
 import Icon, { type IconName } from "@/components/ui/Icon";
+import Select, { type SelectItem } from "@/components/ui/Select";
 import {
   countryCodes,
   enquiryDefaults,
@@ -18,6 +19,7 @@ import type { Lead, LeadResponse } from "@/types/lead";
 import { shortDestination } from "@/lib/format";
 import { track } from "@/lib/track";
 import {
+  buildEnquiryWhatsAppMessage,
   buildWhatsAppMessage,
   WHATSAPP_NUMBER,
   whatsappEnabled as envWhatsappEnabled,
@@ -78,6 +80,30 @@ const variantStyles: Record<
 const INPUT_CLASS =
   "h-[50px] w-full rounded-btn border-[1.5px] border-field bg-white px-3.5 text-[15px] text-body outline-none transition-[border-color,box-shadow] focus:border-primary focus:shadow-ring aria-invalid:border-danger";
 
+/* Dropdown option lists, shaped once at module level because none of them
+   depend on props. `Select` renders the open list itself, so these replace the
+   <option> / <optgroup> markup the browser used to draw in its own styling. */
+
+const countryCodeOptions: SelectItem[] = countryCodes.map((option) => ({
+  value: option.value,
+  label: option.label,
+}));
+
+const packageOptions: SelectItem[] = packageOptionGroups.map((group) => ({
+  label: group.label,
+  options: group.options.map((option) => ({ value: option, label: option })),
+}));
+
+const travellerCountOptions: SelectItem[] = travellerCounts.map((option) => ({
+  value: option,
+  label: option === "1" ? "1 traveller" : `${option} travellers`,
+}));
+
+const occupancySelectOptions: SelectItem[] = occupancyOptions.map((option) => ({
+  value: option,
+  label: option,
+}));
+
 export default function EnquiryForm({
   variant = "inline",
   destination,
@@ -101,6 +127,8 @@ export default function EnquiryForm({
   const [status, setStatus] = useState<Status>("idle");
   const [leadId, setLeadId] = useState<string | null>(null);
   const [demoLead, setDemoLead] = useState<Lead | null>(null);
+  /** wa.me link holding the submitted enquiry, for the traveller to send. */
+  const [handoffHref, setHandoffHref] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   /**
    * The outcome panel sits above the fields, so bring it into view — otherwise
@@ -153,6 +181,12 @@ export default function EnquiryForm({
       setValue("travellerCount", travellerCount);
   }, [travellerCount, setValue]);
 
+  /** Batch labels passed down by the trip page, shaped for the dropdown. */
+  const batchSelectOptions = useMemo<SelectItem[]>(
+    () => (batchOptions ?? []).map((option) => ({ value: option, label: option })),
+    [batchOptions],
+  );
+
   const errorCount = Object.keys(errors).length;
   const loading = status === "loading";
 
@@ -204,6 +238,29 @@ export default function EnquiryForm({
         )}`
       : undefined;
 
+  /**
+   * The enquiry prefilled into the traveller's own WhatsApp. Null when no
+   * business number is configured, in which case the form keeps its original
+   * API-only behaviour.
+   */
+  function enquiryHandoffHref(values: EnquiryValues): string | null {
+    if (!whatsappEnabled || !WHATSAPP_NUMBER) return null;
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      buildEnquiryWhatsAppMessage({
+        name: values.fullName,
+        mobile: `${values.countryCode} ${values.mobile}`,
+        packageName: values.packageName,
+        destination: destination ?? values.destination,
+        batch: values.departureBatch,
+        occupancy: values.occupancy,
+        travellers: values.travellerCount,
+        requirements: values.requirements,
+        sourcePage: sourcePage ?? values.sourcePage,
+      }),
+    )}`;
+  }
+
   async function onSubmit(values: EnquiryValues) {
     setStatus("loading");
     setServerError(null);
@@ -213,6 +270,14 @@ export default function EnquiryForm({
       package_name: values.packageName,
     });
 
+    const handoff = enquiryHandoffHref(values);
+
+    /**
+     * The API call still runs: it is the record of the enquiry, and the only
+     * copy we keep if the traveller never taps Send in WhatsApp. A failure here
+     * must not stop the hand-off, so the response is read but never thrown on.
+     */
+    let payload: LeadResponse | null = null;
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
@@ -224,45 +289,62 @@ export default function EnquiryForm({
         }),
       });
 
-      const payload = (await response.json()) as LeadResponse;
-
-      if ("ok" in payload && payload.ok) {
-        setLeadId(payload.lead_id);
-        setStatus("success");
-        revealStatus();
-        track("enquiry_submit_success", {
-          source_page: sourcePage,
-          variant,
-          package_name: values.packageName,
-          lead_id: payload.lead_id,
-        });
-        return;
-      }
-
-      if ("demo" in payload && payload.demo) {
-        setDemoLead(payload.lead);
-        setStatus("demo");
-        revealStatus();
-        return;
-      }
-
-      setServerError("error" in payload ? payload.error : null);
-      setStatus("error");
-      revealStatus();
-      track("enquiry_submit_error", {
-        source_page: sourcePage,
-        variant,
-        package_name: values.packageName,
-      });
+      payload = (await response.json()) as LeadResponse;
     } catch {
-      setStatus("error");
+      payload = null;
+    }
+
+    /** Narrowed to the success member so `lead_id` is reachable. */
+    const sent = payload !== null && payload.ok ? payload : null;
+    if (sent) setLeadId(sent.lead_id);
+
+    if (handoff) {
+      setHandoffHref(handoff);
+      setStatus("success");
       revealStatus();
-      track("enquiry_submit_error", {
+      track("enquiry_submit_success", {
         source_page: sourcePage,
         variant,
         package_name: values.packageName,
+        lead_id: sent ? sent.lead_id : null,
       });
+
+      /**
+       * Opening after an await can be refused by a popup blocker, so the
+       * success panel always shows the same link as a button the traveller can
+       * press themselves.
+       */
+      window.open(handoff, "_blank", "noopener,noreferrer");
+      return;
     }
+
+    if (sent) {
+      setStatus("success");
+      revealStatus();
+      track("enquiry_submit_success", {
+        source_page: sourcePage,
+        variant,
+        package_name: values.packageName,
+        lead_id: sent.lead_id,
+      });
+      return;
+    }
+
+    if (payload !== null && "demo" in payload && payload.demo) {
+      setDemoLead(payload.lead);
+      setStatus("demo");
+      revealStatus();
+      return;
+    }
+
+    setServerError(payload !== null && "error" in payload ? payload.error : null);
+    setStatus("error");
+    revealStatus();
+    track("enquiry_submit_error", {
+      source_page: sourcePage,
+      variant,
+      package_name: values.packageName,
+    });
   }
 
   return (
@@ -297,6 +379,7 @@ export default function EnquiryForm({
             leadId={leadId}
             phone={`${countryCodeValue} ${mobileValue}`}
             packageName={waPackage}
+            handoffHref={handoffHref}
           />
         ) : null}
 
@@ -392,20 +475,23 @@ export default function EnquiryForm({
             errorId={errorId("mobile")}
           >
             <div className="flex gap-2">
-              <SelectShell className="w-[112px] shrink-0">
-                <select
-                  id={fieldId("countryCode")}
-                  aria-label="Country code"
-                  className={clsx(INPUT_CLASS, "pr-9")}
-                  {...register("countryCode")}
-                >
-                  {countryCodes.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </SelectShell>
+              <Controller
+                control={control}
+                name="countryCode"
+                render={({ field }) => (
+                  <Select
+                    id={fieldId("countryCode")}
+                    aria-label="Country code"
+                    className="w-[112px] shrink-0"
+                    options={countryCodeOptions}
+                    hidePlaceholderOption
+                    value={field.value ?? ""}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    invalid={Boolean(errors.countryCode)}
+                  />
+                )}
+              />
               <input
                 id={fieldId("mobile")}
                 type="tel"
@@ -428,28 +514,24 @@ export default function EnquiryForm({
             error={errors.packageName?.message}
             errorId={errorId("packageName")}
           >
-            <SelectShell>
-              <select
-                id={fieldId("packageName")}
-                className={clsx(INPUT_CLASS, "pr-9")}
-                aria-invalid={errors.packageName ? true : undefined}
-                aria-describedby={
-                  errors.packageName ? errorId("packageName") : undefined
-                }
-                {...register("packageName")}
-              >
-                <option value="">Select a trip</option>
-                {packageOptionGroups.map((group) => (
-                  <optgroup key={group.label} label={group.label}>
-                    {group.options.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </SelectShell>
+            <Controller
+              control={control}
+              name="packageName"
+              render={({ field }) => (
+                <Select
+                  id={fieldId("packageName")}
+                  options={packageOptions}
+                  placeholder="Select a trip"
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  invalid={Boolean(errors.packageName)}
+                  aria-describedby={
+                    errors.packageName ? errorId("packageName") : undefined
+                  }
+                />
+              )}
+            />
           </Field>
 
           <Field
@@ -459,20 +541,20 @@ export default function EnquiryForm({
             optional
           >
             {batchOptions && batchOptions.length > 0 ? (
-              <SelectShell>
-                <select
-                  id={fieldId("departureBatch")}
-                  className={clsx(INPUT_CLASS, "pr-9")}
-                  {...register("departureBatch")}
-                >
-                  <option value="">Not decided yet</option>
-                  {batchOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </SelectShell>
+              <Controller
+                control={control}
+                name="departureBatch"
+                render={({ field }) => (
+                  <Select
+                    id={fieldId("departureBatch")}
+                    options={batchSelectOptions}
+                    placeholder="Not decided yet"
+                    value={field.value ?? ""}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                  />
+                )}
+              />
             ) : (
               <input
                 id={fieldId("departureBatch")}
@@ -490,20 +572,20 @@ export default function EnquiryForm({
             htmlFor={fieldId("travellerCount")}
             optional
           >
-            <SelectShell>
-              <select
-                id={fieldId("travellerCount")}
-                className={clsx(INPUT_CLASS, "pr-9")}
-                {...register("travellerCount")}
-              >
-                <option value="">Select</option>
-                {travellerCounts.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </SelectShell>
+            <Controller
+              control={control}
+              name="travellerCount"
+              render={({ field }) => (
+                <Select
+                  id={fieldId("travellerCount")}
+                  options={travellerCountOptions}
+                  placeholder="Select"
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                />
+              )}
+            />
           </Field>
 
           <Field
@@ -512,20 +594,20 @@ export default function EnquiryForm({
             htmlFor={fieldId("occupancy")}
             optional
           >
-            <SelectShell>
-              <select
-                id={fieldId("occupancy")}
-                className={clsx(INPUT_CLASS, "pr-9")}
-                {...register("occupancy")}
-              >
-                <option value="">No preference</option>
-                {occupancyOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </SelectShell>
+            <Controller
+              control={control}
+              name="occupancy"
+              render={({ field }) => (
+                <Select
+                  id={fieldId("occupancy")}
+                  options={occupancySelectOptions}
+                  placeholder="No preference"
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                />
+              )}
+            />
           </Field>
 
           <div className="col-span-full">
@@ -718,36 +800,57 @@ function FieldError({ id, message }: { id: string; message: string }) {
   );
 }
 
-/** Adds the chevron back to selects, which have appearance:none globally. */
-function SelectShell({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={clsx("relative", className)}>
-      {children}
-      <Icon
-        name="down"
-        size={16}
-        strokeWidth={2}
-        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-primary"
-      />
-    </div>
-  );
-}
-
 function SuccessPanel({
   leadId,
   phone,
   packageName,
+  handoffHref,
 }: {
   leadId: string | null;
   phone: string;
   packageName?: string;
+  /** Present when the enquiry is handed to the traveller's own WhatsApp. */
+  handoffHref?: string | null;
 }) {
+  /**
+   * With a hand-off the enquiry is not finished until the traveller presses
+   * Send in WhatsApp, so the panel asks for that rather than claiming the
+   * message is already with us.
+   */
+  if (handoffHref) {
+    return (
+      <div
+        role="status"
+        className="mt-5 rounded-btn border border-success/35 bg-[#EEF8F2] p-4"
+      >
+        <p className="flex items-start gap-2 text-[15px] font-bold text-success">
+          <Icon name="checkcircle" size={19} className="mt-0.5 shrink-0" />
+          One last step — press Send in WhatsApp.
+        </p>
+        <p className="mt-2 pl-7 text-[14px] leading-[1.6] text-body">
+          WhatsApp should have opened with your enquiry already written out. If
+          it did not, use the button below.
+        </p>
+
+        <a
+          href={handoffHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-btn bg-success font-sans text-[15px] font-bold text-white transition-opacity hover:opacity-90"
+        >
+          <Icon name="chat" size={18} strokeWidth={2} />
+          Open WhatsApp and send
+        </a>
+
+        <p className="mt-2.5 text-center text-[12.5px] leading-[1.6] text-muted">
+          We also have your number {phone}
+          {packageName ? ` and your interest in ${packageName}` : ""}, so our
+          team can reach you either way.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div
       role="status"

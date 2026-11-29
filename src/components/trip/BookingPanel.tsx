@@ -1,7 +1,9 @@
 "use client";
 
+import { useMemo } from "react";
 import clsx from "clsx";
 import Icon from "@/components/ui/Icon";
+import Select, { type SelectItem } from "@/components/ui/Select";
 import { formatPrice } from "@/lib/format";
 import { track } from "@/lib/track";
 import { batchLabel, findBatch, priceLabel } from "@/lib/trip";
@@ -30,6 +32,22 @@ export default function BookingPanel({
   uid,
 }: BookingPanelProps) {
   const batch = findBatch(trip, batchId);
+
+  /**
+   * Status rides along as the dropdown's muted hint instead of being appended
+   * to the label, so a sold-out departure reads as one disabled row.
+   */
+  const batchSelectOptions = useMemo<SelectItem[]>(
+    () =>
+      trip.batches.map((option) => ({
+        value: option.id,
+        label: batchLabel(option),
+        hint: option.status,
+        disabled: option.status === "Sold Out",
+      })),
+    [trip.batches],
+  );
+
   const price = priceLabel(trip, batchId, occupancy);
   const oldPrice = trip.pricing.oldPrice === null ? "₹[Old Price]" : formatPrice(trip.pricing.oldPrice);
 
@@ -65,28 +83,14 @@ export default function BookingPanel({
         <label htmlFor={`${uid}-batch`} className="mb-1.5 block text-[13px] font-bold text-white">
           Departure batch
         </label>
-        <div className="relative">
-          <select
-            id={`${uid}-batch`}
-            value={batchId ?? ""}
-            onChange={(event) => onBatchChange(event.target.value || null)}
-            className="h-[50px] w-full rounded-btn border-[1.5px] border-white/25 bg-white px-3.5 pr-9 text-[14.5px] font-semibold text-deep outline-none transition-colors focus:border-yellow"
-          >
-            <option value="">Select a departure</option>
-            {trip.batches.map((option) => (
-              <option key={option.id} value={option.id} disabled={option.status === "Sold Out"}>
-                {batchLabel(option)}
-                {option.status === "Sold Out" ? " — Sold Out" : ` — ${option.status}`}
-              </option>
-            ))}
-          </select>
-          <Icon
-            name="down"
-            size={16}
-            strokeWidth={2}
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-primary"
-          />
-        </div>
+        <Select
+          id={`${uid}-batch`}
+          tone="deep"
+          options={batchSelectOptions}
+          placeholder="Select a departure"
+          value={batchId ?? ""}
+          onChange={(value) => onBatchChange(value || null)}
+        />
       </div>
 
       {/* Occupancy */}

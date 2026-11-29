@@ -70,7 +70,7 @@ export default function Header() {
 
       <header className="sticky top-0 z-50 border-b border-line bg-white shadow-nav">
         <div className="container-page flex h-[76px] items-center justify-between gap-6">
-          <Logo />
+          <Logo priority showTagline={false} height={58} />
 
           <nav aria-label="Main" className="hidden items-center gap-1 b960:flex">
             {navLinks.map((link) => {

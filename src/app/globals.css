@@ -46,7 +46,9 @@
     cursor: not-allowed;
   }
 
-  /* Native select arrows are replaced by an inline chevron where needed. */
+  /* Dropdowns use the themed `ui/Select` combobox rather than a native
+     <select>, whose option list the OS draws in its own styling. This reset
+     only matters if a native select is ever reintroduced. */
   select {
     appearance: none;
     -webkit-appearance: none;

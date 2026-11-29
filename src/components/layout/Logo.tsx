@@ -1,56 +1,70 @@
+import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 import { site } from "@/data/site";
 
 /**
- * Stand-in brand mark, drawn inline so the nav stays crisp at every density.
- * The final artwork belongs in /public/logo.svg — swap this for an <Image>
- * once it is supplied.
+ * The supplied brand lockup: the India mark with the "India on trip" wordmark.
+ *
+ * Two variants ship from the same artwork — `/logo.svg` carries the blue
+ * wordmark for white surfaces, `/logo-dark.svg` the white-and-yellow wordmark
+ * for the Deep Blue footer and utility bar. Both are vector, so they stay
+ * crisp at any density; `next/image` serves `.svg` sources untouched.
+ *
+ * The intrinsic size below is the artwork's own aspect ratio (1.891:1). Height
+ * is set in CSS and the width follows, so changing `height` is all it takes to
+ * resize the lockup.
  */
+
+const ART = {
+  light: { src: "/logo.svg", width: 632, height: 334 },
+  dark: { src: "/logo-dark.svg", width: 670, height: 354 },
+} as const;
+
 export default function Logo({
   tone = "light",
   showTagline = true,
+  /** Rendered height of the lockup in pixels. */
+  height = 54,
+  /** Preloads the artwork — set on the header lockup only. */
+  priority = false,
   className,
 }: {
   tone?: "light" | "dark";
   showTagline?: boolean;
+  height?: number;
+  priority?: boolean;
   className?: string;
 }) {
   const dark = tone === "dark";
+  const art = dark ? ART.dark : ART.light;
 
-  // No aria-label on the link: the visible brand name and tagline are its
-  // accessible name. Overriding it with shorter text makes the two disagree.
+  // The wordmark is inside the artwork, so the image alt carries the brand
+  // name and the link needs no aria-label of its own.
   return (
-    <Link href="/" className={clsx("inline-flex items-center gap-3", className)}>
-      <span
-        className={clsx(
-          "grid h-11 w-11 shrink-0 place-items-center rounded-[12px]",
-          dark ? "bg-white/12" : "bg-primary",
-        )}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 44 44" width="30" height="30" fill="none" focusable="false">
-          <circle cx="31" cy="14" r="4.6" fill="#FFD400" />
-          <path d="M6 33 17 17.5l6.6 9.7 3.6-5.2L37 33z" fill="#FFFFFF" fillOpacity="0.96" />
-          <path d="M17 17.5l4.3 6.3-2.4.8-2-1.3-2 1.5-2.1-1z" fill="#EAF1FB" />
-        </svg>
-      </span>
-
-      <span className="flex flex-col leading-none">
+    <Link
+      href="/"
+      className={clsx("inline-flex flex-col items-start gap-1", className)}
+    >
+      <Image
+        src={art.src}
+        alt={site.name}
+        width={art.width}
+        height={art.height}
+        priority={priority}
+        style={{ height, width: "auto" }}
+        className="block"
+      />
+      {showTagline ? (
         <span
           className={clsx(
-            "font-display text-[21px] font-extrabold tracking-[-0.02em]",
-            dark ? "text-white" : "text-primary",
+            "text-[11.5px] font-medium leading-none",
+            dark ? "text-white/70" : "text-muted",
           )}
         >
-          {site.name}
+          {site.tagline}
         </span>
-        {showTagline ? (
-          <span className={clsx("mt-1 text-[11.5px] font-medium", dark ? "text-white/70" : "text-muted")}>
-            {site.tagline}
-          </span>
-        ) : null}
-      </span>
+      ) : null}
     </Link>
   );
 }
