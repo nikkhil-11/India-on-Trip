@@ -1,13 +1,14 @@
 import type { Trip } from "@/types/trip";
 import { AVAILABLE_TRIP_SLUGS } from "../trip-slugs";
 import { winterSpitiValleyGroupTrip } from "./winter-spiti-valley-group-trip";
+import { winterSpitiValleyPrivateTrip } from "./winter-spiti-valley-private-trip";
 
 /**
  * Every published itinerary. Adding a trip is two lines: import the data file
  * and list it here, then add its slug to `AVAILABLE_TRIP_SLUGS` so package
  * cards start linking to it. `generateStaticParams` picks it up automatically.
  */
-export const trips: Trip[] = [winterSpitiValleyGroupTrip];
+export const trips: Trip[] = [winterSpitiValleyGroupTrip, winterSpitiValleyPrivateTrip];
 
 export const tripsBySlug: Record<string, Trip> = Object.fromEntries(
   trips.map((trip) => [trip.slug, trip]),

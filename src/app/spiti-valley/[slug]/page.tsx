@@ -9,6 +9,7 @@ import { IncludedStrip, QuickFacts } from "@/components/trip/sections/QuickFacts
 import OverviewSection from "@/components/trip/sections/OverviewSection";
 import ItinerarySection from "@/components/trip/sections/ItinerarySection";
 import BatchesSection from "@/components/trip/sections/BatchesSection";
+import PrivateRates from "@/components/trip/sections/PrivateRates";
 import {
   CancellationPolicy,
   FaqSection,
@@ -128,12 +129,12 @@ export default async function TripPage({ params }: PageProps<"/spiti-valley/[slu
             <InlineBookingPanel />
             <IncludedStrip items={trip.includedStrip} />
 
-            <SectionTabs />
+            <SectionTabs batchesLabel={trip.privateRates ? "Pricing" : undefined} />
 
             <OverviewSection trip={trip} />
             <ItinerarySection trip={trip} />
             <InclusionsSection trip={trip} />
-            <BatchesSection />
+            {trip.privateRates ? <PrivateRates trip={trip} /> : <BatchesSection />}
             <PackingSection trip={trip} />
             <RouteResponsible trip={trip} />
             <CancellationPolicy trip={trip} />

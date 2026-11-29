@@ -76,6 +76,21 @@ export type Trip = {
   batchMonths: string[];
   batches: TripBatch[];
 
+  /**
+   * Set on trips sold privately rather than as fixed departures. The traveller
+   * picks the dates and the rate depends on group size and pickup city, not on
+   * occupancy — so `batches` is empty and the page shows this table where the
+   * departure calendar would otherwise sit.
+   */
+  privateRates?: {
+    /** One line describing what the rates are quoted on. */
+    basis: string;
+    tables: { origin: string; vehicle: string; rows: { size: string; price: number | null }[] }[];
+    /** What to do above the largest listed group size. */
+    larger: string;
+    note?: string;
+  } | null;
+
   packing: { title: string; icon: IconName; items: string[] }[];
   responsible: { icon: IconName; text: string }[];
   cancellationPolicy: { rows: { period: string; refund: string }[]; link: string };

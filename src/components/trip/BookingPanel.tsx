@@ -34,6 +34,14 @@ export default function BookingPanel({
   const batch = findBatch(trip, batchId);
 
   /**
+   * A privately-sold trip has no fixed departures and one sharing basis, so
+   * both controls would be empty or single-valued. Derived from the data
+   * rather than flagged, so they can never disagree with it.
+   */
+  const hasBatches = trip.batches.length > 0;
+  const hasOccupancyChoice = trip.pricing.occupancy.length > 1;
+
+  /**
    * Status rides along as the dropdown's muted hint instead of being appended
    * to the label, so a sold-out departure reads as one disabled row.
    */
@@ -49,7 +57,8 @@ export default function BookingPanel({
   );
 
   const price = priceLabel(trip, batchId, occupancy);
-  const oldPrice = trip.pricing.oldPrice === null ? "₹[Old Price]" : formatPrice(trip.pricing.oldPrice);
+  /** Only shown when there is a genuine was-price to strike through. */
+  const oldPrice = trip.pricing.oldPrice === null ? null : formatPrice(trip.pricing.oldPrice);
 
   const waHref = whatsappHrefOrFallback(
     {
@@ -69,7 +78,9 @@ export default function BookingPanel({
       <p className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-white/65">Starting from</p>
       <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         <span className="font-display text-[32px] font-extrabold leading-none text-white">{price}</span>
-        <span className="text-[14px] text-white/60 line-through">{oldPrice}</span>
+        {oldPrice ? (
+          <span className="text-[14px] text-white/60 line-through">{oldPrice}</span>
+        ) : null}
       </p>
       <p className="mt-1 text-[13px] text-white/70">per person</p>
 
@@ -79,6 +90,7 @@ export default function BookingPanel({
       </p>
 
       {/* Departure batch */}
+      {hasBatches ? (
       <div className="mt-6">
         <label htmlFor={`${uid}-batch`} className="mb-1.5 block text-[13px] font-bold text-white">
           Departure batch
@@ -92,8 +104,10 @@ export default function BookingPanel({
           onChange={(value) => onBatchChange(value || null)}
         />
       </div>
+      ) : null}
 
       {/* Occupancy */}
+      {hasOccupancyChoice ? (
       <fieldset className="mt-5">
         <legend className="mb-1.5 text-[13px] font-bold text-white">Occupancy</legend>
         <div className="flex gap-1 rounded-btn bg-white/12 p-1">
@@ -122,11 +136,16 @@ export default function BookingPanel({
           })}
         </div>
       </fieldset>
+      ) : null}
 
       {/* Selected departure */}
       <div className="mt-5 rounded-btn border border-white/18 bg-white/8 p-3.5">
-        <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-white/60">Selected departure</p>
-        {batch ? (
+        <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-white/60">
+          {hasBatches ? "Selected departure" : "Dates"}
+        </p>
+        {!hasBatches ? (
+          <p className="mt-1.5 text-[14px] font-semibold text-white">You choose — tell us your dates</p>
+        ) : batch ? (
           <p className="mt-1.5 text-[14px] font-semibold text-white">
             {batch.start} → {batch.end}
             <span className="text-white/60"> · {batch.status}</span>

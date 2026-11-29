@@ -25,7 +25,6 @@ export default function ItineraryDay({
   const meta: { icon: Parameters<typeof Icon>[0]["name"]; label: string; value: string }[] = [
     { icon: "clock", label: "Drive", value: day.drive },
     { icon: "route", label: "Distance", value: day.distance },
-    { icon: "bed", label: "Overnight", value: day.stay },
     { icon: "utensils", label: "Meals", value: day.meals },
   ];
 
@@ -84,7 +83,7 @@ export default function ItineraryDay({
         <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!open} className="border-t border-line p-4">
           <p className="text-[14.5px] leading-[1.7] text-body">{day.details}</p>
 
-          <dl className="mt-4 grid grid-cols-4 gap-3 max-b760:grid-cols-2">
+          <dl className="mt-4 grid grid-cols-3 gap-3 max-b760:grid-cols-2">
             {meta.map((item) => (
               <div key={item.label} className="rounded-btn bg-light p-3">
                 <dt className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted">

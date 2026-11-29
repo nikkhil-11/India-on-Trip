@@ -1,21 +1,93 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import clsx from "clsx";
 import Icon from "@/components/ui/Icon";
 import PhotoSlot from "@/components/ui/PhotoSlot";
 import Button from "@/components/ui/Button";
 import { heroSlides } from "@/data/home";
 
+/** How long each slide holds before the next one fades in. */
+const SLIDE_MS = 3000;
+
 /**
- * Three crossfading hero slides. Deliberately never autoplays — advancing is
- * always a user action, via the dots or the prev/next buttons.
+ * Browser state the component reads but does not own, subscribed to with
+ * `useSyncExternalStore`. Holding these in `useState` and seeding them from an
+ * effect would render once with the wrong value and immediately render again;
+ * this way the first client render already sees the truth.
+ *
+ * Both server snapshots are the permissive answer, so the markup React
+ * hydrates against is the one that autoplays.
+ */
+function useMediaQuery(query: string): boolean {
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", onStoreChange);
+      return () => list.removeEventListener("change", onStoreChange);
+    },
+    [query],
+  );
+
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
+function subscribeVisibility(onStoreChange: () => void) {
+  document.addEventListener("visibilitychange", onStoreChange);
+  return () => document.removeEventListener("visibilitychange", onStoreChange);
+}
+
+function useDocumentHidden(): boolean {
+  return useSyncExternalStore(
+    subscribeVisibility,
+    () => document.hidden,
+    () => false,
+  );
+}
+
+/**
+ * Three crossfading hero slides, advancing one at a time every 3s.
+ *
+ * Autoplay stops for any of four reasons, and the deck only moves when none of
+ * them apply: the visitor pressed pause, the pointer is over the hero or focus
+ * is inside it, the tab is in the background, or the OS asks for reduced
+ * motion. Advancing by hand also restarts the clock, so a slide reached via the
+ * dots or arrows always gets its full 3s rather than whatever was left over.
  */
 export default function HeroSlider() {
   const [index, setIndex] = useState(0);
+  /** Set by the pause button, and sticky until the visitor presses play. */
+  const [paused, setPaused] = useState(false);
+  /** Transient: pointer over the hero, or keyboard focus somewhere inside it. */
+  const [held, setHeld] = useState(false);
+  /** Background tabs throttle timers, so the deck would lurch on return. */
+  const hidden = useDocumentHidden();
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
   const total = heroSlides.length;
 
-  const go = (next: number) => setIndex((next + total) % total);
+  const step = useCallback(
+    (delta: number) => setIndex((current) => (current + delta + total) % total),
+    [total],
+  );
+
+  const autoplay = !paused && !held && !hidden && !reduceMotion;
+
+  /**
+   * A fresh timeout per slide rather than one long-lived interval: `index` is a
+   * dependency, so a manual advance tears the pending timer down and starts the
+   * next 3s from the slide the visitor actually landed on.
+   */
+  useEffect(() => {
+    if (!autoplay) return;
+
+    const timer = window.setTimeout(() => step(1), SLIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [autoplay, index, step]);
 
   return (
     <section
@@ -23,6 +95,10 @@ export default function HeroSlider() {
       role="region"
       aria-roledescription="carousel"
       aria-label="Featured trips"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={() => setHeld(false)}
     >
       {heroSlides.map((slide, slideIndex) => {
         const active = slideIndex === index;
@@ -119,16 +195,41 @@ export default function HeroSlider() {
               })}
             </ul>
 
-            <p className="font-display text-[14px] font-extrabold text-white/90" aria-live="polite">
+            {/*
+              Announced only while the deck is still. Left polite during
+              autoplay it would interrupt a screen reader every 3 seconds.
+            */}
+            <p
+              className="font-display text-[14px] font-extrabold text-white/90"
+              aria-live={autoplay ? "off" : "polite"}
+            >
               {String(index + 1).padStart(2, "0")}{" "}
               <span className="text-white/50">/ {String(total).padStart(2, "0")}</span>
             </p>
+
+            {/*
+              WCAG 2.2.2 — content that moves on its own needs a stop.
+
+              Hidden under reduced motion, where nothing moves to pause, but
+              hidden in CSS rather than by branching on `reduceMotion`: that
+              value only resolves on the client, so a branch here would render
+              the button for everyone and then rip it away from exactly the
+              people who asked for less movement.
+            */}
+            <button
+              type="button"
+              onClick={() => setPaused((current) => !current)}
+              aria-label={paused ? "Play automatic slide changes" : "Pause automatic slide changes"}
+              className="grid h-11 w-11 place-items-center rounded-full border border-white/35 bg-white/14 text-white backdrop-blur-[2px] transition-colors hover:bg-white/25 motion-reduce:hidden"
+            >
+              <Icon name={paused ? "play" : "pause"} size={18} strokeWidth={2} />
+            </button>
           </div>
 
           <div className="pointer-events-auto flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => go(index - 1)}
+              onClick={() => step(-1)}
               aria-label="Previous slide"
               className="grid h-12 w-12 place-items-center rounded-full bg-white text-deep transition-colors hover:bg-light"
             >
@@ -136,7 +237,7 @@ export default function HeroSlider() {
             </button>
             <button
               type="button"
-              onClick={() => go(index + 1)}
+              onClick={() => step(1)}
               aria-label="Next slide"
               className="grid h-12 w-12 place-items-center rounded-full bg-yellow text-deep transition-colors hover:bg-[#F0C800]"
             >

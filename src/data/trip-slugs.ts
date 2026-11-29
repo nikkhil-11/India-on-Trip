@@ -6,12 +6,14 @@
  * Add the slug here in the same commit as the new data file —
  * `data/trips/index.ts` fails the build if the two ever disagree.
  */
-export const AVAILABLE_TRIP_SLUGS = ["winter-spiti-valley-group-trip"] as const;
+export const AVAILABLE_TRIP_SLUGS = [
+  "winter-spiti-valley-group-trip",
+  "winter-spiti-valley-private-trip",
+] as const;
 
 /** Slugs planned but not yet written up; kept so the card copy stays stable. */
 export const PLANNED_TRIP_SLUGS = [
   "winter-spiti-valley-self-drive-expedition",
-  "winter-spiti-valley-private-trip",
   "summer-spiti-valley-group-trip",
   "summer-spiti-valley-self-drive-expedition",
   "summer-spiti-valley-private-trip",

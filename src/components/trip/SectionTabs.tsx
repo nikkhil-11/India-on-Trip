@@ -24,7 +24,7 @@ export const tripSections = [
  * keeps Inclusions highlighted when Inclusions and Exclusions sit side by side
  * on desktop and are therefore both on screen.
  */
-export default function SectionTabs() {
+export default function SectionTabs({ batchesLabel }: { batchesLabel?: string }) {
   const [activeId, setActiveId] = useState<string>(tripSections[0].id);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -70,6 +70,8 @@ export default function SectionTabs() {
       >
         {tripSections.map((section) => {
           const active = section.id === activeId;
+          // A privately-sold trip lists rates, not fixed departures.
+          const label = section.id === "batches" && batchesLabel ? batchesLabel : section.label;
           return (
             <li key={section.id} className="shrink-0">
               <a
@@ -81,7 +83,7 @@ export default function SectionTabs() {
                   active ? "text-deep" : "text-muted hover:text-primary",
                 )}
               >
-                {section.label}
+                {label}
                 {active ? (
                   <span className="absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-yellow" aria-hidden="true" />
                 ) : null}

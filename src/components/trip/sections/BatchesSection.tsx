@@ -16,11 +16,6 @@ export default function BatchesSection() {
     <section id="batches" className="spy-section mt-14">
       <h2 className="t-h2">Batches &amp; Pricing</h2>
 
-      <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#FFF8D6] px-3.5 py-2 text-[13px] font-bold text-[#5C4600]">
-        <Icon name="info" size={16} strokeWidth={2} />
-        Sample batches — replace with confirmed departures
-      </p>
-
       {/* Month filter */}
       <ul className="mt-6 flex flex-wrap gap-2.5">
         {trip.batchMonths.map((option) => {

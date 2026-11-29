@@ -21,8 +21,8 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     season: "Winter",
     type: "Group Trip",
     typeIcon: "users",
-    badge: "7N / 8D",
-    meta: "Delhi → Shimla → Chitkul → Kaza → Delhi",
+    badge: "8N / 9D",
+    meta: "Delhi → Shimla → Chitkul → Tabo → Kaza → Kalpa → Delhi",
     href: tripHref("winter-spiti-valley-group-trip", "Winter Spiti Valley Group Trip"),
   },
   {
@@ -42,7 +42,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     type: "Private",
     typeIcon: "user",
     badge: "Flexible Plans",
-    meta: "Your own vehicle and pace, planned around your group",
+    meta: "7N / 8D private SUV from Delhi or Chandigarh, on your dates",
     href: tripHref("winter-spiti-valley-private-trip", "Winter Private Customized Trip"),
   },
   {

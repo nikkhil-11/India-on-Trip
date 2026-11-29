@@ -2,12 +2,15 @@ import type { Trip } from "@/types/trip";
 import { spitiPackagesExcept } from "../packages";
 
 /**
- * Winter Spiti Valley Group Trip.
+ * Winter Spiti Valley Group Trip — 8N / 9D, Delhi to Delhi.
  *
- * Anything the business has not confirmed is a visible bracketed placeholder —
- * prices, GST, booking amount, batch dates, drive times, distances, meals, max
- * altitude, refund percentages, monthly temperatures and snow levels, several
- * FAQ answers, and all three reviews. Replace those, not the surrounding copy.
+ * Built from the operator's "Winter Wonders of Spiti Valley" itinerary sheet.
+ * Everything the sheet states is set here verbatim in substance; everything it
+ * is silent on stays a visible bracketed placeholder rather than a guess.
+ *
+ * Still unconfirmed by the sheet: per-day drive times and distances, monthly
+ * temperature and snow levels, the cancellation table, network and ATM detail,
+ * the solo-traveller and age policies, and all three reviews.
  */
 export const winterSpitiValleyGroupTrip: Trip = {
   title: "Winter Spiti Valley Group Trip",
@@ -17,67 +20,82 @@ export const winterSpitiValleyGroupTrip: Trip = {
   shortName: "Winter Group Trip",
   season: "Winter",
   type: "Group Trip",
-  duration: "7N / 8D",
+  duration: "8N / 9D",
 
-  route: ["Delhi", "Shimla", "Sarahan", "Chitkul", "Tabo", "Kaza", "Kalpa", "Delhi"],
+  route: [
+    "Delhi",
+    "Shimla",
+    "Chitkul",
+    "Tabo",
+    "Kaza",
+    "Kalpa",
+    "Shimla",
+    "Delhi",
+  ],
   routeStops: [
-    { name: "Delhi", note: "Pickup" },
-    { name: "Shimla", note: "Hill capital" },
-    { name: "Sarahan", note: "Bhimakali temple" },
-    { name: "Chitkul", note: "Baspa valley" },
-    { name: "Tabo", note: "996 CE monastery" },
-    { name: "Kaza", note: "Spiti base" },
-    { name: "Kalpa", note: "Kinner Kailash views" },
-    { name: "Delhi", note: "Drop" },
+    { name: "Delhi", note: "ISBT Kashmiri Gate pickup" },
+    { name: "Shimla", note: "Morning arrival" },
+    { name: "Chitkul", note: "Last village in the Baspa valley" },
+    { name: "Tabo", note: "Reached via Nako" },
+    { name: "Kaza", note: "Spiti base — 11,980 ft" },
+    { name: "Kalpa", note: "Kinnaur Kailash views" },
+    { name: "Shimla", note: "Return halt" },
+    { name: "Delhi", note: "Morning drop" },
   ],
 
   gallery: [
     { alt: "Snow-covered Spiti valley with a hilltop monastery" },
-    { alt: "Winter village and monastery" },
-    { alt: "Snowfall over the Baspa valley pines" },
-    { alt: "Winter road through Kinnaur" },
-    { alt: "Dusk over Kalpa and Kinner Kailash" },
-    { alt: "Partly frozen Spiti river" },
-    { alt: "High village under a clear winter sky" },
+    { alt: "Chitkul village under snow in the Baspa valley" },
+    { alt: "Nako lake and village on the Ka Loops" },
+    { alt: "Tabo monastery in winter" },
+    { alt: "Key Monastery above the frozen Spiti river" },
+    { alt: "Langza Buddha statue against snow peaks" },
+    { alt: "Kinnaur Kailash range at dawn from Kalpa" },
   ],
 
   facts: [
-    { icon: "clock", label: "Duration", value: "7N / 8D" },
+    { icon: "clock", label: "Duration", value: "8N / 9D" },
     { icon: "pin", label: "Pickup & Drop", value: "Delhi – Delhi" },
     { icon: "users", label: "Trip Type", value: "Group Trip" },
-    { icon: "mountain", label: "Max Altitude", value: "[~4,500 m — confirm]" },
-    { icon: "heart", label: "Best For", value: "Snow, culture & road-trip lovers" },
+    { icon: "mountain", label: "Max Altitude", value: "Kaza — 11,980 ft" },
+    // { icon: "signal", label: "Grade", value: "Easy to Moderate" },
   ],
 
   includedStrip: [
     { icon: "compass", label: "Explorations" },
     { icon: "utensils", label: "Meals" },
     { icon: "car", label: "Transfers" },
-    { icon: "fire", label: "Bonfire" },
+    { icon: "shield", label: "Permits" },
     { icon: "bed", label: "Stays" },
   ],
 
-  trust: ["Verified local trip captain", "Small group experiences", "On-trip assistance"],
+  trust: [
+    "Verified local trip captain",
+    "Small group experiences",
+    "On-trip assistance",
+  ],
 
   about: {
     heading: "About Winter Spiti",
     intro:
-      "In winter, Spiti Valley becomes a white, silent high-altitude desert. With the summer passes closed, the journey follows the old Hindustan–Tibet road through Kinnaur — along the Sutlej, past apple orchards, deep gorges and temple towns — before climbing into Spiti.",
+      "In winter, Spiti Valley becomes a white, silent high-altitude desert. With the summer passes closed, this trip runs Delhi to Delhi along the old Hindustan–Tibet road through Kinnaur — following the Sutlej past apple orchards, deep gorges and temple towns — before climbing into Spiti and settling into Kaza for three nights.",
     more: [
-      "It is the quiet season: streams freeze, monasteries such as Key, Dhankar and Tabo sit under fresh snow, and homestays keep warm with traditional stoves. Days are often clear and bright, while nights drop far below freezing.",
+      "It is the quiet season: streams freeze, monasteries such as Key, Dhankar and Tabo sit under fresh snow, and stays keep warm with traditional stoves. Days are often clear and bright, while nights drop far below freezing.",
       "Snowfall can affect roads at short notice, so winter trips need flexible planning, warm layers and time to acclimatise. Taking the Kinnaur route gains height gradually on the way to Kaza — a gentler way into the high valley.",
     ],
   },
 
   highlights: [
-    "Drive the Hindustan–Tibet road through Kinnaur along the Sutlej",
-    "Chitkul, one of the last villages before the Tibet border",
-    "Nako village and its high-altitude lake",
-    "Tabo Monastery, founded in 996 CE",
-    "Dhankar Monastery, perched above the Spiti–Pin confluence",
-    "Key Monastery and the high villages of Kibber and Chicham",
-    "Langza's Buddha statue and Hikkim's high-altitude post office",
-    "Sunrise over the Kinner Kailash range from Kalpa",
+    "Chitkul, the last inhabited village near the Indo-China border",
+    "Khab Sangam, where the Spiti and Sutlej rivers meet",
+    "The winding Ka Loops up to Nako lake and Nako Monastery",
+    "Tabo Monastery, more than 1,000 years old",
+    "Dhankar Monastery above the Spiti–Pin confluence, and Lingti waterfall",
+    "Hikkim — post a card from the world's highest post office",
+    "Komic — eat at the world's highest café",
+    "Langza's Buddha statue and fossil-rich terrain",
+    "Key Monastery, Kibber village and Chicham, Asia's highest suspension bridge",
+    "Kinnaur Kailash views from Kalpa and Suicide Point at Roghi",
   ],
 
   months: [
@@ -108,24 +126,26 @@ export const winterSpitiValleyGroupTrip: Trip = {
   ],
 
   places: [
-    { name: "Chitkul", text: "Last village on the old trade route" },
+    { name: "Chitkul", text: "Last village near the Indo-China border" },
+    { name: "Khab Sangam", text: "Spiti and Sutlej rivers meet" },
     { name: "Nako", text: "High village beside a small lake" },
-    { name: "Gue", text: "Home of a centuries-old mummy" },
-    { name: "Tabo", text: "Monastery founded in 996 CE" },
-    { name: "Dhankar", text: "Cliff-top monastery and fort" },
-    { name: "Langza", text: "Fossil village and giant Buddha" },
-    { name: "Komic", text: "Among the highest villages by road" },
-    { name: "Hikkim", text: "High-altitude post office" },
+    { name: "Gue", text: "Home of the mummy — optional stop" },
+    { name: "Tabo", text: "Monastery over 1,000 years old" },
+    { name: "Dhankar", text: "Above the Spiti–Pin confluence" },
+    { name: "Hikkim", text: "World's highest post office" },
+    { name: "Komic", text: "World's highest café" },
+    { name: "Langza", text: "Buddha statue and fossil country" },
     { name: "Key", text: "Spiti's iconic hilltop monastery" },
-    { name: "Chicham", text: "Village by a dramatic high bridge" },
-    { name: "Kibber", text: "High village near a wildlife sanctuary" },
-    { name: "Kalpa", text: "Orchards facing Kinner Kailash" },
+    { name: "Chicham", text: "Asia's highest suspension bridge" },
+    { name: "Kibber", text: "Known for snow leopard sightings" },
+    { name: "Kalpa", text: "Facing the Kinnaur Kailash range" },
+    { name: "Roghi", text: "Suicide Point viewpoint" },
   ],
 
   altitude: {
     title: "Travelling at high altitude",
     points: [
-      "This trip goes from the Sutlej valley to villages around Kaza at roughly 3,600 m and higher points near 4,500 m [confirm per itinerary]. Winter nights can fall well below –15 °C.",
+      "This trip climbs from the Sutlej valley to Kaza at about 11,980 ft (roughly 3,650 m), with the Hikkim, Komic and Langza villages higher still. Winter nights can fall well below freezing.",
       "Climb gradually, drink plenty of water, rest on arrival and avoid alcohol and smoking during the first days. Tell your trip captain straight away about headache, nausea, dizziness or breathlessness — descending is the most reliable treatment for altitude sickness.",
       "If you have a heart, lung or blood-pressure condition, are pregnant, or take regular medication, speak to your doctor before booking.",
     ],
@@ -136,148 +156,356 @@ export const winterSpitiValleyGroupTrip: Trip = {
 
   days: [
     {
-      n: 0,
+      n: 1,
       title: "Delhi — overnight journey to Shimla",
-      summary: "Evening pickup in Delhi and an overnight drive towards the hills.",
+      summary: "Evening assembly in Delhi and an overnight Volvo to the hills.",
       details:
-        "Evening pickup in Delhi and an overnight drive towards the hills. [Pickup point and reporting time — confirm.]",
+        "Assemble at the boarding point, ISBT Kashmiri Gate in Delhi, and meet your trip captain and co-travellers. Begin the overnight journey to Shimla in a comfortable semi-sleeper Volvo. Exact boarding details are shared 12–24 hours before departure.",
       drive: "[Confirm]",
       distance: "[Confirm]",
       stay: "Overnight journey",
-      meals: "[Confirm]",
-    },
-    {
-      n: 1,
-      title: "Shimla → Sarahan",
-      summary: "Morning in Shimla, then down to the Sutlej and up to Sarahan.",
-      details:
-        "Reach Shimla in the morning and freshen up [confirm]. Continue past Narkanda into the Sutlej valley and climb to Sarahan, home of the Bhimakali temple, by evening.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
-      stay: "Sarahan",
-      meals: "[Confirm]",
+      meals: "No meals",
     },
     {
       n: 2,
-      title: "Sarahan → Chitkul",
-      summary: "Into Kinnaur and the Baspa valley.",
+      title: "Shimla → Chitkul / Sangla",
+      summary:
+        "Kufri, Narkanda and Kinnaur Gate on the way to the last village.",
       details:
-        "Drive through Kinnaur on the Hindustan–Tibet road, then up the Baspa valley via Sangla to Chitkul. Evening walk around the village and bonfire [confirm].",
+        "Arrive in Shimla in the morning and begin the scenic drive toward Chitkul, the last inhabited village near the Indo-China border. En route, drive through Kufri, Narkanda and Kinnaur Gate, the rock tunnel, with views of snow-covered peaks and the Baspa river. Visit Mathi Temple and Hindustan ka Akhri Dhaba, and reach Chitkul or Sangla by evening.",
       drive: "[Confirm]",
       distance: "[Confirm]",
-      stay: "Chitkul",
-      meals: "[Confirm]",
+      stay: "Chitkul / Sangla",
+      meals: "Dinner",
     },
     {
       n: 3,
       title: "Chitkul → Tabo via Nako",
-      summary: "The road climbs into the cold desert.",
+      summary: "Khab Sangam, the Ka Loops and a thousand-year-old monastery.",
       details:
-        "Follow the Sutlej towards Spiti, stop at Nako village and its lake, enter Spiti at Sumdo and visit the mummy at Gue on the way to Tabo [subject to road conditions].",
+        "After breakfast, drive toward Tabo in the Spiti Valley. Stop at Khab Sangam, the confluence of the Spiti and Sutlej rivers, then ascend the winding Ka Loops to Nako village. Visit Nako lake and Nako Monastery, with views of the Trans-Himalayan range, and take the optional detour to Gue Monastery — home of the mummy — if time allows. Arrive in Tabo by evening and visit the ancient Tabo Monastery, more than 1,000 years old.",
       drive: "[Confirm]",
       distance: "[Confirm]",
-      stay: "Tabo",
-      meals: "[Confirm]",
+      stay: "Tabo / Nako",
+      meals: "Breakfast, Dinner",
     },
     {
       n: 4,
       title: "Tabo → Kaza via Dhankar",
-      summary: "Ancient monasteries above the Spiti river.",
+      summary: "A cliff-top monastery above the Spiti–Pin confluence.",
       details:
-        "Explore Tabo Monastery, then drive up to Dhankar's cliff-top monastery overlooking the Spiti–Pin confluence before reaching Kaza.",
+        "Post breakfast, head toward Kaza. En route, visit Dhankar Monastery and Dhankar village, overlooking the Spiti–Pin river confluence, and Lingti waterfall. Reach Kaza by evening.",
       drive: "[Confirm]",
       distance: "[Confirm]",
       stay: "Kaza",
-      meals: "[Confirm]",
+      meals: "Breakfast, Dinner",
     },
     {
       n: 5,
-      title: "Key, Kibber & Chicham",
-      summary: "Spiti's iconic monastery and high villages.",
+      title: "Kaza region — Hikkim, Komic & Langza",
+      summary: "The world's highest post office, café and a giant Buddha.",
       details:
-        "Visit Key Monastery, continue to Kibber and the Chicham bridge, and return to Kaza for the night.",
+        "After breakfast, explore the world's highest inhabited villages. Send postcards from the world's highest post office at Hikkim, eat at the world's highest café in Komic, and witness the majestic Buddha statue and fossil-rich terrain at Langza. Return to Kaza by evening.",
       drive: "[Confirm]",
       distance: "[Confirm]",
       stay: "Kaza",
-      meals: "[Confirm]",
+      meals: "Breakfast, Dinner",
     },
     {
       n: 6,
-      title: "Langza, Hikkim & Komic",
-      summary: "Fossils, a giant Buddha and a high post office.",
+      title: "Kaza region — Key Monastery, Kibber & Chicham",
+      summary: "Spiti's iconic monastery and Asia's highest bridge.",
       details:
-        "Drive up to Langza and its Buddha statue, send a postcard from Hikkim and visit Komic, among the highest villages reachable by road.",
+        "Post breakfast, continue exploring the Kaza region. Visit Key Monastery, dramatically perched on a hilltop, head to Chicham Bridge, Asia's highest suspension bridge, and explore Kibber village, famous for snow leopard sightings. Return to Kaza by evening.",
       drive: "[Confirm]",
       distance: "[Confirm]",
       stay: "Kaza",
-      meals: "[Confirm]",
+      meals: "Breakfast, Dinner",
     },
     {
       n: 7,
-      title: "Kaza → Kalpa",
-      summary: "Back through Kinnaur to apple-orchard country.",
-      details: "Retrace the Spiti valley and drive to Kalpa, facing the Kinner Kailash range.",
+      title: "Kaza → Kalpa, and Roghi",
+      summary: "Reckong Peo, Suicide Point and the Kinnaur Kailash range.",
+      details:
+        "After breakfast, start the return journey toward Kalpa. Stop at Reckong Peo for lunch and local shopping, then visit Suicide Point at Roghi for the views. If time permits, walk up to Kalpa Monastery and temple, with the Kinnaur Kailash range in sight.",
       drive: "[Confirm]",
       distance: "[Confirm]",
       stay: "Kalpa",
-      meals: "[Confirm]",
+      meals: "Breakfast, Dinner",
     },
     {
       n: 8,
-      title: "Kalpa → Delhi",
-      summary: "Sunrise over Kinner Kailash and the journey home.",
+      title: "Kalpa → Shimla — overnight to Delhi",
+      summary: "A last morning under Kinnaur Kailash, then the road home.",
       details:
-        "Catch the morning light on the Kinner Kailash range, then begin the long drive back via Shimla to Delhi, arriving late night or early next morning [confirm].",
+        "Wake to a scenic morning with views of the snow-capped Kinnaur Kailash. Post breakfast, check out and begin the drive to Shimla, with a lunch halt en route, then start the overnight return journey to Delhi.",
       drive: "[Confirm]",
       distance: "[Confirm]",
       stay: "Overnight journey",
-      meals: "[Confirm]",
+      meals: "Breakfast",
+    },
+    {
+      n: 9,
+      title: "Arrival in Delhi",
+      summary: "Morning arrival and the end of the trip.",
+      details:
+        "Arrive in Delhi by morning. The trip ends with beautiful memories of the Spiti and Kinnaur valleys.",
+      drive: "[Confirm]",
+      distance: "[Confirm]",
+      stay: "Trip ends",
+      meals: "No meals",
     },
   ],
 
   inclusions: [
-    "Stays — [type and sharing basis: confirm]",
-    "Meals — [which meals: confirm]",
-    "Transfers Delhi to Delhi — [vehicle: confirm]",
-    "Explorations as per the itinerary",
-    "Bonfire — [nights: confirm]",
-    "[Trip captain and other inclusions from the package sheet]",
+    "Transport from Delhi to Shimla and return",
+    "Sharing-based accommodation through the trip",
+    "Breakfast and dinner — from dinner on Day 2 to breakfast on Day 8",
+    "SUV or tempo traveller for transfers and sightseeing as per the itinerary",
+    "All Inner Line Permits",
+    "Safety equipment — first aid, medical kit and oxygen cylinders",
+    "An experienced guide through the trip",
   ],
 
   exclusions: [
-    "[Exclusion from the package sheet]",
-    "[Exclusion from the package sheet]",
-    "[Exclusion from the package sheet]",
-    "[Exclusion from the package sheet]",
+    "Any specific component not mentioned in the inclusions",
+    "5% GST (service tax)",
+    "Food and beverages such as alcoholic drinks, mineral water and meals or lunch on the highway",
+    "Any personal expenses",
   ],
 
   pricing: {
-    fromPrice: null,
+    fromPrice: 17999,
     oldPrice: null,
-    offer: "[Seasonal offer]",
+    offer: "Christmas & New Year departures priced separately",
+    /**
+     * Regular Delhi-to-Delhi batches are sold on triple and dual sharing only.
+     * Quad is listed in the sheet under Christmas and New Year alone, so it is
+     * not offered here — a quad row with a null price would silently fall back
+     * to `fromPrice` and quote a rate these departures do not sell.
+     */
     occupancy: [
-      { id: "quad", label: "Quad Sharing", short: "Quad", price: null },
-      { id: "triple", label: "Triple Sharing", short: "Triple", price: null },
-      { id: "double", label: "Double Sharing", short: "Double", price: null },
+      { id: "triple", label: "Triple Sharing", short: "Triple", price: 17999 },
+      { id: "double", label: "Dual Sharing", short: "Dual", price: 18999 },
     ],
-    gst: "[GST %]",
-    booking: "[Booking amount]",
+    gst: "5% GST extra",
+    booking: "₹5,000 per person",
   },
 
-  batchMonths: ["Nov", "Dec", "Jan", "Feb", "Mar"],
+  batchMonths: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"],
 
-  /** Sample departures — replace every date and status with the real calendar. */
+  /**
+   * The operator's published winter calendar. Departures that had already left
+   * before this list was compiled are not carried over — a live booking page
+   * should not offer a seat on a bus that has gone.
+   */
   batches: [
-    { id: "nov-1", month: "Nov", start: "[DD] Nov 2026", end: "[DD] Nov 2026", status: "Available", prices: null },
-    { id: "nov-2", month: "Nov", start: "[DD] Nov 2026", end: "[DD] Nov 2026", status: "Filling Fast", prices: null },
-    { id: "dec-1", month: "Dec", start: "[DD] Dec 2026", end: "[DD] Dec 2026", status: "Available", prices: null },
-    { id: "dec-2", month: "Dec", start: "[DD] Dec 2026", end: "[DD] Dec 2026", status: "Sold Out", prices: null },
-    { id: "jan-1", month: "Jan", start: "[DD] Jan 2027", end: "[DD] Jan 2027", status: "Filling Fast", prices: null },
-    { id: "jan-2", month: "Jan", start: "[DD] Jan 2027", end: "[DD] Jan 2027", status: "Available", prices: null },
-    { id: "feb-1", month: "Feb", start: "[DD] Feb 2027", end: "[DD] Feb 2027", status: "Available", prices: null },
-    { id: "feb-2", month: "Feb", start: "[DD] Feb 2027", end: "[DD] Feb 2027", status: "Available", prices: null },
-    { id: "mar-1", month: "Mar", start: "[DD] Mar 2027", end: "[DD] Mar 2027", status: "Available", prices: null },
-    { id: "mar-2", month: "Mar", start: "[DD] Mar 2027", end: "[DD] Mar 2027", status: "Sold Out", prices: null },
+    {
+      id: "nov-28",
+      month: "Nov",
+      start: "28 Nov 2026",
+      end: "06 Dec 2026",
+      status: "Available",
+      prices: null,
+    },
+
+    {
+      id: "dec-05",
+      month: "Dec",
+      start: "05 Dec 2026",
+      end: "13 Dec 2026",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "dec-12",
+      month: "Dec",
+      start: "12 Dec 2026",
+      end: "20 Dec 2026",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "dec-19",
+      month: "Dec",
+      start: "19 Dec 2026",
+      end: "27 Dec 2026",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "dec-22",
+      month: "Dec",
+      start: "22 Dec 2026",
+      end: "30 Dec 2026",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "dec-26",
+      month: "Dec",
+      start: "26 Dec 2026",
+      end: "03 Jan 2027",
+      status: "Available",
+      prices: null,
+    },
+
+    {
+      id: "jan-02",
+      month: "Jan",
+      start: "02 Jan 2027",
+      end: "10 Jan 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "jan-09",
+      month: "Jan",
+      start: "09 Jan 2027",
+      end: "17 Jan 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "jan-16",
+      month: "Jan",
+      start: "16 Jan 2027",
+      end: "24 Jan 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "jan-23",
+      month: "Jan",
+      start: "23 Jan 2027",
+      end: "31 Jan 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "jan-30",
+      month: "Jan",
+      start: "30 Jan 2027",
+      end: "07 Feb 2027",
+      status: "Available",
+      prices: null,
+    },
+
+    {
+      id: "feb-06",
+      month: "Feb",
+      start: "06 Feb 2027",
+      end: "14 Feb 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "feb-13",
+      month: "Feb",
+      start: "13 Feb 2027",
+      end: "21 Feb 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "feb-20",
+      month: "Feb",
+      start: "20 Feb 2027",
+      end: "28 Feb 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "feb-27",
+      month: "Feb",
+      start: "27 Feb 2027",
+      end: "07 Mar 2027",
+      status: "Available",
+      prices: null,
+    },
+
+    {
+      id: "mar-06",
+      month: "Mar",
+      start: "06 Mar 2027",
+      end: "14 Mar 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "mar-13",
+      month: "Mar",
+      start: "13 Mar 2027",
+      end: "21 Mar 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "mar-20",
+      month: "Mar",
+      start: "20 Mar 2027",
+      end: "28 Mar 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "mar-27",
+      month: "Mar",
+      start: "27 Mar 2027",
+      end: "04 Apr 2027",
+      status: "Available",
+      prices: null,
+    },
+
+    {
+      id: "apr-03",
+      month: "Apr",
+      start: "03 Apr 2027",
+      end: "11 Apr 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "apr-10",
+      month: "Apr",
+      start: "10 Apr 2027",
+      end: "18 Apr 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "apr-17",
+      month: "Apr",
+      start: "17 Apr 2027",
+      end: "25 Apr 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "apr-24",
+      month: "Apr",
+      start: "24 Apr 2027",
+      end: "02 May 2027",
+      status: "Available",
+      prices: null,
+    },
+
+    {
+      id: "may-01",
+      month: "May",
+      start: "01 May 2027",
+      end: "09 May 2027",
+      status: "Available",
+      prices: null,
+    },
+    {
+      id: "may-08",
+      month: "May",
+      start: "08 May 2027",
+      end: "16 May 2027",
+      status: "Available",
+      prices: null,
+    },
   ],
 
   packing: [
@@ -285,34 +513,35 @@ export const winterSpitiValleyGroupTrip: Trip = {
       title: "Clothing",
       icon: "shirt",
       items: [
-        "Thermal inner layers (2 sets)",
-        "Fleece or woollen sweater",
-        "Down jacket rated for sub-zero",
-        "Waterproof outer layer",
-        "Woollen cap, neck warmer and gloves",
-        "Woollen socks (several pairs)",
+        "Thermal wear (2 sets)",
+        "Warm jacket rated for sub-zero",
+        "Winter t-shirts and warm layers",
+        "Woollen cap",
+        "Warm gloves",
+        "Warm socks (several pairs)",
       ],
     },
     {
-      title: "Footwear",
+      title: "Footwear & Bags",
       icon: "boot",
       items: [
-        "Insulated, waterproof boots with good grip",
+        "Sports or trekking shoes with good grip",
         "Spare pair of warm socks",
-        "Slippers or sandals for stays",
-        "Gaiters or shoe covers for snow",
+        "Backpack",
+        "Towel",
       ],
     },
     {
       title: "Documents & Essentials",
       icon: "idcard",
       items: [
-        "Government photo ID (original and copies)",
+        "ID card — Aadhaar, driving licence or passport",
         "Cash — ATMs are limited",
-        "Power bank and charging cables",
-        "UV-protection sunglasses",
-        "Insulated water bottle",
-        "Headlamp or torch",
+        "Power bank and charger",
+        "Sunglasses",
+        "Water bottle",
+        "Camera",
+        "Eatables for the road",
       ],
     },
     {
@@ -323,26 +552,47 @@ export const winterSpitiValleyGroupTrip: Trip = {
         "Basic first-aid kit",
         "Altitude medication only on a doctor's advice",
         "Sunscreen and lip balm",
+        "Sanitiser",
         "Moisturiser and cold cream",
-        "Wet wipes and hand sanitiser",
       ],
     },
   ],
 
   responsible: [
-    { icon: "recycle", text: "Avoid single-use plastic — carry a refillable bottle" },
-    { icon: "temple", text: "Respect local traditions and monastery etiquette" },
+    {
+      icon: "recycle",
+      text: "Avoid single-use plastic — carry a refillable bottle",
+    },
+    {
+      icon: "temple",
+      text: "Respect local traditions and monastery etiquette",
+    },
     { icon: "store", text: "Support local homestays, cafés and artisans" },
     { icon: "leaf", text: "Leave no trace — protect a fragile environment" },
-    { icon: "mountain", text: "Acclimatise and travel responsibly at altitude" },
+    {
+      icon: "mountain",
+      text: "Acclimatise and travel responsibly at altitude",
+    },
   ],
 
   cancellationPolicy: {
     rows: [
-      { period: "[30+ days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[15–29 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[7–14 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[Less than 7 days or no-show — confirm]", refund: "[Placeholder]" },
+      {
+        period: "[30+ days before departure — confirm]",
+        refund: "[Placeholder]",
+      },
+      {
+        period: "[15–29 days before departure — confirm]",
+        refund: "[Placeholder]",
+      },
+      {
+        period: "[7–14 days before departure — confirm]",
+        refund: "[Placeholder]",
+      },
+      {
+        period: "[Less than 7 days or no-show — confirm]",
+        refund: "[Placeholder]",
+      },
     ],
     link: "/contact",
   },
@@ -350,26 +600,41 @@ export const winterSpitiValleyGroupTrip: Trip = {
   faqs: [
     {
       q: "Are permits required?",
-      a: "Indian citizens generally do not need a permit for this route; foreign nationals need an Inner Line Permit for the restricted stretch near the border. [Confirm current rules and who arranges permits.]",
+      a: "Yes, and all Inner Line Permits are included in the trip cost — you do not need to arrange them separately. Carry an original government photo ID, as permits are issued against it.",
+    },
+    {
+      q: "Which meals are included?",
+      a: "Breakfast and dinner, running from dinner on Day 2 through to breakfast on Day 8. Lunches, highway meals, mineral water and any drinks are not included.",
+    },
+    {
+      q: "How do I book, and what do I pay up front?",
+      a: "Pay ₹5,000 per person to reserve your seat, with the remaining amount due at least 15 days before departure. You will need to share an ID proof — Aadhaar card, driving licence or passport — and you will receive a booking confirmation receipt.",
+    },
+    {
+      q: "I'm travelling from outside Delhi — when should I arrive?",
+      a: "Book trains or flights that reach Delhi no later than 5 pm on the trip start day. For the return, book services leaving Delhi after 2 pm on the final day, as the bus arrives in the morning.",
+    },
+    {
+      q: "What happens if roads are closed or the weather turns?",
+      a: "Weather, road conditions and the physical condition of the group can all force a change of plan. The schedule may be adjusted in the interest of safety, comfort and general well-being, and the itinerary should be read as the intended plan rather than a guarantee.",
+    },
+    {
+      q: "What is Acute Mountain Sickness?",
+      a: "AMS is the body's reaction to lower oxygen at high altitude. Common signs are headache, nausea, tiredness, dizziness and poor sleep. Climbing gradually and staying hydrated help; if symptoms get worse, rest and descend, and seek medical help. Oxygen cylinders and a medical kit travel with the group.",
     },
     {
       q: "Will mobile networks work?",
-      a: "Coverage is limited; expect no signal on long stretches; larger places such as Kaza usually have some connectivity on selected networks. [Confirm which networks work.]",
+      a: "Coverage is limited; expect no signal on long stretches, while larger places such as Kaza usually have some connectivity on selected networks. [Confirm which networks work.]",
     },
     {
       q: "Are ATMs available?",
       a: "Only a few ATMs exist in the valley and they can be unreliable in winter; carry enough cash. [Confirm.]",
     },
-    {
-      q: "What is Acute Mountain Sickness?",
-      a: "AMS is the body's reaction to lower oxygen at high altitude. Common signs are headache, nausea, tiredness, dizziness and poor sleep. Climbing gradually and staying hydrated help; if symptoms get worse, rest and descend, and seek medical help.",
-    },
-    { q: "What happens if roads are closed?", a: "[Confirm the policy.]" },
     { q: "Is the trip suitable for solo female travellers?", a: "[Confirm.]" },
     { q: "Is there an age limit?", a: "[Confirm.]" },
     {
       q: "Which month is best for visiting Spiti?",
-      a: "For deep snow, December to February; November and March are usually milder with fewer road disruptions. [Confirm against your departure calendar.]",
+      a: "Departures run from late November through to May. For deep snow, December to February; November, March and April are usually milder with fewer road disruptions.",
     },
   ],
 
@@ -397,7 +662,10 @@ export const winterSpitiValleyGroupTrip: Trip = {
     },
   ],
 
-  relatedTrips: spitiPackagesExcept(["Winter Group Trip", "4x4 Summer Self-Drive Expedition"]),
+  relatedTrips: spitiPackagesExcept([
+    "Winter Group Trip",
+    "4x4 Summer Self-Drive Expedition",
+  ]),
 
   cta: {
     heading: "Ready for Spiti in Winter?",
