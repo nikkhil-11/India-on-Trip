@@ -278,26 +278,28 @@ export const winterSpitiValleyPrivateTrip: Trip = {
     basis: "Per person, on a double-sharing basis, in a private SUV. The rate depends on how many of you travel and which city you start from.",
     tables: [
       {
-        origin: "Delhi to Delhi",
-        vehicle: "Private SUV · double sharing",
+        heading: "Delhi to Delhi",
+        caption: "Private SUV · double sharing",
         rows: [
-          { size: "2 people", price: 35500 },
-          { size: "4 people", price: 25500 },
-          { size: "6 people", price: 22500 },
+          { label: "2 people", price: 35500 },
+          { label: "4 people", price: 25500 },
+          { label: "6 people", price: 22500 },
         ],
       },
       {
-        origin: "Chandigarh to Chandigarh",
-        vehicle: "Private SUV · double sharing",
+        heading: "Chandigarh to Chandigarh",
+        caption: "Private SUV · double sharing",
         rows: [
-          { size: "2 people", price: 30500 },
-          { size: "4 people", price: 22500 },
-          { size: "6 people", price: 20500 },
+          { label: "2 people", price: 30500 },
+          { label: "4 people", price: 22500 },
+          { label: "6 people", price: 20500 },
         ],
       },
     ],
     larger: "Travelling with more than 6? Get in touch and we will quote for your group.",
-    note: "If a 4x4 vehicle is needed for any sightseeing because of snow or road conditions, that cost is borne directly by the traveller and is not covered by this package.",
+    notes: [
+      "If a 4x4 vehicle is needed for any sightseeing because of snow or road conditions, that cost is borne directly by the traveller and is not covered by this package.",
+    ],
   },
 
   packing: [

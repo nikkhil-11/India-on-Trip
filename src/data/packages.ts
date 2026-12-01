@@ -31,8 +31,8 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     season: "Winter",
     type: "Self-Drive",
     typeIcon: "car",
-    badge: "[Duration]",
-    meta: "Drive your own 4x4 through winter Kinnaur and Spiti",
+    badge: "7N / 8D",
+    meta: "Chandigarh → Kalpa → Nako → Tabo → Kaza → Rampur → Chandigarh",
     href: tripHref("winter-spiti-valley-self-drive-expedition", "4x4 Winter Self-Drive Expedition"),
   },
   {

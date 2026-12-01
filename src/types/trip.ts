@@ -77,18 +77,32 @@ export type Trip = {
   batches: TripBatch[];
 
   /**
-   * Set on trips sold privately rather than as fixed departures. The traveller
-   * picks the dates and the rate depends on group size and pickup city, not on
-   * occupancy — so `batches` is empty and the page shows this table where the
-   * departure calendar would otherwise sit.
+   * Rate tables shown where the fixed-departure calendar would otherwise sit.
+   *
+   * Set on any trip whose price is not driven by occupancy: a private trip
+   * quoted on group size and pickup city, or a self-drive expedition quoted on
+   * how you join the convoy with vehicle hire billed separately. Such a trip
+   * may still carry a departure in `batches` — the booking panel reads that —
+   * in which case these tables simply replace a one-row calendar.
    */
   privateRates?: {
     /** One line describing what the rates are quoted on. */
     basis: string;
-    tables: { origin: string; vehicle: string; rows: { size: string; price: number | null }[] }[];
-    /** What to do above the largest listed group size. */
-    larger: string;
-    note?: string;
+    tables: {
+      /** Card title, e.g. a pickup city or "Expedition fee". */
+      heading: string;
+      /** Secondary line under it, e.g. the vehicle or what the rate covers. */
+      caption: string;
+      /** What one price buys, e.g. "per vehicle". Defaults to "per person". */
+      unit?: string;
+      rows: { label: string; price: number | null }[];
+    }[];
+    /**
+     * What to do above the largest listed group size. Left out when group size
+     * is not what the rate turns on.
+     */
+    larger?: string;
+    notes?: string[];
   } | null;
 
   packing: { title: string; icon: IconName; items: string[] }[];
