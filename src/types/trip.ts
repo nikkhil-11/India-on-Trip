@@ -19,7 +19,7 @@ export type ItineraryDayData = {
   n: number;
   title: string;
   summary: string;
-  details: string;
+  details: string[];
   drive: string;
   distance: string;
   stay: string;

@@ -31,9 +31,19 @@ export default function PackageCard({
         <div className="relative h-[208px] shrink-0">
           <PhotoSlot src={item.image} alt={item.title} sizes={sizes} imgClassName="zoom-img" hideLabel />
 
-          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+          {/*
+            `flex-wrap` plus `whitespace-nowrap` on each pill, rather than one
+            rigid row. A four-column card is only ~290px wide, and a long badge
+            ("Flexible Plans") next to a season pill would otherwise break
+            mid-label: the two pills end up different heights, their tops stop
+            lining up across the row, and they read as collided. Wrapping the
+            row keeps every pill one line tall; when both genuinely will not
+            fit, the badge drops to a second line and `ml-auto` keeps it on the
+            right rather than letting it jump to the left edge.
+          */}
+          <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
             {item.season ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/94 px-2.5 py-1 text-[12px] font-bold text-primary">
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/94 px-2.5 py-1 text-[12px] font-bold text-primary">
                 <Icon name={seasonIcon} size={14} strokeWidth={2} />
                 {item.season}
               </span>
@@ -42,7 +52,7 @@ export default function PackageCard({
             )}
 
             {item.badge ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow px-2.5 py-1 text-[12px] font-bold text-deep">
+              <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-yellow px-2.5 py-1 text-[12px] font-bold text-deep">
                 <Icon name={item.badge === "Flexible Plans" ? "sliders" : "clock"} size={14} strokeWidth={2} />
                 {item.badge}
               </span>
@@ -54,7 +64,14 @@ export default function PackageCard({
           <h3 className="font-display text-[19px] font-extrabold leading-[1.28] text-deep">{item.title}</h3>
           {item.meta ? <p className="mt-2 text-[14px] leading-[1.6] text-muted">{item.meta}</p> : null}
 
-          <div className="mt-5 flex items-center justify-between gap-3 pt-1">
+          {/*
+            `mt-auto`, not a fixed `mt-5`. Grid rows stretch every card to the
+            tallest one, so a card with a short title and a one-line meta left
+            its chip and arrow floating halfway up with dead space beneath,
+            while its neighbours' sat at the bottom. Pushing the footer down
+            lands them all on the same baseline whatever the copy above does.
+          */}
+          <div className="mt-auto flex items-center justify-between gap-3 pt-6">
             {item.type ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-3 py-1.5 text-[12.5px] font-bold text-primary">
                 {item.typeIcon ? <Icon name={item.typeIcon} size={15} strokeWidth={2} /> : null}

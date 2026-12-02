@@ -116,10 +116,18 @@ export default function HeroSlider() {
               active ? "opacity-100" : "pointer-events-none opacity-0",
             )}
           >
+            {/*
+              Not `100vw`. The hero's height is fixed while its width is not, so
+              `object-cover` scales the master to the 640px (600px on phones)
+              height first and the width it actually needs bottoms out around
+              960 CSS px — it never follows the viewport down. Declaring 100vw
+              had phones asking for a 640w file and upscaling it to cover.
+              Above 960px the viewport is the binding edge again, so 100vw.
+            */}
             <PhotoSlot
               src={slide.image}
               alt={slide.imageAlt}
-              sizes="100vw"
+              sizes="(max-width: 960px) 960px, 100vw"
               priority={slideIndex === 0}
               hideLabel
             />

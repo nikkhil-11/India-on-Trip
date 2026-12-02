@@ -8,9 +8,30 @@ import { spitiPackagesExcept } from "../packages";
  * Sold privately, so there are no fixed departures: `batches` is empty and
  * `privateRates` carries the group-size pricing the page shows instead.
  *
- * Still unconfirmed by the sheet: per-day drive times, monthly temperature and
- * snow levels, the cancellation table, network and ATM detail, the age policy,
- * and all three reviews.
+ * Drive times and distances come from Google Maps, read on 2 Dec 2026 in
+ * Driving mode, from the route it ranks fastest, taking the lower bound where
+ * Maps gives a range, with 30 minutes then taken off each drive time at the
+ * owner's instruction.
+ *
+ * Queried with departure set to Tue 15 Jun 2027, not the live date. Asked for a
+ * winter departure Maps refuses the Spiti roads and reroutes the long way round
+ * — Tabo to Kaza comes back as 624 km against a real 64 — so a summer departure
+ * is the only way to get the actual road out of it. Distances are the physical
+ * road either way; the times are clear-road summer estimates, so a winter run
+ * takes considerably longer than the figure shown.
+ *
+ * Multi-stop days were measured in chained segments and summed, because Maps
+ * caps a route at three stops once a departure time is set.
+ *
+ * Distances now come from Maps rather than the sheet, and several differ a long
+ * way from it: Day 1 was Delhi 410 / Chandigarh 180 against 459 / 173, Day 2 was
+ * 180 against 206, Day 3 was 210 against 188, Day 5 was 50 against 94, Day 7 was
+ * 230 against 222, Day 8 was Delhi 350 / Chandigarh 110 against 388 / 111. The
+ * Day 5 gap is the largest and is worth putting to the operator.
+ *
+ * Still unconfirmed by the sheet: monthly temperature and snow levels, the
+ * cancellation table, network and ATM detail, the age policy, and all three
+ * reviews.
  */
 export const winterSpitiValleyPrivateTrip: Trip = {
   title: "Winter Spiti Valley Private Customized Trip",
@@ -148,10 +169,14 @@ export const winterSpitiValleyPrivateTrip: Trip = {
       n: 1,
       title: "Delhi / Chandigarh → Narkanda via Shimla & Kufri",
       summary: "Into the hills past Shimla and the snow-lined roads of Kufri.",
-      details:
-        "Your journey begins from Delhi or Chandigarh, driving through scenic mountain roads toward Narkanda. En route you pass the hill station of Shimla and the snow-lined roads of Kufri, known for its valleys and pine forests. Reach Narkanda by evening and check in to your hotel. Sightseeing along the way: Shimla, Kufri, the Narkanda hills and apple orchards.",
-      drive: "[Confirm]",
-      distance: "Delhi 410 km · Chandigarh 180 km",
+      details: [
+        "Your journey begins from Delhi or Chandigarh, driving through scenic mountain roads toward Narkanda",
+        "Pass the hill station of Shimla and the snow-lined roads of Kufri, known for its valleys and pine forests",
+        "Reach Narkanda by evening and check in to your hotel",
+        "Sightseeing along the way: Shimla, Kufri, the Narkanda hills and apple orchards",
+      ],
+      drive: "Delhi 7h 50m · Chandigarh 4h 10m",
+      distance: "Delhi 459 km · Chandigarh 173 km",
       stay: "Narkanda",
       meals: "Dinner",
     },
@@ -159,10 +184,14 @@ export const winterSpitiValleyPrivateTrip: Trip = {
       n: 2,
       title: "Narkanda → Sangla, visiting Chitkul",
       summary: "The Baspa valley and India's last village before the border.",
-      details:
-        "After breakfast, continue toward the Sangla valley, one of Himachal's most beautiful regions. On arrival, visit Chitkul, the last inhabited village near the Indo-Tibet border. Stroll along the Baspa river, look around the traditional wooden houses, and take in the Rakcham views on the way.",
-      drive: "[Confirm]",
-      distance: "180 km",
+      details: [
+        "After breakfast, continue toward the Sangla valley, one of Himachal's most beautiful regions",
+        "On arrival, visit Chitkul, the last inhabited village near the Indo-Tibet border",
+        "Stroll along the Baspa river and look around the traditional wooden houses",
+        "Take in the Rakcham views on the way",
+      ],
+      drive: "6h 00m",
+      distance: "206 km",
       stay: "Sangla",
       meals: "Breakfast, Dinner",
     },
@@ -170,10 +199,14 @@ export const winterSpitiValleyPrivateTrip: Trip = {
       n: 3,
       title: "Sangla → Tabo via Khab bridge & Nako",
       summary: "Across the river confluence and into the Trans-Himalaya.",
-      details:
-        "Today's drive takes you deeper into the Trans-Himalayan region. En route, see the confluence of the Sutlej and Spiti rivers at Khab bridge, then head up to Nako village, perched beside the scenic Nako lake, and visit the ancient Nako Monastery. Continue to Tabo, known as the \"Ajanta of the Himalayas\".",
-      drive: "[Confirm]",
-      distance: "210 km",
+      details: [
+        "Today's drive takes you deeper into the Trans-Himalayan region",
+        "En route, see the confluence of the Sutlej and Spiti rivers at Khab bridge",
+        "Head up to Nako village, perched beside the scenic Nako lake, and visit the ancient Nako Monastery",
+        "Continue to Tabo, known as the \"Ajanta of the Himalayas\"",
+      ],
+      drive: "4h 40m",
+      distance: "188 km",
       stay: "Tabo",
       meals: "Breakfast, Dinner",
     },
@@ -181,10 +214,14 @@ export const winterSpitiValleyPrivateTrip: Trip = {
       n: 4,
       title: "Tabo → Kaza",
       summary: "A thousand-year-old monastery, a cliff-top gompa and a hidden fall.",
-      details:
-        "Start the day at the historic Tabo Monastery, over 1,000 years old and a UNESCO World Heritage Site. En route to Kaza, stop at Dhankar Monastery, dramatically perched on a cliff, and visit the hidden Lingti waterfall — a lesser-known but beautiful spot. Reach Kaza, the heart of Spiti Valley, by evening.",
-      drive: "[Confirm]",
-      distance: "60 km",
+      details: [
+        "Start the day at the historic Tabo Monastery, over 1,000 years old and a UNESCO World Heritage Site",
+        "En route to Kaza, stop at Dhankar Monastery, dramatically perched on a cliff",
+        "Visit the hidden Lingti waterfall — a lesser-known but beautiful spot",
+        "Reach Kaza, the heart of Spiti Valley, by evening",
+      ],
+      drive: "2h 00m",
+      distance: "64 km",
       stay: "Kaza",
       meals: "Breakfast, Dinner",
     },
@@ -192,10 +229,16 @@ export const winterSpitiValleyPrivateTrip: Trip = {
       n: 5,
       title: "Kaza local sightseeing",
       summary: "Langza, Komic, Hikkim, Key Monastery and Chicham bridge.",
-      details:
-        "A full day exploring high-altitude villages and iconic monasteries. Start with Langza, famous for its giant Buddha statue and fossil valley. Then Komic, the world's highest village connected by a motorable road, and Hikkim, home to the world's highest post office. Later visit the majestic Key Monastery, followed by a drive to Chicham bridge, Asia's highest suspension bridge.",
-      drive: "[Confirm]",
-      distance: "50 km (round trip)",
+      details: [
+        "A full day exploring high-altitude villages and iconic monasteries",
+        "Start with Langza, famous for its giant Buddha statue and fossil valley",
+        "Then Komic, the world's highest village connected by a motorable road",
+        "And Hikkim, home to the world's highest post office",
+        "Later visit the majestic Key Monastery",
+        "Finish with a drive to Chicham bridge, Asia's highest suspension bridge",
+      ],
+      drive: "3h 30m",
+      distance: "94 km",
       stay: "Kaza",
       meals: "Breakfast, Dinner",
     },
@@ -203,10 +246,13 @@ export const winterSpitiValleyPrivateTrip: Trip = {
       n: 6,
       title: "Kaza → Kalpa",
       summary: "The scenic Spiti drive back into apple-orchard country.",
-      details:
-        "Begin the return journey with a scenic drive toward Kalpa, known for its apple orchards and views of the Kinner Kailash range. The route offers mountain and river-valley vistas along the Sutlej, and a chance to reflect on the wonders of Spiti.",
-      drive: "[Confirm]",
-      distance: "210 km",
+      details: [
+        "Begin the return journey with a scenic drive toward Kalpa, known for its apple orchards and views of the Kinner Kailash range",
+        "The route offers mountain and river-valley vistas along the Sutlej",
+        "A chance to reflect on the wonders of Spiti",
+      ],
+      drive: "5h 10m",
+      distance: "207 km",
       stay: "Kalpa",
       meals: "Breakfast, Dinner",
     },
@@ -214,10 +260,14 @@ export const winterSpitiValleyPrivateTrip: Trip = {
       n: 7,
       title: "Kalpa → Shimla",
       summary: "Kinner Kailash at sunrise, then Suicide Point and Roghi.",
-      details:
-        "In the morning, enjoy a panoramic view of the Kinner Kailash peak from Kalpa. En route to Shimla, stop by Suicide Point for a dramatic cliffside view and explore the nearby Roghi village, a quaint hamlet known for its charm and apple orchards. Reach Shimla by evening.",
-      drive: "[Confirm]",
-      distance: "230 km",
+      details: [
+        "In the morning, enjoy a panoramic view of the Kinner Kailash peak from Kalpa",
+        "En route to Shimla, stop by Suicide Point for a dramatic cliffside view",
+        "Explore the nearby Roghi village, a quaint hamlet known for its charm and apple orchards",
+        "Reach Shimla by evening",
+      ],
+      drive: "6h 00m",
+      distance: "222 km",
       stay: "Shimla",
       meals: "Breakfast, Dinner",
     },
@@ -225,10 +275,12 @@ export const winterSpitiValleyPrivateTrip: Trip = {
       n: 8,
       title: "Shimla → Delhi / Chandigarh drop",
       summary: "A last Himalayan drive and the journey home.",
-      details:
-        "After breakfast, begin the drive back to Delhi or Chandigarh, bringing an end to your journey across Himachal's most raw and spiritual landscapes.",
-      drive: "[Confirm]",
-      distance: "Delhi 350 km · Chandigarh 110 km",
+      details: [
+        "After breakfast, begin the drive back to Delhi or Chandigarh",
+        "The journey across Himachal's most raw and spiritual landscapes comes to an end",
+      ],
+      drive: "Delhi 5h 20m · Chandigarh 2h 10m",
+      distance: "Delhi 388 km · Chandigarh 111 km",
       stay: "Trip ends",
       meals: "Breakfast",
     },

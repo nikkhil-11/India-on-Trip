@@ -81,7 +81,14 @@ export default function ItineraryDay({
         </h3>
 
         <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!open} className="border-t border-line p-4">
-          <p className="text-[14.5px] leading-[1.7] text-body">{day.details}</p>
+          <ul className="space-y-2 text-[14.5px] leading-[1.7] text-body">
+            {day.details.map((point) => (
+              <li key={point} className="flex items-start gap-2.5">
+                <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
 
           <dl className="mt-4 grid grid-cols-3 gap-3 max-b760:grid-cols-2">
             {meta.map((item) => (

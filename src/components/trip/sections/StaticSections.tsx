@@ -29,20 +29,14 @@ export function PackingSection({ trip }: { trip: Trip }) {
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
           <h2 className="t-h2">Things to Pack</h2>
-          <p className="mt-2 text-[15px] text-muted">Tick items off as you pack — nothing is saved or sent.</p>
+          <p className="mt-2 text-[15px] text-muted">Everything we recommend carrying — download the list to tick off as you pack.</p>
         </div>
         <DownloadPackingList trip={trip} />
       </div>
 
       <div className="mt-8 grid grid-cols-2 gap-6 max-b760:grid-cols-1">
         {trip.packing.map((group) => (
-          <PackingGroup
-            key={group.title}
-            title={group.title}
-            icon={group.icon}
-            items={group.items}
-            uid={`${trip.slug}-${group.title.toLowerCase().replace(/[^a-z]+/g, "-")}`}
-          />
+          <PackingGroup key={group.title} title={group.title} icon={group.icon} items={group.items} />
         ))}
       </div>
     </section>
@@ -172,7 +166,7 @@ export function RelatedTrips({ trip }: { trip: Trip }) {
             key={item.title}
             item={item}
             className={rowStyles.related.item}
-            sizes="(max-width: 640px) 80vw, (max-width: 1280px) 45vw, 23vw"
+            sizes="(max-width: 640px) 80vw, (max-width: 1100px) 45vw, 22vw"
           />
         ))}
       </div>

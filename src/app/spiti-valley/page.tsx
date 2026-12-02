@@ -26,7 +26,14 @@ export default function SpitiValleyPage() {
   return (
     <>
       <section className="relative h-[400px] bg-deep">
-        <PhotoSlot alt={spitiPage.bannerAlt} sizes="100vw" priority hideLabel />
+        {/* Fixed 400px height, so the needed width floors at ~600 CSS px
+            rather than tracking the viewport. Same reasoning as HeroSlider. */}
+        <PhotoSlot
+          alt={spitiPage.bannerAlt}
+          sizes="(max-width: 600px) 600px, 100vw"
+          priority
+          hideLabel
+        />
         <span className="scrim-lr absolute inset-0" aria-hidden="true" />
 
         <div className="container-page relative flex h-full flex-col justify-center">

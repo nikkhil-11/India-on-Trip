@@ -8,9 +8,28 @@ import { spitiPackagesExcept } from "../packages";
  * Everything the sheet states is set here verbatim in substance; everything it
  * is silent on stays a visible bracketed placeholder rather than a guess.
  *
- * Still unconfirmed by the sheet: per-day drive times and distances, monthly
- * temperature and snow levels, the cancellation table, network and ATM detail,
- * the solo-traveller and age policies, and all three reviews.
+ * Drive times and distances come from Google Maps, read on 2 Dec 2026 in
+ * Driving mode, from the route it ranks fastest, taking the lower bound where
+ * Maps gives a range, with 30 minutes then taken off each drive time at the
+ * owner's instruction.
+ *
+ * Queried with departure set to Tue 15 Jun 2027, not the live date. Asked for a
+ * winter departure Maps refuses the Spiti roads and reroutes the long way round
+ * — Tabo to Kaza comes back as 624 km against a real 64 — so a summer departure
+ * is the only way to get the actual road out of it. Distances are the physical
+ * road either way; the times are clear-road summer estimates, so a winter run
+ * takes considerably longer than the figure shown.
+ *
+ * Multi-stop days were measured in chained segments and summed, because Maps
+ * caps a route at three stops once a departure time is set.
+ *
+ * Day 8 covers both the Kalpa–Shimla drive and the overnight bus on to Delhi,
+ * so its figures are the two legs added together. Day 9 is an arrival morning
+ * with no drive of its own, so both fields are an em dash.
+ *
+ * Still unconfirmed by the sheet: monthly temperature and snow levels, the
+ * cancellation table, network and ATM detail, the solo-traveller and age
+ * policies, and all three reviews.
  */
 export const winterSpitiValleyGroupTrip: Trip = {
   title: "Winter Spiti Valley Group Trip",
@@ -159,10 +178,13 @@ export const winterSpitiValleyGroupTrip: Trip = {
       n: 1,
       title: "Delhi — overnight journey to Shimla",
       summary: "Evening assembly in Delhi and an overnight Volvo to the hills.",
-      details:
-        "Assemble at the boarding point, ISBT Kashmiri Gate in Delhi, and meet your trip captain and co-travellers. Begin the overnight journey to Shimla in a comfortable semi-sleeper Volvo. Exact boarding details are shared 12–24 hours before departure.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "Assemble at the boarding point, ISBT Kashmiri Gate in Delhi, and meet your trip captain and co-travellers",
+        "Begin the overnight journey to Shimla in a comfortable semi-sleeper Volvo",
+        "Exact boarding details are shared 12–24 hours before departure",
+      ],
+      drive: "5h 40m",
+      distance: "391 km",
       stay: "Overnight journey",
       meals: "No meals",
     },
@@ -171,10 +193,14 @@ export const winterSpitiValleyGroupTrip: Trip = {
       title: "Shimla → Chitkul / Sangla",
       summary:
         "Kufri, Narkanda and Kinnaur Gate on the way to the last village.",
-      details:
-        "Arrive in Shimla in the morning and begin the scenic drive toward Chitkul, the last inhabited village near the Indo-China border. En route, drive through Kufri, Narkanda and Kinnaur Gate, the rock tunnel, with views of snow-covered peaks and the Baspa river. Visit Mathi Temple and Hindustan ka Akhri Dhaba, and reach Chitkul or Sangla by evening.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "Arrive in Shimla in the morning and begin the scenic drive toward Chitkul, the last inhabited village near the Indo-China border",
+        "Drive through Kufri, Narkanda and Kinnaur Gate, the rock tunnel, with views of snow-covered peaks and the Baspa river",
+        "Visit Mathi Temple and Hindustan ka Akhri Dhaba",
+        "Reach Chitkul or Sangla by evening",
+      ],
+      drive: "7h 00m",
+      distance: "243 km",
       stay: "Chitkul / Sangla",
       meals: "Dinner",
     },
@@ -182,10 +208,16 @@ export const winterSpitiValleyGroupTrip: Trip = {
       n: 3,
       title: "Chitkul → Tabo via Nako",
       summary: "Khab Sangam, the Ka Loops and a thousand-year-old monastery.",
-      details:
-        "After breakfast, drive toward Tabo in the Spiti Valley. Stop at Khab Sangam, the confluence of the Spiti and Sutlej rivers, then ascend the winding Ka Loops to Nako village. Visit Nako lake and Nako Monastery, with views of the Trans-Himalayan range, and take the optional detour to Gue Monastery — home of the mummy — if time allows. Arrive in Tabo by evening and visit the ancient Tabo Monastery, more than 1,000 years old.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "After breakfast, drive toward Tabo in the Spiti Valley",
+        "Stop at Khab Sangam, the confluence of the Spiti and Sutlej rivers",
+        "Ascend the winding Ka Loops to Nako village",
+        "Visit Nako lake and Nako Monastery, with views of the Trans-Himalayan range",
+        "Optional detour to Gue Monastery — home of the mummy — if time allows",
+        "Arrive in Tabo by evening and visit the ancient Tabo Monastery, more than 1,000 years old",
+      ],
+      drive: "5h 30m",
+      distance: "211 km",
       stay: "Tabo / Nako",
       meals: "Breakfast, Dinner",
     },
@@ -193,10 +225,14 @@ export const winterSpitiValleyGroupTrip: Trip = {
       n: 4,
       title: "Tabo → Kaza via Dhankar",
       summary: "A cliff-top monastery above the Spiti–Pin confluence.",
-      details:
-        "Post breakfast, head toward Kaza. En route, visit Dhankar Monastery and Dhankar village, overlooking the Spiti–Pin river confluence, and Lingti waterfall. Reach Kaza by evening.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "Post breakfast, head toward Kaza",
+        "En route, visit Dhankar Monastery and Dhankar village, overlooking the Spiti–Pin river confluence",
+        "Stop at Lingti waterfall",
+        "Reach Kaza by evening",
+      ],
+      drive: "2h 00m",
+      distance: "64 km",
       stay: "Kaza",
       meals: "Breakfast, Dinner",
     },
@@ -204,10 +240,15 @@ export const winterSpitiValleyGroupTrip: Trip = {
       n: 5,
       title: "Kaza region — Hikkim, Komic & Langza",
       summary: "The world's highest post office, café and a giant Buddha.",
-      details:
-        "After breakfast, explore the world's highest inhabited villages. Send postcards from the world's highest post office at Hikkim, eat at the world's highest café in Komic, and witness the majestic Buddha statue and fossil-rich terrain at Langza. Return to Kaza by evening.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "After breakfast, explore the world's highest inhabited villages",
+        "Send postcards from the world's highest post office at Hikkim",
+        "Eat at the world's highest café in Komic",
+        "Witness the majestic Buddha statue and fossil-rich terrain at Langza",
+        "Return to Kaza by evening",
+      ],
+      drive: "1h 30m",
+      distance: "46 km",
       stay: "Kaza",
       meals: "Breakfast, Dinner",
     },
@@ -215,10 +256,15 @@ export const winterSpitiValleyGroupTrip: Trip = {
       n: 6,
       title: "Kaza region — Key Monastery, Kibber & Chicham",
       summary: "Spiti's iconic monastery and Asia's highest bridge.",
-      details:
-        "Post breakfast, continue exploring the Kaza region. Visit Key Monastery, dramatically perched on a hilltop, head to Chicham Bridge, Asia's highest suspension bridge, and explore Kibber village, famous for snow leopard sightings. Return to Kaza by evening.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "Post breakfast, continue exploring the Kaza region",
+        "Visit Key Monastery, dramatically perched on a hilltop",
+        "Head to Chicham Bridge, Asia's highest suspension bridge",
+        "Explore Kibber village, famous for snow leopard sightings",
+        "Return to Kaza by evening",
+      ],
+      drive: "1h 30m",
+      distance: "48 km",
       stay: "Kaza",
       meals: "Breakfast, Dinner",
     },
@@ -226,10 +272,14 @@ export const winterSpitiValleyGroupTrip: Trip = {
       n: 7,
       title: "Kaza → Kalpa, and Roghi",
       summary: "Reckong Peo, Suicide Point and the Kinnaur Kailash range.",
-      details:
-        "After breakfast, start the return journey toward Kalpa. Stop at Reckong Peo for lunch and local shopping, then visit Suicide Point at Roghi for the views. If time permits, walk up to Kalpa Monastery and temple, with the Kinnaur Kailash range in sight.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "After breakfast, start the return journey toward Kalpa",
+        "Stop at Reckong Peo for lunch and local shopping",
+        "Visit Suicide Point at Roghi for the views",
+        "If time permits, walk up to Kalpa Monastery and temple, with the Kinnaur Kailash range in sight",
+      ],
+      drive: "6h 30m",
+      distance: "232 km",
       stay: "Kalpa",
       meals: "Breakfast, Dinner",
     },
@@ -237,10 +287,13 @@ export const winterSpitiValleyGroupTrip: Trip = {
       n: 8,
       title: "Kalpa → Shimla — overnight to Delhi",
       summary: "A last morning under Kinnaur Kailash, then the road home.",
-      details:
-        "Wake to a scenic morning with views of the snow-capped Kinnaur Kailash. Post breakfast, check out and begin the drive to Shimla, with a lunch halt en route, then start the overnight return journey to Delhi.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "Wake to a scenic morning with views of the snow-capped Kinnaur Kailash",
+        "Post breakfast, check out and begin the drive to Shimla, with a lunch halt en route",
+        "Start the overnight return journey to Delhi",
+      ],
+      drive: "11h 50m",
+      distance: "610 km",
       stay: "Overnight journey",
       meals: "Breakfast",
     },
@@ -248,10 +301,12 @@ export const winterSpitiValleyGroupTrip: Trip = {
       n: 9,
       title: "Arrival in Delhi",
       summary: "Morning arrival and the end of the trip.",
-      details:
-        "Arrive in Delhi by morning. The trip ends with beautiful memories of the Spiti and Kinnaur valleys.",
-      drive: "[Confirm]",
-      distance: "[Confirm]",
+      details: [
+        "Arrive in Delhi by morning",
+        "The trip ends with beautiful memories of the Spiti and Kinnaur valleys",
+      ],
+      drive: "—",
+      distance: "—",
       stay: "Trip ends",
       meals: "No meals",
     },

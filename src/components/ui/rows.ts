@@ -24,9 +24,9 @@ export const rowStyles = {
     item: "w-[80%] shrink-0 snap-start b640:w-auto",
   },
 
-  /** Related trips: 4 / 2 at <=1280 / rail at <=640. */
+  /** Related trips: 2 columns, rail at <=640. */
   related: {
-    container: `${RAIL_BASE} b640:mx-0 b640:grid b640:grid-cols-2 b640:gap-6 b640:overflow-visible b640:px-0 b1280:grid-cols-4`,
+    container: `${RAIL_BASE} b640:mx-0 b640:grid b640:grid-cols-2 b640:gap-6 b640:overflow-visible b640:px-0`,
     item: "w-[80%] shrink-0 snap-start b640:w-auto",
   },
 

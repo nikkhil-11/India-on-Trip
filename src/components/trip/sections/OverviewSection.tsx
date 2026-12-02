@@ -74,7 +74,11 @@ export default function OverviewSection({ trip }: { trip: Trip }) {
         ))}
       </div>
 
-      {/* High-altitude advisory */}
+      {/* High-altitude advisory — hidden for now at the client's request.
+          The `altitude` data (title/points/note) is still populated on every
+          trip and still required by the `Trip` type, so restoring this is a
+          matter of deleting this comment wrapper and nothing else.
+
       <div className="mt-12 rounded-panel bg-[#FFF8D6] p-6 text-[#5C4600] max-b640:p-5">
         <h3 className="flex items-center gap-2.5 font-display text-[19px] font-extrabold !text-[#5C4600]">
           <Icon name="alert" size={21} strokeWidth={2} />
@@ -97,6 +101,7 @@ export default function OverviewSection({ trip }: { trip: Trip }) {
           {trip.altitude.note}
         </p>
       </div>
+      */}
     </section>
   );
 }

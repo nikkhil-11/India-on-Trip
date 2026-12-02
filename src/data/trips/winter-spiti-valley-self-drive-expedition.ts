@@ -17,8 +17,29 @@ import { spitiPackagesExcept } from "../packages";
  * Where the deck contradicts itself on distance, the summary table is used —
  * it is internally consistent and matches the road. The per-day pages differ
  * on Day 3 (203 km against the table's 216), Day 4 (181 against 180), Day 7
- * (265 km, which is Day 6's figure repeated — Rampur to Shimla is 116) and
- * Day 8 (109 against 110). Worth confirming with the operator.
+ * (265 km, which is Day 6's figure repeated) and Day 8 (109 against 110).
+ * Worth confirming with the operator.
+ *
+ * Drive times and distances come from Google Maps, read on 2 Dec 2026 in
+ * Driving mode, from the route it ranks fastest, taking the lower bound where
+ * Maps gives a range, with 30 minutes then taken off each drive time at the
+ * owner's instruction.
+ *
+ * Queried with departure set to Tue 15 Jun 2027, not the live date. Asked for a
+ * winter departure Maps refuses the Spiti roads and reroutes the long way round
+ * — Tabo to Kaza comes back as 624 km against a real 64 — so a summer departure
+ * is the only way to get the actual road out of it. Distances are the physical
+ * road either way; the times are clear-road summer estimates, so a winter run
+ * takes considerably longer than the figure shown.
+ *
+ * Multi-stop days were measured in chained segments and summed, because Maps
+ * caps a route at three stops once a departure time is set.
+ *
+ * Distances now come from Maps rather than the deck's summary table, and two
+ * differ a long way from it: Day 4, the Kaza exploration loop, was 180 km
+ * against Maps' 94, and Day 6 was 265 against 293. The rest are close — 126 to
+ * 127, 203 to 210, 216 to 207, 100 to 99, 116 to 126, 110 to 111. The Day 4 gap
+ * suggests the deck counts driving the loop does not cover; worth asking.
  *
  * Still unconfirmed by the deck: whether Inner Line Permits are included or
  * each driver arranges their own, the sharing basis the per-person fee assumes
@@ -173,10 +194,13 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       n: 1,
       title: "Chandigarh → Kufri",
       summary: "The convoy forms up and climbs to the briefing at Kufri.",
-      details:
-        "Kick off the expedition with a mountain drive from Chandigarh towards Shimla and up to Kufri. Please arrive at Kufri by 5:30 PM sharp for the pre-expedition briefing — we go over the journey ahead, hand out walkie-talkies and assign vehicle number stickers so the convoy runs in order from the first morning.",
-      drive: "[Confirm]",
-      distance: "126 km",
+      details: [
+        "Kick off the expedition with a mountain drive from Chandigarh towards Shimla and up to Kufri",
+        "Arrive at Kufri by 5:30 PM sharp for the pre-expedition briefing",
+        "The briefing covers the journey ahead, hands out walkie-talkies and assigns vehicle number stickers, so the convoy runs in order from the first morning",
+      ],
+      drive: "2h 50m",
+      distance: "127 km",
       stay: "Kufri",
       meals: "Dinner",
     },
@@ -184,10 +208,14 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       n: 2,
       title: "Kufri → Kalpa",
       summary: "A long winter drive into the high-altitude landscape of Kinnaur.",
-      details:
-        "The first full day of 4x4 driving runs from Kufri to Kalpa, over winding mountain roads through Narkanda and Rampur, tracing the mighty Sutlej past Karcham Dam, and on through dramatic Himalayan landscape before reaching the snow-clad village of Kalpa.",
-      drive: "[Confirm]",
-      distance: "203 km",
+      details: [
+        "The first full day of 4x4 driving, from Kufri to Kalpa",
+        "Winding mountain roads through Narkanda and Rampur",
+        "Trace the mighty Sutlej past Karcham Dam",
+        "On through dramatic Himalayan landscape to the snow-clad village of Kalpa",
+      ],
+      drive: "5h 30m",
+      distance: "210 km",
       stay: "Kalpa",
       meals: "Breakfast, Dinner",
     },
@@ -195,10 +223,13 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       n: 3,
       title: "Kalpa → Kaza",
       summary: "The most demanding terrain — snow, black ice and an off-road section.",
-      details:
-        "The hardest day's driving of the expedition: rugged mountain road, snow-covered trail and high-altitude terrain as the convoy enters Spiti Valley. Khab Sangam, Nako lake, Malling Nala and Tabo come along the way, and if time permits there is the surreal Chango Moonland as well.",
-      drive: "[Confirm]",
-      distance: "216 km",
+      details: [
+        "The hardest day's driving of the expedition: rugged mountain road, snow-covered trail and high-altitude terrain as the convoy enters Spiti Valley",
+        "Khab Sangam, Nako lake, Malling Nala and Tabo come along the way",
+        "If time permits, the surreal Chango Moonland as well",
+      ],
+      drive: "5h 20m",
+      distance: "207 km",
       stay: "Kaza",
       meals: "Breakfast, Dinner",
     },
@@ -206,10 +237,14 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       n: 4,
       title: "Kaza — 4x4 exploration begins",
       summary: "Spiti's high villages and dramatic mountain corridors.",
-      details:
-        "Take your 4x4 into the heart of Spiti, over rugged trails and snow-covered roads, to Langza, Komic, Hikkim, Chicham and Kibber. The iconic Key Monastery sits on the same loop, and the day is as much about the raw high-altitude villages as the driving.",
-      drive: "[Confirm]",
-      distance: "180 km",
+      details: [
+        "Take your 4x4 into the heart of Spiti, over rugged trails and snow-covered roads",
+        "Langza, Komic, Hikkim, Chicham and Kibber on the day's loop",
+        "The iconic Key Monastery sits on the same loop",
+        "The day is as much about the raw high-altitude villages as the driving",
+      ],
+      drive: "3h 30m",
+      distance: "94 km",
       stay: "Kaza",
       meals: "Breakfast, Dinner",
     },
@@ -217,10 +252,12 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       n: 5,
       title: "Kaza — beyond the snowline",
       summary: "Frozen valleys and untamed trails on the convoy's choice of route.",
-      details:
-        "Push further into the frozen wilderness of Pin Valley or Losar Valley, over snow-covered trails and rough ground. Which of the two the convoy runs is decided on the day by weather and road conditions.",
-      drive: "[Confirm]",
-      distance: "100 km",
+      details: [
+        "Push further into the frozen wilderness of Pin Valley or Losar Valley, over snow-covered trails and rough ground",
+        "Which of the two the convoy runs is decided on the day by weather and road conditions",
+      ],
+      drive: "2h 10m",
+      distance: "99 km",
       stay: "Kaza",
       meals: "Breakfast, Dinner",
     },
@@ -228,10 +265,13 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       n: 6,
       title: "Kaza → Rampur",
       summary: "The longest drive of the expedition, out of the high desert.",
-      details:
-        "Leave the high-altitude desert behind for the longest drive of the expedition, over rugged mountain roads and icy stretches, retracing the route through Tabo, Nako and the Kinnaur valley on the way down to Rampur Bushahr.",
-      drive: "[Confirm]",
-      distance: "265 km",
+      details: [
+        "Leave the high-altitude desert behind for the longest drive of the expedition",
+        "Rugged mountain roads and icy stretches throughout",
+        "Retrace the route through Tabo, Nako and the Kinnaur valley on the way down to Rampur Bushahr",
+      ],
+      drive: "7h 40m",
+      distance: "293 km",
       stay: "Rampur",
       meals: "Breakfast, Dinner",
     },
@@ -239,10 +279,12 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       n: 7,
       title: "Rampur → Shimla",
       summary: "From mountain trails to the Grand Gala Night.",
-      details:
-        "Leave Rampur and cruise through winding Himalayan roads and valleys to Shimla. As the wheels stop, the celebrations begin — the whole expedition crew gathers for the Grand Gala Night.",
-      drive: "[Confirm]",
-      distance: "116 km",
+      details: [
+        "Leave Rampur and cruise through winding Himalayan roads and valleys to Shimla",
+        "As the wheels stop, the celebrations begin — the whole expedition crew gathers for the Grand Gala Night",
+      ],
+      drive: "3h 10m",
+      distance: "126 km",
       stay: "Shimla",
       meals: "Breakfast, Dinner",
     },
@@ -250,10 +292,12 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       n: 8,
       title: "Shimla → Chandigarh",
       summary: "The journey ends, the adventure lives on.",
-      details:
-        "A final drive from Shimla down to Chandigarh brings the winter 4x4 expedition to a close. The expedition ends here — with snowy trails driven, remote Himalayan valleys reached, and stories worth retelling.",
-      drive: "[Confirm]",
-      distance: "110 km",
+      details: [
+        "A final drive from Shimla down to Chandigarh brings the winter 4x4 expedition to a close",
+        "The expedition ends here — with snowy trails driven, remote Himalayan valleys reached, and stories worth retelling",
+      ],
+      drive: "2h 10m",
+      distance: "111 km",
       stay: "Expedition ends",
       meals: "Breakfast",
     },
