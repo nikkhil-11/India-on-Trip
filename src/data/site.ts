@@ -1,12 +1,18 @@
 import type { IconName } from "@/components/ui/Icon";
 
-export const PHONE = process.env.NEXT_PUBLIC_PHONE ?? "";
-export const EMAIL = process.env.NEXT_PUBLIC_EMAIL ?? "";
+/**
+ * Confirmed business contact details. These are the published defaults so the
+ * site shows them everywhere without needing dashboard configuration; an env
+ * var still wins where one is set, which is how a staging deploy can point
+ * somewhere else.
+ */
+export const PHONE = process.env.NEXT_PUBLIC_PHONE || "+91 9988373814";
+export const EMAIL = process.env.NEXT_PUBLIC_EMAIL || "indiaontripofficial@gmail.com";
+export const ADDRESS = "SCO-103, Sector 119, SAS Nagar, Mohali, Punjab 160055, India";
 
-/** Visible placeholders used until the real details are confirmed. */
-export const PHONE_LABEL = PHONE || "[Phone — to be confirmed]";
-export const EMAIL_LABEL = EMAIL || "[Email — to be confirmed]";
-export const ADDRESS_LABEL = "[Office address]";
+export const PHONE_LABEL = PHONE;
+export const EMAIL_LABEL = EMAIL;
+export const ADDRESS_LABEL = ADDRESS;
 
 export const site = {
   name: "IndiaOnTrip",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
+import EmailText from "@/components/ui/EmailText";
 import Logo from "./Logo";
 import {
   ADDRESS_LABEL,
@@ -116,8 +117,8 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <Icon name="mail" size={17} className="mt-0.5 shrink-0 text-yellow" />
                 {EMAIL ? (
-                  <a href={`mailto:${EMAIL}`} className="break-all transition-colors hover:text-yellow">
-                    {EMAIL_LABEL}
+                  <a href={`mailto:${EMAIL}`} className="break-words transition-colors hover:text-yellow">
+                    <EmailText email={EMAIL_LABEL} />
                   </a>
                 ) : (
                   <span>{EMAIL_LABEL}</span>

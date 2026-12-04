@@ -10,6 +10,7 @@ export const tripSections = [
   { id: "exclusions", label: "Exclusions" },
   { id: "batches", label: "Batches" },
   { id: "packing", label: "Things to Pack" },
+  { id: "payment", label: "Payment Policy" },
   { id: "faqs", label: "FAQs" },
 ] as const;
 
@@ -26,6 +27,7 @@ export const tripSections = [
  */
 export default function SectionTabs({ batchesLabel }: { batchesLabel?: string }) {
   const [activeId, setActiveId] = useState<string>(tripSections[0].id);
+  const [overflow, setOverflow] = useState({ left: false, right: false });
   const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -53,6 +55,36 @@ export default function SectionTabs({ batchesLabel }: { batchesLabel?: string })
     return () => observer.disconnect();
   }, []);
 
+  /**
+   * Tracks whether the rail is scrolled away from either end.
+   *
+   * The scrollbar is deliberately hidden, so without this a tab past the right
+   * edge is invisible with nothing to suggest it exists — which is exactly how
+   * FAQs went missing once an eighth tab was added.
+   */
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      setOverflow({
+        left: list.scrollLeft > 1,
+        right: max > 1 && list.scrollLeft < max - 1,
+      });
+    };
+
+    update();
+    list.addEventListener("scroll", update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(list);
+
+    return () => {
+      list.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, []);
+
   // Keep the active tab in view on narrow screens.
   useEffect(() => {
     const active = listRef.current?.querySelector<HTMLElement>(`[data-tab="${activeId}"]`);
@@ -64,34 +96,55 @@ export default function SectionTabs({ batchesLabel }: { batchesLabel?: string })
       aria-label="Trip sections"
       className="sticky top-[76px] z-40 -mx-6 border-b border-line bg-white px-6"
     >
-      <ul
-        ref={listRef}
-        className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {tripSections.map((section) => {
-          const active = section.id === activeId;
-          // A privately-sold trip lists rates, not fixed departures.
-          const label = section.id === "batches" && batchesLabel ? batchesLabel : section.label;
-          return (
-            <li key={section.id} className="shrink-0">
-              <a
-                href={`#${section.id}`}
-                data-tab={section.id}
-                aria-current={active ? "true" : undefined}
-                className={clsx(
-                  "relative flex h-[52px] items-center px-4 text-[14.5px] font-bold transition-colors",
-                  active ? "text-deep" : "text-muted hover:text-primary",
-                )}
-              >
-                {label}
-                {active ? (
-                  <span className="absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-yellow" aria-hidden="true" />
-                ) : null}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="relative">
+        {overflow.left ? (
+          <span
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent"
+            aria-hidden="true"
+          />
+        ) : null}
+        {overflow.right ? (
+          <span
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent"
+            aria-hidden="true"
+          />
+        ) : null}
+
+        <ul
+          ref={listRef}
+          className="flex gap-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {tripSections.map((section) => {
+            const active = section.id === activeId;
+            // A privately-sold trip lists rates, not fixed departures.
+            const label =
+              section.id === "batches" && batchesLabel
+                ? batchesLabel
+                : section.label;
+            return (
+              <li key={section.id} className="shrink-0">
+                <a
+                  href={`#${section.id}`}
+                  data-tab={section.id}
+                  aria-current={active ? "true" : undefined}
+                  className={clsx(
+                    "relative flex h-[52px] items-center px-2.5 text-[14.5px] font-bold transition-colors",
+                    active ? "text-deep" : "text-muted hover:text-primary",
+                  )}
+                >
+                  {label}
+                  {active ? (
+                    <span
+                      className="absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-yellow"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </nav>
   );
 }

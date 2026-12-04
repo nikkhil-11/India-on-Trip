@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/ui/Icon";
+import { tripHref } from "./trip-slugs";
 
 export type HeroSlide = {
   eyebrow: string;
@@ -24,7 +25,26 @@ export const heroSlides: HeroSlide[] = [
     ],
     cta: { label: "Plan Your Spiti Trip Now", href: "#enquiry" },
     secondaryHref: "/spiti-valley",
+    image: "/images/hero/spiti-monastery-snow.jpg",
     imageAlt: "Spiti Valley under snow with a hilltop monastery",
+  },
+  {
+    eyebrow: "4x4 Winter Self-Drive Expedition",
+    title: "Drive Into Frozen Spiti",
+    text: "Eight days from Chandigarh into the frozen heart of Spiti in your own 4x4 — one convoy, an expedition lead vehicle and support on the road.",
+    chips: [
+      { icon: "car", label: "Self-Drive Convoy" },
+      { icon: "clock", label: "7N / 8D" },
+      { icon: "route", label: "About 1,316 km" },
+      { icon: "headset", label: "Convoy Support" },
+    ],
+    cta: {
+      label: "See the Expedition",
+      href: tripHref("winter-spiti-valley-self-drive-expedition", "4x4 Winter Self-Drive Expedition"),
+    },
+    secondaryHref: "/spiti-valley",
+    image: "/images/hero/spiti-4x4-convoy.jpg",
+    imageAlt: "A convoy of 4x4 SUVs on the snow beside Chicham bridge in Spiti",
   },
   {
     eyebrow: "Himachal Adventures",
@@ -38,8 +58,30 @@ export const heroSlides: HeroSlide[] = [
     ],
     cta: { label: "Explore Himachal", href: "#himachal-packages" },
     secondaryHref: "#himachal-packages",
-    imageAlt: "Deodar forests and snow peaks above a Himachal valley",
+    image: "/images/hero/himachal-snow-village.jpg",
+    imageAlt: "Snow-covered wooden houses and deodar forest in a Himachal valley",
   },
+  {
+    eyebrow: "Beyond the Mountains",
+    title: "Kerala Backwaters & Beyond",
+    text: "Backwaters, tea hills and the Malabar coast — our domestic trips run well past the Himalaya.",
+    chips: [
+      { icon: "leaf", label: "Backwaters" },
+      { icon: "mountain", label: "Tea Hills" },
+      { icon: "sun", label: "Malabar Coast" },
+      { icon: "compass", label: "Domestic Trips" },
+    ],
+    cta: { label: "Explore Domestic Trips", href: "#domestic-trips" },
+    secondaryHref: "#domestic-trips",
+    image: "/images/hero/kerala-backwaters-houseboat.jpg",
+    imageAlt: "A houseboat moored beside palm-fringed Kerala backwaters",
+  },
+  /*
+   * Last of the five because it is the only slide still on the placeholder
+   * illustration — the photo set supplied covers Spiti, Himachal and Kerala
+   * but holds nothing of a weekend trek. Drop a 1000px-wide (or better) shot
+   * into `public/images/hero/` and set `image` to finish the deck.
+   */
   {
     eyebrow: "Weekend Group Trips",
     title: "Weekend Getaways, Big Experiences",

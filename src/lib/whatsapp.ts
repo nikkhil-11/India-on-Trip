@@ -1,11 +1,15 @@
 /**
  * WhatsApp deep links.
  *
- * The number is intentionally empty until the business confirms it. Until then
- * `whatsappEnabled` is false and every WhatsApp CTA falls back to the on-page
- * enquiry form rather than linking somewhere that does not exist.
+ * The confirmed business number is the default, so the WhatsApp CTAs work on
+ * any deploy without dashboard configuration. An env var still wins where one
+ * is set. `whatsappEnabled` stays as the guard: blank the env var deliberately
+ * and every CTA falls back to the on-page enquiry form rather than linking
+ * somewhere that does not exist.
  */
-export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+export const WHATSAPP_NUMBER = (
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919988373814"
+).replace(/\D/g, "");
 
 export const whatsappEnabled = WHATSAPP_NUMBER.length > 0;
 

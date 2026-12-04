@@ -630,6 +630,31 @@ export const winterSpitiValleyGroupTrip: Trip = {
     },
   ],
 
+  paymentPolicy: {
+    rows: [
+      {
+        stage: "Booking advance",
+        amount: "[Placeholder]",
+        due: "[On booking — confirm]",
+      },
+      {
+        stage: "Second instalment",
+        amount: "[Placeholder]",
+        due: "[30 days before departure — confirm]",
+      },
+      {
+        stage: "Balance",
+        amount: "[Placeholder]",
+        due: "[15 days before departure — confirm]",
+      },
+    ],
+    notes: [
+      "[Accepted payment modes — confirm]",
+      "[Whether GST and other taxes are included in the quoted cost — confirm]",
+      "[The point at which a booking is treated as confirmed — confirm]",
+    ],
+  },
+
   cancellationPolicy: {
     rows: [
       {

@@ -3,7 +3,7 @@ import { Manrope, Inter } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
-import { site } from "@/data/site";
+import { EMAIL, PHONE, site } from "@/data/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 
 /**
  * Organization data is limited to facts we actually have. Phone, email and
- * address are left out until confirmed rather than published as placeholders.
+ * address are confirmed and published; registrations are not, so they stay out.
  */
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -48,6 +48,16 @@ const organizationJsonLd = {
   slogan: site.tagline,
   description: site.description,
   areaServed: "IN",
+  telephone: PHONE,
+  email: EMAIL,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "SCO-103, Sector 119",
+    addressLocality: "SAS Nagar, Mohali",
+    addressRegion: "Punjab",
+    postalCode: "160055",
+    addressCountry: "IN",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

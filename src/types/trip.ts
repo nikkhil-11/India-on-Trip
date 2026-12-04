@@ -107,6 +107,16 @@ export type Trip = {
 
   packing: { title: string; icon: IconName; items: string[] }[];
   responsible: { icon: IconName; text: string }[];
+  /**
+   * What is paid when. Follows the same rule as `cancellationPolicy`: every
+   * figure stays a visible bracketed placeholder until the operator confirms
+   * the terms, because an invented instalment on a booking page is worse than
+   * an obvious gap.
+   */
+  paymentPolicy: {
+    rows: { stage: string; amount: string; due: string }[];
+    notes: string[];
+  };
   cancellationPolicy: { rows: { period: string; refund: string }[]; link: string };
   faqs: { q: string; a: string }[];
   reviews: { name: string; initials: string; city: string; dest: string; text: string }[];

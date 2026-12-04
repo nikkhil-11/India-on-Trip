@@ -63,6 +63,62 @@ export function RouteResponsible({ trip }: { trip: Trip }) {
   );
 }
 
+/**
+ * Sits between Things to Pack and the FAQs in the tab order, and immediately
+ * before the cancellation table in the page — the two policy blocks read as a
+ * pair, and a visitor who wants one usually wants the other.
+ */
+export function PaymentPolicy({ trip }: { trip: Trip }) {
+  return (
+    <section id="payment" className="spy-section mt-14">
+      <h2 className="t-h2">Payment Policy</h2>
+
+      <div className="mt-6 overflow-x-auto rounded-panel border border-line">
+        <table className="w-full min-w-[520px] border-collapse text-left">
+          <caption className="bg-white px-5 pt-5 text-left text-[13.5px] text-muted">
+            Amounts and due dates are placeholders until the policy is confirmed.
+          </caption>
+          <thead>
+            <tr className="bg-light">
+              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+                Stage
+              </th>
+              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+                Amount
+              </th>
+              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+                Due
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {trip.paymentPolicy.rows.map((row) => (
+              <tr key={row.stage} className="border-t border-line">
+                <th scope="row" className="px-5 py-4 text-[14px] font-semibold text-deep">
+                  {row.stage}
+                </th>
+                <td className="px-5 py-4 text-[14px] font-bold text-deep">{row.amount}</td>
+                <td className="px-5 py-4 text-[14px] text-body">{row.due}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {trip.paymentPolicy.notes.length > 0 ? (
+        <ul className="mt-5 space-y-2.5">
+          {trip.paymentPolicy.notes.map((note) => (
+            <li key={note} className="flex items-start gap-2.5 text-[14.5px] leading-[1.7] text-body">
+              <Icon name="info" size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-primary" />
+              {note}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
+  );
+}
+
 export function CancellationPolicy({ trip }: { trip: Trip }) {
   return (
     <section className="mt-14">

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon, { type IconName } from "@/components/ui/Icon";
+import EmailText from "@/components/ui/EmailText";
 import ContactEnquiry from "@/components/forms/ContactEnquiry";
 import { ADDRESS_LABEL, EMAIL, EMAIL_LABEL, PHONE, PHONE_LABEL, site } from "@/data/site";
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-const detailItems: { icon: IconName; label: string; value: string; href?: string }[] = [
+const detailItems: { icon: IconName; label: string; value: React.ReactNode; href?: string }[] = [
   {
     icon: "phone",
     label: "Call us",
@@ -25,7 +26,7 @@ const detailItems: { icon: IconName; label: string; value: string; href?: string
   {
     icon: "mail",
     label: "Email us",
-    value: EMAIL_LABEL,
+    value: <EmailText email={EMAIL_LABEL} />,
     href: EMAIL ? `mailto:${EMAIL}` : undefined,
   },
   { icon: "pin", label: "Visit us", value: ADDRESS_LABEL },

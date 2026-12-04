@@ -15,6 +15,7 @@ import {
   FaqSection,
   InclusionsSection,
   PackingSection,
+  PaymentPolicy,
   RelatedTrips,
   ReviewsSection,
   RouteResponsible,
@@ -137,6 +138,7 @@ export default async function TripPage({ params }: PageProps<"/spiti-valley/[slu
             {trip.privateRates ? <PrivateRates trip={trip} /> : <BatchesSection />}
             <PackingSection trip={trip} />
             <RouteResponsible trip={trip} />
+            <PaymentPolicy trip={trip} />
             <CancellationPolicy trip={trip} />
             <FaqSection trip={trip} />
             <ReviewsSection trip={trip} />
