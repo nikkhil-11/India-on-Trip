@@ -37,22 +37,55 @@ export default function SectionTabs({ batchesLabel }: { batchesLabel?: string })
       .map((section) => document.getElementById(section.id))
       .filter((element): element is HTMLElement => element !== null);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visible.set(entry.target.id, entry.isIntersecting);
-        }
+    /*
+      Ignores the band hidden behind the sticky chrome (utility bar + nav) and
+      this tab bar, and treats only the upper part of the viewport as
+      "current".
 
-        const first = tripSections.find((section) => visible.get(section.id));
-        if (first) setActiveId(first.id);
-      },
-      // Ignores the band hidden behind the header + tab bar, and treats only
-      // the upper part of the viewport as "current".
-      { rootMargin: "-150px 0px -55% 0px", threshold: 0 },
-    );
+      The size of that band is read back off `.spy-section`'s own
+      scroll-margin-top rather than written out here as a number. That is the
+      same `--spy-offset` a `#section` jump lands on, so the heading a jump
+      stops at and the tab that lights up cannot disagree — and because the
+      chrome and this rail are both shorter on a phone, the one number
+      hardcoded here before (a desktop 194px) left the cutoff well below where
+      the tabs actually end on a phone and lit the next section early.
 
-    for (const element of elements) observer.observe(element);
-    return () => observer.disconnect();
+      `rootMargin` is fixed once an observer is built, and the offset changes
+      at the 640px breakpoint — which a phone turned landscape crosses — so a
+      viewport change has to rebuild it.
+    */
+    let observer: IntersectionObserver | null = null;
+
+    const connect = () => {
+      observer?.disconnect();
+
+      const offset =
+        (elements.length > 0
+          ? Number.parseFloat(getComputedStyle(elements[0]).scrollMarginTop)
+          : NaN) || 194;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            visible.set(entry.target.id, entry.isIntersecting);
+          }
+
+          const first = tripSections.find((section) => visible.get(section.id));
+          if (first) setActiveId(first.id);
+        },
+        { rootMargin: `-${offset}px 0px -55% 0px`, threshold: 0 },
+      );
+
+      for (const element of elements) observer.observe(element);
+    };
+
+    connect();
+    window.addEventListener("resize", connect);
+
+    return () => {
+      window.removeEventListener("resize", connect);
+      observer?.disconnect();
+    };
   }, []);
 
   /**
@@ -94,7 +127,7 @@ export default function SectionTabs({ batchesLabel }: { batchesLabel?: string })
   return (
     <nav
       aria-label="Trip sections"
-      className="sticky top-[76px] z-40 -mx-6 border-b border-line bg-white px-6"
+      className="sticky top-[var(--chrome-h)] z-40 mx-[calc(var(--gutter)*-1)] px-[var(--gutter)] border-b border-line bg-white"
     >
       <div className="relative">
         {overflow.left ? (
@@ -128,7 +161,7 @@ export default function SectionTabs({ batchesLabel }: { batchesLabel?: string })
                   data-tab={section.id}
                   aria-current={active ? "true" : undefined}
                   className={clsx(
-                    "relative flex h-[52px] items-center px-2.5 text-[14.5px] font-bold transition-colors",
+                    "relative flex h-[52px] items-center px-2.5 text-[14.5px] font-bold transition-colors max-b640:h-12 max-b640:px-2 max-b640:text-[13.5px]",
                     active ? "text-deep" : "text-muted hover:text-primary",
                   )}
                 >

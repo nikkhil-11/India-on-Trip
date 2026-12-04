@@ -12,10 +12,10 @@ import type { Trip } from "@/types/trip";
 
 export function InclusionsSection({ trip }: { trip: Trip }) {
   return (
-    <section id="inclusions" className="spy-section mt-14">
+    <section id="inclusions" className="spy-section mt-14 max-b640:mt-10">
       <h2 className="t-h2">Inclusions &amp; Exclusions</h2>
 
-      <div className="mt-6 grid grid-cols-2 gap-6 max-b760:grid-cols-1">
+      <div className="mt-6 grid grid-cols-2 gap-6 max-b760:grid-cols-1 max-b640:mt-5 max-b640:gap-3">
         <InclusionCard title="What's included" items={trip.inclusions} tone="included" />
         <InclusionCard id="exclusions" title="What's not included" items={trip.exclusions} tone="excluded" />
       </div>
@@ -25,8 +25,8 @@ export function InclusionsSection({ trip }: { trip: Trip }) {
 
 export function PackingSection({ trip }: { trip: Trip }) {
   return (
-    <section id="packing" className="spy-section mt-14">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+    <section id="packing" className="spy-section mt-14 max-b640:mt-10">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 max-b640:gap-x-4 max-b640:gap-y-3">
         <div>
           <h2 className="t-h2">Things to Pack</h2>
           <p className="mt-2 text-[15px] text-muted">Everything we recommend carrying — download the list to tick off as you pack.</p>
@@ -34,7 +34,7 @@ export function PackingSection({ trip }: { trip: Trip }) {
         <DownloadPackingList trip={trip} />
       </div>
 
-      <div className="mt-8 grid grid-cols-2 gap-6 max-b760:grid-cols-1">
+      <div className="mt-8 grid grid-cols-2 gap-6 max-b760:grid-cols-1 max-b640:mt-6 max-b640:gap-3">
         {trip.packing.map((group) => (
           <PackingGroup key={group.title} title={group.title} icon={group.icon} items={group.items} />
         ))}
@@ -45,13 +45,13 @@ export function PackingSection({ trip }: { trip: Trip }) {
 
 export function RouteResponsible({ trip }: { trip: Trip }) {
   return (
-    <section className="mt-14">
+    <section className="mt-14 max-b640:mt-10">
       <RouteTimeline stops={trip.routeStops} />
 
-      <h2 className="t-h2 mt-12">Responsible Travel</h2>
-      <ul className="mt-6 grid grid-cols-5 gap-4 max-b900:grid-cols-2 max-b420:grid-cols-1">
+      <h2 className="t-h2 mt-12 max-b640:mt-9">Responsible Travel</h2>
+      <ul className="mt-6 grid grid-cols-5 gap-4 max-b900:grid-cols-2 max-b640:mt-5 max-b640:gap-2.5 max-b420:grid-cols-1">
         {trip.responsible.map((item) => (
-          <li key={item.text} className="rounded-card border border-line bg-white p-5 shadow-card">
+          <li key={item.text} className="rounded-card border border-line bg-white p-5 shadow-card max-b640:p-4">
             <span className="grid h-10 w-10 place-items-center rounded-btn bg-tint text-primary" aria-hidden="true">
               <Icon name={item.icon} size={20} />
             </span>
@@ -70,23 +70,23 @@ export function RouteResponsible({ trip }: { trip: Trip }) {
  */
 export function PaymentPolicy({ trip }: { trip: Trip }) {
   return (
-    <section id="payment" className="spy-section mt-14">
+    <section id="payment" className="spy-section mt-14 max-b640:mt-10">
       <h2 className="t-h2">Payment Policy</h2>
 
       <div className="mt-6 overflow-x-auto rounded-panel border border-line">
         <table className="w-full min-w-[520px] border-collapse text-left">
-          <caption className="bg-white px-5 pt-5 text-left text-[13.5px] text-muted">
+          <caption className="bg-white px-5 pt-5 text-left text-[13.5px] text-muted max-b640:px-4 max-b640:pt-4">
             Amounts and due dates are placeholders until the policy is confirmed.
           </caption>
           <thead>
             <tr className="bg-light">
-              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted max-b640:px-4">
                 Stage
               </th>
-              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted max-b640:px-4">
                 Amount
               </th>
-              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted max-b640:px-4">
                 Due
               </th>
             </tr>
@@ -94,11 +94,11 @@ export function PaymentPolicy({ trip }: { trip: Trip }) {
           <tbody>
             {trip.paymentPolicy.rows.map((row) => (
               <tr key={row.stage} className="border-t border-line">
-                <th scope="row" className="px-5 py-4 text-[14px] font-semibold text-deep">
+                <th scope="row" className="px-5 py-4 text-[14px] font-semibold text-deep max-b640:px-4 max-b640:py-3">
                   {row.stage}
                 </th>
-                <td className="px-5 py-4 text-[14px] font-bold text-deep">{row.amount}</td>
-                <td className="px-5 py-4 text-[14px] text-body">{row.due}</td>
+                <td className="px-5 py-4 text-[14px] font-bold text-deep max-b640:px-4 max-b640:py-3">{row.amount}</td>
+                <td className="px-5 py-4 text-[14px] text-body max-b640:px-4 max-b640:py-3">{row.due}</td>
               </tr>
             ))}
           </tbody>
@@ -121,20 +121,20 @@ export function PaymentPolicy({ trip }: { trip: Trip }) {
 
 export function CancellationPolicy({ trip }: { trip: Trip }) {
   return (
-    <section className="mt-14">
+    <section className="mt-14 max-b640:mt-10">
       <h2 className="t-h2">Cancellation Policy</h2>
 
       <div className="mt-6 overflow-x-auto rounded-panel border border-line">
         <table className="w-full min-w-[420px] border-collapse text-left">
-          <caption className="bg-white px-5 pt-5 text-left text-[13.5px] text-muted">
+          <caption className="bg-white px-5 pt-5 text-left text-[13.5px] text-muted max-b640:px-4 max-b640:pt-4">
             Periods and refunds are placeholders until the policy is confirmed.
           </caption>
           <thead>
             <tr className="bg-light">
-              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted max-b640:px-4">
                 Period
               </th>
-              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+              <th scope="col" className="px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.06em] text-muted max-b640:px-4">
                 Refund
               </th>
             </tr>
@@ -142,10 +142,10 @@ export function CancellationPolicy({ trip }: { trip: Trip }) {
           <tbody>
             {trip.cancellationPolicy.rows.map((row) => (
               <tr key={row.period} className="border-t border-line">
-                <th scope="row" className="px-5 py-4 text-[14px] font-semibold text-deep">
+                <th scope="row" className="px-5 py-4 text-[14px] font-semibold text-deep max-b640:px-4 max-b640:py-3">
                   {row.period}
                 </th>
-                <td className="px-5 py-4 text-[14px] font-bold text-deep">{row.refund}</td>
+                <td className="px-5 py-4 text-[14px] font-bold text-deep max-b640:px-4 max-b640:py-3">{row.refund}</td>
               </tr>
             ))}
           </tbody>
@@ -165,7 +165,7 @@ export function CancellationPolicy({ trip }: { trip: Trip }) {
 
 export function FaqSection({ trip }: { trip: Trip }) {
   return (
-    <section id="faqs" className="spy-section mt-14">
+    <section id="faqs" className="spy-section mt-14 max-b640:mt-10">
       <h2 className="t-h2">Frequently Asked Questions</h2>
 
       <ul className="mt-6 space-y-3">
@@ -179,7 +179,7 @@ export function FaqSection({ trip }: { trip: Trip }) {
 
 export function ReviewsSection({ trip }: { trip: Trip }) {
   return (
-    <section className="mt-14">
+    <section className="mt-14 max-b640:mt-10">
       <h2 className="t-h2">Traveller Reviews</h2>
       <p className="mt-2 text-[15px] text-muted">
         Placeholders only — no ratings are shown until real reviews are collected.
@@ -204,8 +204,8 @@ export function ReviewsSection({ trip }: { trip: Trip }) {
 
 export function RelatedTrips({ trip }: { trip: Trip }) {
   return (
-    <section className="mt-14">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+    <section className="mt-14 max-b640:mt-10">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 max-b640:gap-x-4 max-b640:gap-y-3">
         <h2 className="t-h2">More Ways to Explore {trip.destination.replace(/\s*Valley\s*/i, "")}</h2>
         <Link
           href={trip.destinationHref}

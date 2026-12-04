@@ -13,11 +13,11 @@ export default function WhyTravel() {
           align="center"
         />
 
-        <ul className="mt-12 grid grid-cols-6 gap-5 max-b1180:grid-cols-3 max-b760:grid-cols-2 max-b420:grid-cols-1">
+        <ul className="mt-12 grid grid-cols-6 gap-5 max-b1180:grid-cols-3 max-b760:grid-cols-2 max-b640:mt-8 max-b640:gap-x-3 max-b640:gap-y-6 max-b420:grid-cols-1">
           {whyTravel.map((item) => (
             <li key={item.title} className="text-center">
               <span
-                className="mx-auto grid h-14 w-14 place-items-center rounded-btn border-2 border-yellow text-yellow"
+                className="mx-auto grid h-14 w-14 place-items-center rounded-btn border-2 border-yellow text-yellow max-b640:h-12 max-b640:w-12"
                 aria-hidden="true"
               >
                 <Icon name={item.icon} size={26} />

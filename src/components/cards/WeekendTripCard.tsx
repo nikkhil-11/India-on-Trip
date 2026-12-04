@@ -22,7 +22,7 @@ export default function WeekendTripCard({
       )}
     >
       <Link href={item.href} className="flex h-full flex-col">
-        <div className="relative h-[180px] shrink-0">
+        <div className="relative h-[180px] shrink-0 max-b640:h-[156px]">
           <PhotoSlot src={item.image} alt={item.title} sizes={sizes} imgClassName="zoom-img" hideLabel />
           <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-yellow px-2.5 py-1 text-[12px] font-bold text-deep">
             <Icon name="clock" size={14} strokeWidth={2} />
@@ -30,7 +30,7 @@ export default function WeekendTripCard({
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-1 flex-col p-5 max-b640:p-4">
           <h3 className="font-display text-[18px] font-extrabold leading-[1.3] text-deep">{item.title}</h3>
           {item.meta ? <p className="mt-2 text-[14px] leading-[1.6] text-muted">{item.meta}</p> : null}
 

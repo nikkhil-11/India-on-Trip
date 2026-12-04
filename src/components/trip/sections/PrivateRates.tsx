@@ -20,7 +20,7 @@ export default function PrivateRates({ trip }: { trip: Trip }) {
   if (!rates) return null;
 
   return (
-    <section id="batches" className="spy-section mt-14">
+    <section id="batches" className="spy-section mt-14 max-b640:mt-10">
       <h2 className="t-h2">Pricing</h2>
       <p className="mt-2 text-[15px] text-muted">{rates.basis}</p>
 

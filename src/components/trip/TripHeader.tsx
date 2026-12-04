@@ -17,9 +17,9 @@ export default function TripHeader({ trip }: { trip: Trip }) {
         </Badge>
       </div>
 
-      <h1 className="t-h1 mt-4">{trip.title}</h1>
+      <h1 className="t-h1 mt-4 max-b640:mt-3">{trip.title}</h1>
 
-      <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-semibold text-body">
+      <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-semibold text-body max-b640:mt-3 max-b640:text-[14px]">
         <Icon name="route" size={18} className="shrink-0 text-primary" />
         {trip.route.map((stop, index) => (
           <span key={`${stop}-${index}`} className="flex items-center gap-2">

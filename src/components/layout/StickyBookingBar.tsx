@@ -35,9 +35,9 @@ export default function StickyBookingBar({
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white shadow-bar b1100:hidden">
-      <div className="flex items-center justify-between gap-4 px-5 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+      <div className="flex items-center justify-between gap-4 px-5 py-3 pb-[max(12px,env(safe-area-inset-bottom))] max-b640:gap-3 max-b640:px-4">
         <div className="min-w-0">
-          <p className="font-display text-[17px] font-extrabold leading-none text-deep">
+          <p className="font-display text-[17px] font-extrabold leading-none text-deep max-b640:text-[15.5px]">
             From {price} <span className="text-[13px] font-semibold text-muted">/person</span>
           </p>
           <p className="mt-1.5 truncate text-[12.5px] text-muted">

@@ -37,7 +37,7 @@ export function SidebarBookingPanel() {
   const state = useTripState();
 
   return (
-    <div className="sticky top-24 max-b1100:hidden">
+    <div className="sticky top-[calc(var(--chrome-h)+20px)] max-b1100:hidden">
       <BookingPanel
         trip={state.trip}
         batchId={state.batchId}
@@ -56,7 +56,7 @@ export function InlineBookingPanel() {
   const state = useTripState();
 
   return (
-    <div className="mt-8 b1100:hidden">
+    <div className="mt-8 b1100:hidden max-b640:mt-6">
       <BookingPanel
         trip={state.trip}
         batchId={state.batchId}
@@ -119,20 +119,20 @@ export function FinalCta() {
   }
 
   return (
-    <section className="mt-14 rounded-panel bg-deep p-9 max-b640:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+    <section className="mt-14 max-b640:mt-10 rounded-panel bg-deep p-9 max-b640:p-5">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 max-b640:gap-x-4 max-b640:gap-y-4">
         <div className="max-w-[560px]">
           <h2 className="font-display text-[30px] font-extrabold leading-[1.15] !text-white max-b640:text-[24px]">
             {trip.cta.heading}
           </h2>
-          <p className="mt-3 text-[16px] leading-[1.6] text-white/80">{trip.cta.text}</p>
+          <p className="mt-3 text-[16px] leading-[1.6] text-white/80 max-b640:text-[14.5px]">{trip.cta.text}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={goToForm}
-            className="inline-flex h-14 items-center justify-center gap-2 rounded-btn bg-yellow px-7 font-sans text-[16px] font-bold text-deep transition-colors hover:bg-[#F0C800]"
+            className="inline-flex h-14 items-center justify-center gap-2 rounded-btn bg-yellow px-7 font-sans text-[16px] font-bold text-deep transition-colors hover:bg-[#F0C800] max-b640:h-12 max-b640:px-5 max-b640:text-[15px]"
           >
             <Icon name="send" size={19} strokeWidth={2} />
             Send Enquiry
@@ -167,7 +167,7 @@ export function TripEnquiry() {
   const formProps = useFormProps();
 
   return (
-    <section id="trip-enquiry" className="spy-section mt-14 max-w-[920px]">
+    <section id="trip-enquiry" className="spy-section mt-14 max-b640:mt-10 max-w-[920px]">
       <EnquiryForm {...formProps} variant="inline" uid={INLINE_FORM_UID} />
     </section>
   );

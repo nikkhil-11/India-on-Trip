@@ -135,7 +135,7 @@ export default function HeroSlider() {
 
             <div className="container-page relative flex h-full flex-col justify-center pb-28 max-b640:pb-24 max-b640:pt-6">
               <div className="max-w-[660px]">
-                <p className="inline-block rounded-full bg-yellow px-3.5 py-1.5 text-[12.5px] font-extrabold uppercase tracking-[0.1em] text-deep max-b640:text-[11px] max-b640:tracking-[0.06em]">
+                <p className="inline-block rounded-full bg-yellow px-3.5 py-1.5 text-[12.5px] font-extrabold uppercase tracking-[0.1em] text-deep max-b640:text-[12px] max-b640:tracking-[0.06em]">
                   {slide.eyebrow}
                 </p>
 

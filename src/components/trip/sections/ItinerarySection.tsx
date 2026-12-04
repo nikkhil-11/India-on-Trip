@@ -21,8 +21,8 @@ export default function ItinerarySection({ trip }: { trip: Trip }) {
   const hasPdf = Boolean(trip.itineraryPdf);
 
   return (
-    <section id="itinerary" className="spy-section mt-14">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+    <section id="itinerary" className="spy-section mt-14 max-b640:mt-10">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 max-b640:gap-x-4 max-b640:gap-y-3">
         <div>
           <h2 className="t-h2">Itinerary</h2>
           <p className="mt-2 text-[15px] text-muted">
@@ -74,7 +74,7 @@ export default function ItinerarySection({ trip }: { trip: Trip }) {
         </div>
       </div>
 
-      <ol className="mt-8 space-y-4">
+      <ol className="mt-8 space-y-4 max-b640:mt-6 max-b640:space-y-3">
         {trip.days.map((day, index) => (
           <ItineraryDay
             key={day.n}

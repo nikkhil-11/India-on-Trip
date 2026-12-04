@@ -14,7 +14,7 @@ export default function SpitiPackages() {
           action={{ label: "View All Packages", href: "/spiti-valley" }}
         />
 
-        <div className={`mt-10 ${rowStyles.packages.container}`}>
+        <div className={`mt-10 max-b640:mt-6 ${rowStyles.packages.container}`}>
           {spitiPackages.map((item) => (
             <PackageCard key={item.slug} item={item} className={rowStyles.packages.item} />
           ))}

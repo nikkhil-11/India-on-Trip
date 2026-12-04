@@ -16,7 +16,10 @@ export type ButtonVariant =
   /** White fill with a hairline border. */
   | "white";
 
-/** All sizes clear the 44px minimum touch target. */
+/**
+ * All sizes clear the 44px minimum touch target, on phones too — the
+ * `max-b640:` steps below bottom out at `h-11` (44px) and never go under it.
+ */
 export type ButtonSize = "sm" | "md" | "lg" | "xl";
 
 const variants: Record<ButtonVariant, string> = {
@@ -29,10 +32,10 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-11 px-4 text-[14px]",
-  md: "h-12 px-5 text-[15px]",
-  lg: "h-[54px] px-6 text-[16px]",
-  xl: "h-14 px-7 text-[17px]",
+  sm: "h-11 px-4 text-[14px] max-b640:px-3.5",
+  md: "h-12 px-5 text-[15px] max-b640:h-11 max-b640:px-4",
+  lg: "h-[54px] px-6 text-[16px] max-b640:h-12 max-b640:px-5 max-b640:text-[15px]",
+  xl: "h-14 px-7 text-[17px] max-b640:h-12 max-b640:px-5 max-b640:text-[15px]",
 };
 
 type CommonProps = {

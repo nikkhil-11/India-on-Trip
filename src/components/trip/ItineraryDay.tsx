@@ -29,19 +29,19 @@ export default function ItineraryDay({
   ];
 
   return (
-    <li className="relative pl-16 max-b640:pl-14">
+    <li className="relative pl-16 max-b640:pl-12">
       {/* Timeline rail */}
       {isLast ? null : (
         <span
           aria-hidden="true"
-          className="absolute left-[21px] top-11 h-[calc(100%-20px)] w-0.5 bg-line max-b640:left-[21px]"
+          className="absolute left-[21px] top-11 h-[calc(100%-20px)] w-0.5 bg-line max-b640:left-[19px] max-b640:top-10"
         />
       )}
 
       <span
         aria-hidden="true"
         className={clsx(
-          "absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border-2 font-display text-[13px] font-extrabold transition-colors",
+          "absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border-2 font-display text-[13px] font-extrabold transition-colors max-b640:h-10 max-b640:w-10 max-b640:text-[12px]",
           open ? "border-primary bg-primary text-white" : "border-line bg-white text-primary",
         )}
       >
@@ -103,9 +103,9 @@ export default function ItineraryDay({
           </dl>
 
           {day.media && day.media.length > 0 ? (
-            <ul className="mt-4 grid grid-cols-3 gap-3 max-b640:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-3 gap-3 max-b640:grid-cols-2 max-b640:gap-2">
               {day.media.map((image) => (
-                <li key={image.alt} className="relative h-[130px] overflow-hidden rounded-btn">
+                <li key={image.alt} className="relative h-[130px] overflow-hidden rounded-btn max-b640:h-[104px]">
                   <PhotoSlot
                     src={image.src}
                     alt={image.alt}

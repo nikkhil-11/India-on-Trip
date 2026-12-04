@@ -46,7 +46,7 @@ export default function ReviewCarousel() {
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 max-b640:mt-5">
         <ReviewCard
           key={index}
           name={review.name}

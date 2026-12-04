@@ -68,9 +68,9 @@ export default function SpitiFilters() {
 
   return (
     <>
-      <section aria-label="Filter packages" className="border-y border-line bg-light py-6">
+      <section aria-label="Filter packages" className="border-y border-line bg-light py-6 max-b640:py-4">
         <div className="container-page">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-5 max-b640:gap-x-4 max-b640:gap-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="mr-1 inline-flex items-center gap-1.5 text-[12.5px] font-extrabold uppercase tracking-[0.08em] text-muted">
                 <Icon name="snow" size={15} strokeWidth={2} className="text-primary" />
@@ -102,7 +102,7 @@ export default function SpitiFilters() {
             </div>
           </div>
 
-          <p className="mt-5 text-[14px] font-semibold text-body" role="status">
+          <p className="mt-5 text-[14px] font-semibold text-body max-b640:mt-3 max-b640:text-[13px]" role="status">
             Showing {filtered.length} of {spitiPackages.length} Spiti Valley packages
           </p>
         </div>
@@ -116,17 +116,17 @@ export default function SpitiFilters() {
           </h2>
 
           {filtered.length > 0 ? (
-            <div className="grid grid-cols-3 gap-6 max-b1024:grid-cols-2 max-b640:grid-cols-1">
+            <div className="grid grid-cols-3 gap-6 max-b1024:grid-cols-2 max-b640:grid-cols-1 max-b640:gap-3">
               {filtered.map((item) => (
                 <PackageCard key={item.slug} item={item} />
               ))}
             </div>
           ) : (
-            <div className="rounded-panel border border-line bg-light p-10 text-center">
+            <div className="rounded-panel border border-line bg-light p-10 text-center max-b640:p-5">
               <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white text-primary" aria-hidden="true">
                 <Icon name="search" size={22} />
               </span>
-              <h2 className="mt-4 font-display text-[20px] font-extrabold text-deep">
+              <h2 className="mt-4 font-display text-[20px] font-extrabold text-deep max-b640:text-[17px]">
                 No packages match these filters
               </h2>
               <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-[1.6] text-muted">
@@ -147,7 +147,7 @@ export default function SpitiFilters() {
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-8 inline-flex h-11 items-center gap-2 text-[14px] font-bold text-primary transition-colors hover:text-deep"
+              className="mt-8 inline-flex h-11 items-center gap-2 text-[14px] font-bold text-primary transition-colors hover:text-deep max-b640:mt-6"
             >
               <Icon name="close" size={16} strokeWidth={2} />
               Clear filters

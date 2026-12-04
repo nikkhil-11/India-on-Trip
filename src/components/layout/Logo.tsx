@@ -14,6 +14,12 @@ import { site } from "@/data/site";
  * The intrinsic size below is the artwork's own aspect ratio (1.891:1). Height
  * is set in CSS and the width follows, so changing `height` is all it takes to
  * resize the lockup.
+ *
+ * Both heights ride on custom properties rather than a plain inline `height`,
+ * because an inline style cannot be answered by a media query: the phone
+ * height has to be a class to take effect. `heightSm` defaults to ~76% of the
+ * desktop height, which keeps the header lockup inside the shorter phone nav
+ * (`--nav-h`).
  */
 
 const ART = {
@@ -26,6 +32,8 @@ export default function Logo({
   showTagline = true,
   /** Rendered height of the lockup in pixels. */
   height = 54,
+  /** Rendered height at <=640px. Defaults to ~76% of `height`. */
+  heightSm,
   /** Preloads the artwork — set on the header lockup only. */
   priority = false,
   className,
@@ -33,6 +41,7 @@ export default function Logo({
   tone?: "light" | "dark";
   showTagline?: boolean;
   height?: number;
+  heightSm?: number;
   priority?: boolean;
   className?: string;
 }) {
@@ -52,8 +61,13 @@ export default function Logo({
         width={art.width}
         height={art.height}
         priority={priority}
-        style={{ height, width: "auto" }}
-        className="block"
+        style={
+          {
+            "--logo-h": `${height}px`,
+            "--logo-h-sm": `${heightSm ?? Math.round(height * 0.76)}px`,
+          } as React.CSSProperties
+        }
+        className="block h-[var(--logo-h)] w-auto max-b640:h-[var(--logo-h-sm)]"
       />
       {showTagline ? (
         <span

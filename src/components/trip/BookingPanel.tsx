@@ -70,14 +70,14 @@ export default function BookingPanel({
   );
 
   return (
-    <aside className="on-deep rounded-panel bg-deep p-6 text-white" aria-labelledby={`${uid}-panel-heading`}>
+    <aside className="on-deep rounded-panel bg-deep p-6 text-white max-b640:p-5" aria-labelledby={`${uid}-panel-heading`}>
       <h2 id={`${uid}-panel-heading`} className="sr-only">
         Enquire about this trip
       </h2>
 
       <p className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-white/65">Starting from</p>
       <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-        <span className="font-display text-[32px] font-extrabold leading-none text-white">{price}</span>
+        <span className="font-display text-[32px] font-extrabold leading-none text-white max-b640:text-[26px]">{price}</span>
         {oldPrice ? (
           <span className="text-[14px] text-white/60 line-through">{oldPrice}</span>
         ) : null}
@@ -165,7 +165,7 @@ export default function BookingPanel({
           });
           onEnquire();
         }}
-        className="mt-5 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-btn bg-yellow font-sans text-[16px] font-bold text-deep transition-colors hover:bg-[#F0C800]"
+        className="mt-5 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-btn bg-yellow font-sans text-[16px] font-bold text-deep transition-colors hover:bg-[#F0C800] max-b640:h-12 max-b640:text-[15px]"
       >
         <Icon name="send" size={19} strokeWidth={2} />
         Send Enquiry
@@ -181,7 +181,7 @@ export default function BookingPanel({
           })
         }
         {...(waHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="mt-3 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-btn border border-white/55 font-sans text-[16px] font-bold text-white transition-colors hover:bg-white/12"
+        className="mt-3 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-btn border border-white/55 font-sans text-[16px] font-bold text-white transition-colors hover:bg-white/12 max-b640:h-12 max-b640:text-[15px]"
       >
         <Icon name="chat" size={19} strokeWidth={2} />
         WhatsApp Us

@@ -7,14 +7,14 @@ import type { Trip } from "@/types/trip";
 
 export default function OverviewSection({ trip }: { trip: Trip }) {
   return (
-    <section id="overview" className="spy-section mt-14">
+    <section id="overview" className="spy-section mt-14 max-b640:mt-10">
       <h2 className="t-h2">{trip.about.heading}</h2>
-      <p className="mt-4 text-[15.5px] leading-[1.75] text-body">
+      <p className="mt-4 text-[15.5px] leading-[1.75] text-body max-b640:text-[14.5px] max-b640:leading-[1.65]">
         {trip.about.intro}
       </p>
       <AboutToggle paragraphs={trip.about.more} />
 
-      <h3 className="mt-12 font-display text-[22px] font-extrabold text-deep">
+      <h3 className="mt-12 font-display text-[22px] font-extrabold text-deep max-b640:mt-8 max-b640:text-[18px]">
         Trip Highlights
       </h3>
       <ul className="mt-5 grid grid-cols-2 gap-x-8 gap-y-3.5 max-b760:grid-cols-1">
@@ -34,7 +34,7 @@ export default function OverviewSection({ trip }: { trip: Trip }) {
         ))}
       </ul>
 
-      {/* <h3 className="mt-12 font-display text-[22px] font-extrabold text-deep">
+      {/* <h3 className="mt-12 font-display text-[22px] font-extrabold text-deep max-b640:mt-8 max-b640:text-[18px]">
         {trip.season} Weather
       </h3>
       <p className="mt-2 text-[14px] text-muted">
@@ -53,7 +53,7 @@ export default function OverviewSection({ trip }: { trip: Trip }) {
         ))}
       </div> */}
 
-      <h3 className="mt-12 font-display text-[22px] font-extrabold text-deep">
+      <h3 className="mt-12 font-display text-[22px] font-extrabold text-deep max-b640:mt-8 max-b640:text-[18px]">
         Best Places to Visit
       </h3>
       <div className={`mt-5 ${rowStyles.places.container}`}>
@@ -79,7 +79,7 @@ export default function OverviewSection({ trip }: { trip: Trip }) {
           trip and still required by the `Trip` type, so restoring this is a
           matter of deleting this comment wrapper and nothing else.
 
-      <div className="mt-12 rounded-panel bg-[#FFF8D6] p-6 text-[#5C4600] max-b640:p-5">
+      <div className="mt-12 rounded-panel bg-[#FFF8D6] p-6 text-[#5C4600] max-b640:mt-8 max-b640:p-4">
         <h3 className="flex items-center gap-2.5 font-display text-[19px] font-extrabold !text-[#5C4600]">
           <Icon name="alert" size={21} strokeWidth={2} />
           {trip.altitude.title}

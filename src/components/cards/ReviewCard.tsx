@@ -30,7 +30,7 @@ export default function ReviewCard({
   return (
     <figure
       className={clsx(
-        "flex h-full flex-col rounded-panel border border-line bg-white p-6 shadow-card",
+        "flex h-full flex-col rounded-panel border border-line bg-white p-6 shadow-card max-b640:p-4",
         className,
       )}
     >
@@ -52,9 +52,9 @@ export default function ReviewCard({
         </p>
       ) : null}
 
-      <blockquote className="mt-4 flex-1 text-[15px] leading-[1.7] text-body">{text}</blockquote>
+      <blockquote className="mt-4 flex-1 text-[15px] leading-[1.7] text-body max-b640:mt-3 max-b640:text-[14.5px]">{text}</blockquote>
 
-      <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+      <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4 max-b640:mt-4">
         <span
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-tint font-display text-[15px] font-extrabold text-primary"
           aria-hidden="true"

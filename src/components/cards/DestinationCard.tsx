@@ -35,11 +35,11 @@ export default function DestinationCard({
           </span>
         ) : null}
 
-        <div className={clsx("absolute inset-x-0 bottom-0", compact ? "p-4" : "p-5")}>
+        <div className={clsx("absolute inset-x-0 bottom-0", compact ? "p-4" : "p-5 max-b640:p-4")}>
           <h3
             className={clsx(
               "font-display font-extrabold !text-white",
-              compact ? "text-[17px] leading-[1.25]" : "text-[22px] leading-[1.2]",
+              compact ? "text-[17px] leading-[1.25]" : "text-[22px] leading-[1.2] max-b640:text-[19px]",
             )}
           >
             {item.title}

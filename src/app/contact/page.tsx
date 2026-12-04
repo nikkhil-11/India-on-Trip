@@ -35,7 +35,7 @@ const detailItems: { icon: IconName; label: string; value: React.ReactNode; href
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-deep py-14">
+      <section className="bg-deep py-14 max-b640:py-9">
         <div className="container-page">
           <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex items-center gap-2 text-[13px] text-white/70">
@@ -51,7 +51,7 @@ export default function ContactPage() {
 
           <p className="t-eyebrow !text-yellow">We&apos;re Here to Help</p>
           <h1 className="t-h1 mt-3 !text-white">Contact IndiaOnTrip</h1>
-          <p className="mt-4 max-w-[640px] text-[17px] leading-[1.65] text-white/80">
+          <p className="mt-4 max-w-[640px] text-[17px] leading-[1.65] text-white/80 max-b640:mt-3 max-b640:text-[15px]">
             Tell us your travel plan and our team will get in touch with the best options. Enquiries only — no payment
             is taken on this page.
           </p>
@@ -59,19 +59,19 @@ export default function ContactPage() {
       </section>
 
       <section className="section-y">
-        <div className="container-page grid gap-10 b1100:grid-cols-[1fr_minmax(0,520px)]">
+        <div className="container-page grid gap-10 max-b640:gap-7 b1100:grid-cols-[1fr_minmax(0,520px)]">
           <div>
             <h2 className="t-h2">Reach the travel team</h2>
-            <p className="mt-3 max-w-[560px] text-[16px] leading-[1.65] text-muted">
+            <p className="mt-3 max-w-[560px] text-[16px] leading-[1.65] text-muted max-b640:text-[14.5px]">
               Share your dates, group size and the kind of trip you have in mind. We reply with a plan, what is
               included and what it costs — before anything is confirmed.
             </p>
 
-            <ul className="mt-8 space-y-4">
+            <ul className="mt-8 space-y-4 max-b640:mt-6 max-b640:space-y-3">
               {detailItems.map((item) => (
                 <li
                   key={item.label}
-                  className="flex items-start gap-4 rounded-card border border-line bg-white p-5 shadow-card"
+                  className="flex items-start gap-4 rounded-card border border-line bg-white p-5 shadow-card max-b640:gap-3 max-b640:p-4"
                 >
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-btn bg-tint text-primary" aria-hidden="true">
                     <Icon name={item.icon} size={21} />
@@ -97,7 +97,7 @@ export default function ContactPage() {
               ))}
             </ul>
 
-            <div className="mt-8 rounded-card border border-line bg-light p-5">
+            <div className="mt-8 rounded-card border border-line bg-light p-5 max-b640:mt-6 max-b640:p-4">
               <p className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-body">
                 <Icon name="info" size={18} className="mt-0.5 shrink-0 text-primary" />
                 <span>
@@ -111,7 +111,7 @@ export default function ContactPage() {
           <div id="enquiry">
             <Suspense
               fallback={
-                <div className="rounded-panel border border-line bg-white p-10 shadow-hover">
+                <div className="rounded-panel border border-line bg-white p-10 shadow-hover max-b640:p-5">
                   <p className="text-[15px] text-muted">Loading the enquiry form…</p>
                 </div>
               }

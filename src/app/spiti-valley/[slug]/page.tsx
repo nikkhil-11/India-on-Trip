@@ -102,8 +102,8 @@ export default async function TripPage({ params }: PageProps<"/spiti-valley/[slu
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Extra bottom space so the StickyBookingBar never covers content. */}
-      <div className="container-page pb-14 pt-6 max-b1100:pb-24">
-        <nav aria-label="Breadcrumb" className="mb-5">
+      <div className="container-page pb-14 pt-6 max-b1100:pb-24 max-b640:pb-20 max-b640:pt-4">
+        <nav aria-label="Breadcrumb" className="mb-5 max-b640:mb-4">
           <ol className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
             <li>
               <Link href="/" className="transition-colors hover:text-primary">
@@ -123,7 +123,7 @@ export default async function TripPage({ params }: PageProps<"/spiti-valley/[slu
 
         <TripGallery images={trip.gallery} title={trip.title} />
 
-        <div className="mt-10 grid gap-10 b1100:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="mt-10 grid gap-10 max-b640:mt-6 max-b640:gap-7 b1100:grid-cols-[minmax(0,1fr)_400px]">
           <div className="min-w-0">
             <TripHeader trip={trip} />
             <QuickFacts facts={trip.facts} />

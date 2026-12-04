@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function SpitiValleyPage() {
   return (
     <>
-      <section className="relative h-[400px] bg-deep">
+      <section className="relative h-[400px] bg-deep max-b640:h-[330px]">
         {/* Fixed 400px height, so the needed width floors at ~600 CSS px
             rather than tracking the viewport. Same reasoning as HeroSlider. */}
         <PhotoSlot
@@ -55,7 +55,7 @@ export default function SpitiValleyPage() {
             {spitiPage.subtitle}
           </p>
 
-          <div className="mt-7">
+          <div className="mt-7 max-b640:mt-5">
             <Button href="#spiti-enquiry" variant="primary" size="lg" iconRight="arrow">
               Plan Your Spiti Trip
             </Button>
@@ -73,9 +73,9 @@ export default function SpitiValleyPage() {
             subtitle="The basics, with anything unconfirmed left clearly marked."
           />
 
-          <ul className="mt-10 grid grid-cols-3 gap-6 max-b900:grid-cols-1">
+          <ul className="mt-10 grid grid-cols-3 gap-6 max-b900:grid-cols-1 max-b640:mt-7 max-b640:gap-3">
             {aboutSpiti.map((item) => (
-              <li key={item.title} className="rounded-panel border border-line bg-white p-6 shadow-card">
+              <li key={item.title} className="rounded-panel border border-line bg-white p-6 shadow-card max-b640:p-4">
                 <span
                   className="grid h-11 w-11 place-items-center rounded-btn bg-tint text-primary"
                   aria-hidden="true"
@@ -93,15 +93,15 @@ export default function SpitiValleyPage() {
       </section>
 
       <section id="spiti-enquiry" className="section-y">
-        <div className="container-page grid gap-10 b1100:grid-cols-[1fr_440px]">
+        <div className="container-page grid gap-10 max-b640:gap-7 b1100:grid-cols-[1fr_440px]">
           <div className="min-w-0">
             <h2 className="t-h2">Not sure which Spiti trip fits?</h2>
-            <p className="mt-4 max-w-[560px] text-[16px] leading-[1.7] text-muted">
+            <p className="mt-4 max-w-[560px] text-[16px] leading-[1.7] text-muted max-b640:mt-3 max-b640:text-[14.5px]">
               Tell us when you want to travel and who is coming along. We will suggest the season and travel style
               that suits your group, and share what each option includes before anything is confirmed.
             </p>
 
-            <ul className="mt-8 space-y-3.5">
+            <ul className="mt-8 space-y-3.5 max-b640:mt-6 max-b640:space-y-3">
               {[
                 "Winter travels via Shimla and Kinnaur; summer opens the Manali side over high passes.",
                 "Group trips run on fixed departures; private trips move at your pace.",

@@ -6,12 +6,12 @@ export default function BookingSteps() {
     <div>
       <h2 className="t-h2">How to Book Your Trip With Us?</h2>
 
-      <ol className="mt-6 grid grid-cols-4 gap-6 max-b760:grid-cols-2 max-b760:gap-4">
+      <ol className="mt-6 grid grid-cols-4 gap-6 max-b760:grid-cols-2 max-b760:gap-4 max-b640:mt-5 max-b640:gap-3">
         {bookingSteps.map((step, index) => (
           <li key={step.title} className="relative">
-            <div className="h-full rounded-card border border-line bg-white p-5 shadow-card">
+            <div className="h-full rounded-card border border-line bg-white p-5 shadow-card max-b640:p-4">
               <span
-                className="float-right font-display text-[30px] font-extrabold leading-none text-tint"
+                className="float-right font-display text-[30px] font-extrabold leading-none text-tint max-b640:text-[24px]"
                 aria-hidden="true"
               >
                 {index + 1}

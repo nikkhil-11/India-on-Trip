@@ -9,13 +9,13 @@ export default function RouteTimeline({ stops }: { stops: Trip["routeStops"] }) 
   const lastIndex = stops.length - 1;
 
   return (
-    <div className="rounded-panel bg-deep p-7 max-b640:p-5">
-      <h2 className="font-display text-[22px] font-extrabold !text-white">Route</h2>
+    <div className="rounded-panel bg-deep p-7 max-b640:p-4">
+      <h2 className="font-display text-[22px] font-extrabold !text-white max-b640:text-[18px]">Route</h2>
       <p className="mt-2 text-[14.5px] text-white/70">
         {stops[0]?.name} to {stops[lastIndex]?.name} · {stops.length} stops
       </p>
 
-      <ol className="relative mt-8 flex justify-between gap-2 max-b760:flex-col max-b760:gap-6">
+      <ol className="relative mt-8 flex justify-between gap-2 max-b760:flex-col max-b760:gap-6 max-b640:mt-6 max-b640:gap-5">
         {/* Dashed connector */}
         <span
           aria-hidden="true"

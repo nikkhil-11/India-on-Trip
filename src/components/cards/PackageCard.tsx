@@ -28,7 +28,7 @@ export default function PackageCard({
       )}
     >
       <Link href={item.href} className="flex h-full flex-col">
-        <div className="relative h-[208px] shrink-0">
+        <div className="relative h-[208px] shrink-0 max-b640:h-[176px]">
           <PhotoSlot src={item.image} alt={item.title} sizes={sizes} imgClassName="zoom-img" hideLabel />
 
           {/*
@@ -60,8 +60,8 @@ export default function PackageCard({
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
-          <h3 className="font-display text-[19px] font-extrabold leading-[1.28] text-deep">{item.title}</h3>
+        <div className="flex flex-1 flex-col p-5 max-b640:p-4">
+          <h3 className="font-display text-[19px] font-extrabold leading-[1.28] text-deep max-b640:text-[17px]">{item.title}</h3>
           {item.meta ? <p className="mt-2 text-[14px] leading-[1.6] text-muted">{item.meta}</p> : null}
 
           {/*
@@ -71,7 +71,7 @@ export default function PackageCard({
             while its neighbours' sat at the bottom. Pushing the footer down
             lands them all on the same baseline whatever the copy above does.
           */}
-          <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+          <div className="mt-auto flex items-center justify-between gap-3 pt-6 max-b640:pt-4">
             {item.type ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-3 py-1.5 text-[12.5px] font-bold text-primary">
                 {item.typeIcon ? <Icon name={item.typeIcon} size={15} strokeWidth={2} /> : null}

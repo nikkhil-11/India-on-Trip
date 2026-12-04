@@ -44,22 +44,25 @@ export default function Header() {
 
   return (
     <>
-      {/* Utility bar — scrolls away while the nav below stays stuck. */}
-      <div className="bg-deep text-white">
-        <div className="container-page flex h-9 items-center justify-between gap-6">
-          <div className="flex min-w-0 items-center gap-3">
-            <p className="truncate text-[12.5px] text-white/85">{site.utilityMessage}</p>
-            <span className="hidden shrink-0 rounded-full bg-yellow px-2.5 py-0.5 text-[11.5px] font-bold text-deep b1000:inline-block">
+      {/* Utility bar — stays stuck above the nav for the whole scroll. Its
+          height and the nav's live in `--utility-h` / `--nav-h` so the trip
+          page's sticky tabs and sidebar can offset themselves by the same
+          numbers. */}
+      <div className="sticky top-0 z-[60] h-[var(--utility-h)] bg-deep text-white">
+        <div className="container-page flex h-full items-center justify-between gap-6 max-b640:gap-3">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <p className="truncate text-[13.5px] text-white/90 max-b640:text-[12px]">{site.utilityMessage}</p>
+            <span className="hidden shrink-0 rounded-full bg-yellow px-3 py-1 text-[12.5px] font-bold text-deep b1000:inline-block">
               {site.promoChip}
             </span>
           </div>
 
-          <nav aria-label="Secondary" className="hidden shrink-0 items-center gap-4 b780:flex">
+          <nav aria-label="Secondary" className="hidden shrink-0 items-center gap-5 b780:flex">
             {utilityLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-[12.5px] text-white/85 transition-colors hover:text-yellow"
+                className="text-[13.5px] text-white/90 transition-colors hover:text-yellow"
               >
                 {link.label}
               </Link>
@@ -68,8 +71,8 @@ export default function Header() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-line bg-white shadow-nav">
-        <div className="container-page flex h-[76px] items-center justify-between gap-6">
+      <header className="sticky top-[var(--utility-h)] z-50 border-b border-line bg-white shadow-nav">
+        <div className="container-page flex h-[var(--nav-h)] items-center justify-between gap-6 max-b640:gap-2">
           <Logo priority showTagline={false} height={58} />
 
           <nav aria-label="Main" className="hidden items-center gap-1 b960:flex">
@@ -143,7 +146,7 @@ export default function Header() {
                     aria-current={active ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
                     className={clsx(
-                      "flex h-[52px] items-center justify-between border-b border-line text-[16px] font-semibold",
+                      "flex h-12 items-center justify-between border-b border-line text-[15px] font-semibold",
                       active ? "text-deep" : "text-body",
                     )}
                   >

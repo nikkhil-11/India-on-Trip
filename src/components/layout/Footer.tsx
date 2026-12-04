@@ -18,7 +18,7 @@ import {
 import { weekendTrips2N3D, weekendTrips3N4D } from "@/data/packages";
 
 function ColumnHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="mb-4 font-display text-[15px] font-extrabold text-white">{children}</h3>;
+  return <h3 className="mb-4 font-display text-[15px] font-extrabold text-white max-b640:mb-2.5">{children}</h3>;
 }
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -37,8 +37,8 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 export default function Footer() {
   return (
     <footer className="mt-auto bg-deep text-white">
-      <div className="container-page py-14">
-        <div className="grid grid-cols-5 gap-x-8 gap-y-10 max-b1024:grid-cols-3 max-b640:grid-cols-2 max-b420:grid-cols-1">
+      <div className="container-page py-14 max-b640:py-9">
+        <div className="grid grid-cols-5 gap-x-8 gap-y-10 max-b1024:grid-cols-3 max-b640:grid-cols-2 max-b640:gap-x-5 max-b640:gap-y-7 max-b420:grid-cols-1">
           <div>
             <Logo tone="dark" />
             <p className="mt-4 max-w-[280px] text-[14px] leading-[1.7] text-white/72">
@@ -105,7 +105,7 @@ export default function Footer() {
               ))}
             </ul>
 
-            <h3 className="mb-4 mt-7 font-display text-[15px] font-extrabold text-white">Contact Us</h3>
+            <h3 className="mb-4 mt-7 font-display text-[15px] font-extrabold text-white max-b640:mb-2.5 max-b640:mt-6">Contact Us</h3>
             <ul className="space-y-2.5 text-[14px] text-white/72">
               <li className="flex items-start gap-2.5">
                 <Icon name="phone" size={17} className="mt-0.5 shrink-0 text-yellow" />
@@ -137,7 +137,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/14">
-        <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-[13px] text-white/65">
+        <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-[13px] text-white/65 max-b640:py-4 max-b640:text-[12.5px]">
           <p>{copyright}</p>
           <p>{businessCredentials}</p>
         </div>

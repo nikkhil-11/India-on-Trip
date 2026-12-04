@@ -4,6 +4,42 @@
 /* ---------------------------------------------------------------------------
    Base
    --------------------------------------------------------------------------- */
+/* Heights of the two stuck strips at the top of every page. Both the utility
+   bar and the nav below it are sticky, so anything that must clear them (the
+   trip section tabs, the sticky sidebar, scroll-spy offsets) reads these
+   instead of repeating the numbers. */
+:root {
+  --utility-h: 44px;
+  --nav-h: 76px;
+  --chrome-h: calc(var(--utility-h) + var(--nav-h));
+
+  /* Page gutter. Everything that bleeds a rail to the screen edges derives its
+     negative margin from this, so the gutter and the bleed can never drift
+     apart when one of them changes. */
+  --gutter: 24px;
+
+  /* Height of the trip page's sticky section-tab rail, and the air left above
+     a heading once the chrome and that rail are accounted for. `.spy-section`
+     and the scroll-spy observer in `trip/SectionTabs.tsx` both derive their
+     offset from these, so the two cannot fall out of step. */
+  --tabs-h: 52px;
+  --spy-air: 22px;
+  --spy-offset: calc(var(--chrome-h) + var(--tabs-h) + var(--spy-air));
+}
+
+/* Phones: the two stuck strips give back 20px of vertical space, and the
+   gutter tightens so cards and copy get the width instead. Anything offset by
+   `--chrome-h` (the trip tabs, the sticky sidebar, scroll-spy) follows. */
+@media (max-width: 640px) {
+  :root {
+    --utility-h: 38px;
+    --nav-h: 62px;
+    --gutter: 16px;
+    --tabs-h: 48px;
+    --spy-air: 14px;
+  }
+}
+
 @layer base {
   * {
     min-width: 0;
@@ -62,7 +98,7 @@
   .container-page {
     max-width: 1280px;
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: var(--gutter);
   }
 
   /* 88px desktop section rhythm, 56px at <=640px. */
@@ -141,10 +177,10 @@
     flex: 0 0 auto;
   }
 
-  /* Bleeds a rail to the screen edges inside a 24px-gutter container. */
+  /* Bleeds a rail to the screen edges inside a `container-page` gutter. */
   .rail-bleed {
-    margin-inline: -24px;
-    padding-inline: 24px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
   }
 
   .no-scrollbar {
@@ -191,20 +227,70 @@
     background: linear-gradient(180deg, rgba(12, 36, 70, 0.1) 0%, rgba(12, 36, 70, 0.72) 100%);
   }
 
-  /* Scroll-spy target offset so the sticky tabs never cover a heading. */
+  /* Scroll-spy target offset so the sticky chrome and the sticky tabs below
+     it never cover a heading: utility bar + nav + the tab rail + a little air.
+     `trip/SectionTabs.tsx` reads this resolved value back off a section to
+     size its scroll-spy band, so the two stay in step on phones as well as
+     desktop — change it here and the observer follows. */
   .spy-section {
-    scroll-margin-top: 150px;
+    scroll-margin-top: var(--spy-offset);
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Phone scale
+   ---------------------------------------------------------------------------
+   The desktop type and rhythm above are kept as they are; this block is the
+   single place the scale is brought down for phones.
+
+   Each clamp's upper bound is the value the desktop rule already resolves to
+   at 640px, so the two meet without a jump at the breakpoint and the type
+   keeps shrinking below it instead of pinning at a desktop size. The lower
+   bound is what a 360px screen gets. */
 @layer components {
   @media (max-width: 640px) {
     .section-y {
-      padding-block: 56px;
+      padding-block: 48px;
+    }
+
+    .section-y-sm {
+      padding-block: 34px;
+    }
+
+    /* Hero headline: was a flat 38px on every phone. */
+    .t-display {
+      font-size: clamp(27px, 7.4vw, 38px);
+      line-height: 1.12;
     }
 
     .t-h1 {
-      font-size: 30px;
+      font-size: clamp(25px, 6.6vw, 30px);
+    }
+
+    /* Section headings — the most repeated heading on the site. */
+    .t-h2 {
+      font-size: clamp(20px, 5.4vw, 28px);
+      line-height: 1.22;
+    }
+
+    .t-h3 {
+      font-size: 17px;
+    }
+
+    /* Wide tracking costs a lot of width at this size. 12px is the floor the
+       type scale in `tailwind.config.ts` sets for the whole site. */
+    .t-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .t-body {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .rail {
+      gap: 12px;
     }
   }
 }
@@ -274,3 +360,4 @@
     transform: none;
   }
 }
+

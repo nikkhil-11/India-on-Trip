@@ -33,18 +33,18 @@ export default function SectionHeading({
   return (
     <div
       className={clsx(
-        "flex flex-wrap items-end justify-between gap-x-8 gap-y-4",
+        "flex flex-wrap items-end justify-between gap-x-8 gap-y-4 max-b640:gap-x-5 max-b640:gap-y-3",
         align === "center" && "flex-col items-center justify-center text-center",
         className,
       )}
     >
       <div className={clsx("max-w-[720px]", align === "center" && "mx-auto")}>
-        {eyebrow ? <p className={clsx("t-eyebrow mb-3", dark && "!text-yellow")}>{eyebrow}</p> : null}
+        {eyebrow ? <p className={clsx("t-eyebrow mb-3 max-b640:mb-2", dark && "!text-yellow")}>{eyebrow}</p> : null}
         <h2 id={id} className={clsx("t-h2", dark && "!text-white")}>
           {title}
         </h2>
         {subtitle ? (
-          <p className={clsx("mt-3 text-[17px] leading-[1.6]", dark ? "text-white/80" : "text-muted")}>{subtitle}</p>
+          <p className={clsx("mt-3 text-[17px] leading-[1.6] max-b640:mt-2 max-b640:text-[15px]", dark ? "text-white/80" : "text-muted")}>{subtitle}</p>
         ) : null}
       </div>
 

@@ -13,7 +13,7 @@ export default function BatchesSection() {
   const monthBatches = grouped[month] ?? [];
 
   return (
-    <section id="batches" className="spy-section mt-14">
+    <section id="batches" className="spy-section mt-14 max-b640:mt-10">
       <h2 className="t-h2">Batches &amp; Pricing</h2>
 
       {/* Month filter */}

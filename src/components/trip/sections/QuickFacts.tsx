@@ -4,8 +4,8 @@ import type { Trip } from "@/types/trip";
 
 export function QuickFacts({ facts }: { facts: Trip["facts"] }) {
   return (
-    <section aria-label="Quick facts" className="mt-8">
-      <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))]">
+    <section aria-label="Quick facts" className="mt-8 max-b640:mt-6">
+      <div className="grid gap-4 max-b640:gap-2.5 [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))] max-b640:[grid-template-columns:repeat(auto-fit,minmax(136px,1fr))]">
         {facts.map((fact) => (
           <FactCard
             key={fact.label}
@@ -23,7 +23,7 @@ export function IncludedStrip({ items }: { items: Trip["includedStrip"] }) {
   return (
     <section
       aria-labelledby="included-strip-heading"
-      className="mt-8 rounded-panel bg-light p-5"
+      className="mt-8 rounded-panel bg-light p-5 max-b640:mt-6 max-b640:p-4"
     >
       <h2
         id="included-strip-heading"

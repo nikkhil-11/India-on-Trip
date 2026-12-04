@@ -66,7 +66,7 @@ export default function TripGallery({ images, title }: { images: GalleryImage[];
         ref={railRef}
         onScroll={onRailScroll}
         className={clsx(
-          "-mx-6 flex h-[280px] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "mx-[calc(var(--gutter)*-1)] flex h-[280px] snap-x snap-mandatory overflow-x-auto max-b640:h-[232px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           "b760:mx-0 b760:grid b760:h-auto b760:gap-3 b760:overflow-visible",
           "b760:grid-cols-[2fr_1fr_1fr] b760:grid-rows-[230px_230px] b760:max-b900:grid-cols-[2fr_1fr]",
         )}

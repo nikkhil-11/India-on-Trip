@@ -52,33 +52,39 @@ const variantStyles: Record<
   { pad: string; heading: string; topBorder: string; shadow: string }
 > = {
   sidebar: {
-    pad: "p-[22px]",
-    heading: "text-[22px]",
+    pad: "p-[22px] max-b640:p-4",
+    heading: "text-[22px] max-b640:text-[19px]",
     topBorder: "border-t-4 border-t-yellow",
     shadow: "shadow-card",
   },
   inline: {
-    pad: "p-9 max-b640:p-6",
-    heading: "text-[30px] max-b640:text-[24px]",
+    pad: "p-9 max-b640:p-5",
+    heading: "text-[30px] max-b640:text-[21px]",
     topBorder: "border-t-[5px] border-t-yellow",
     shadow: "shadow-card",
   },
   page: {
-    pad: "p-10 max-b640:p-6",
-    heading: "text-[32px] max-b640:text-[26px]",
+    pad: "p-10 max-b640:p-5",
+    heading: "text-[32px] max-b640:text-[22px]",
     topBorder: "border-t-[5px] border-t-yellow",
     shadow: "shadow-hover",
   },
   modal: {
-    pad: "p-8 max-b640:p-5",
-    heading: "text-[26px] max-b640:text-[22px]",
+    pad: "p-8 max-b640:p-4",
+    heading: "text-[26px] max-b640:text-[19px]",
     topBorder: "",
     shadow: "shadow-card",
   },
 };
 
+/*
+  `max-b640:text-[16px]` is not a sizing choice. iOS Safari zooms the whole
+  page in when a focused field's text is under 16px, and the page is left
+  scrolled sideways afterwards — so phones get exactly 16px here while the
+  desktop form keeps its 15px.
+*/
 const INPUT_CLASS =
-  "h-[50px] w-full rounded-btn border-[1.5px] border-field bg-white px-3.5 text-[15px] text-body outline-none transition-[border-color,box-shadow] focus:border-primary focus:shadow-ring aria-invalid:border-danger";
+  "h-[50px] w-full rounded-btn border-[1.5px] border-field bg-white px-3.5 text-[15px] text-body outline-none transition-[border-color,box-shadow] focus:border-primary focus:shadow-ring aria-invalid:border-danger max-b640:text-[16px]";
 
 /* Dropdown option lists, shaped once at module level because none of them
    depend on props. `Select` renders the open list itself, so these replace the
@@ -366,9 +372,9 @@ export default function EnquiryForm({
       >
         {computedHeading}
       </h2>
-      <p className="mt-2.5 text-[14.5px] leading-[1.6] text-muted">{subtext}</p>
+      <p className="mt-2.5 text-[14.5px] leading-[1.6] text-muted max-b640:mt-2 max-b640:text-[13.5px]">{subtext}</p>
 
-      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-2 text-[13px] font-semibold text-primary">
+      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-2 text-[13px] font-semibold text-primary max-b640:mt-3 max-b640:text-[12.5px]">
         <Icon name="headset" size={17} strokeWidth={2} />
         Personalized trip assistance from our travel team.
       </p>
@@ -672,7 +678,7 @@ export default function EnquiryForm({
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-btn bg-yellow font-sans text-[16px] font-bold text-deep transition-colors hover:bg-[#F0C800] disabled:opacity-60"
+              className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-btn bg-yellow font-sans text-[16px] font-bold text-deep transition-colors hover:bg-[#F0C800] disabled:opacity-60 max-b640:h-12 max-b640:text-[15px]"
             >
               {loading ? (
                 <>
@@ -704,7 +710,7 @@ export default function EnquiryForm({
                     package_name: waPackage,
                   })
                 }
-                className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-btn border border-primary bg-white font-sans text-[16px] font-bold text-primary transition-colors hover:bg-tint"
+                className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-btn border border-primary bg-white font-sans text-[16px] font-bold text-primary transition-colors hover:bg-tint max-b640:h-12 max-b640:text-[15px]"
               >
                 <Icon name="chat" size={19} strokeWidth={2} />
                 Continue on WhatsApp
@@ -714,7 +720,7 @@ export default function EnquiryForm({
                 <button
                   type="button"
                   disabled
-                  className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-btn border border-field bg-white font-sans text-[16px] font-bold text-muted opacity-60"
+                  className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-btn border border-field bg-white font-sans text-[16px] font-bold text-muted opacity-60 max-b640:h-12 max-b640:text-[15px]"
                 >
                   <Icon name="chat" size={19} strokeWidth={2} />
                   Continue on WhatsApp

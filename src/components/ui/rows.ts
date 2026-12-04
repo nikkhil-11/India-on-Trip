@@ -9,7 +9,7 @@
  * Pair `container` on the wrapper with `item` on each card.
  */
 const RAIL_BASE =
-  "flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+  "flex gap-4 overflow-x-auto snap-x snap-mandatory mx-[calc(var(--gutter)*-1)] px-[var(--gutter)] pb-1 max-b640:gap-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 export const rowStyles = {
   /** Spiti packages: 3 / 2 at <=1024 / rail at <=640. */

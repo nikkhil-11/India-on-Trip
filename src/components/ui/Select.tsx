@@ -369,6 +369,9 @@ export default function Select({
         }}
         className={clsx(
           "flex h-[50px] w-full items-center gap-2 rounded-btn border-[1.5px] bg-white px-3.5 text-left text-[15px] outline-none transition-[border-color,box-shadow]",
+          // Matches the 16px the real inputs take on phones, so a select and
+          // the field beside it do not read at two different sizes.
+          "max-b640:text-[16px]",
           "disabled:cursor-not-allowed disabled:bg-light disabled:text-muted",
           triggerTone,
         )}

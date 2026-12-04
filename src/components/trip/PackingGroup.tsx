@@ -12,10 +12,10 @@ export default function PackingGroup({
   items: string[];
 }) {
   return (
-    <section className="rounded-panel border border-line bg-white p-6 shadow-card">
+    <section className="rounded-panel border border-line bg-white p-6 shadow-card max-b640:p-4">
       <div className="flex items-center justify-between gap-4">
-        <h3 className="flex items-center gap-2.5 font-display text-[18px] font-extrabold text-deep">
-          <span className="grid h-10 w-10 place-items-center rounded-btn bg-tint text-primary" aria-hidden="true">
+        <h3 className="flex items-center gap-2.5 font-display text-[18px] font-extrabold text-deep max-b640:gap-2 max-b640:text-[16px]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-btn bg-tint text-primary max-b640:h-9 max-b640:w-9" aria-hidden="true">
             <Icon name={icon} size={20} />
           </span>
           {title}
