@@ -76,26 +76,6 @@ export const heroSlides: HeroSlide[] = [
     image: "/images/hero/kerala-backwaters-houseboat.jpg",
     imageAlt: "A houseboat moored beside palm-fringed Kerala backwaters",
   },
-  /*
-   * Last of the five because it is the only slide still on the placeholder
-   * illustration — the photo set supplied covers Spiti, Himachal and Kerala
-   * but holds nothing of a weekend trek. Drop a 1000px-wide (or better) shot
-   * into `public/images/hero/` and set `image` to finish the deck.
-   */
-  {
-    eyebrow: "Weekend Group Trips",
-    title: "Weekend Getaways, Big Experiences",
-    text: "Short 2N/3D and 3N/4D trips for friends, couples and solo travellers.",
-    chips: [
-      { icon: "clock", label: "2N/3D & 3N/4D" },
-      { icon: "users", label: "Group Trips" },
-      { icon: "route", label: "Treks & Trails" },
-      { icon: "user", label: "Solo-friendly" },
-    ],
-    cta: { label: "See Weekend Trips", href: "#weekend-trips" },
-    secondaryHref: "#weekend-trips",
-    imageAlt: "Group of travellers on a Himalayan ridge trail at sunrise",
-  },
 ];
 
 export const whyTravel: { icon: IconName; title: string; text: string }[] = [

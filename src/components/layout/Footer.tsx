@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
+import BrandIcon from "@/components/ui/BrandIcon";
 import EmailText from "@/components/ui/EmailText";
 import Logo from "./Logo";
 import {
@@ -49,10 +50,12 @@ export default function Footer() {
                 <li key={social.label}>
                   <a
                     href={social.href}
-                    aria-label={`${social.label} — link to be confirmed`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${social.label} — opens in a new tab`}
                     className="grid h-11 w-11 place-items-center rounded-btn border border-white/22 text-white/85 transition-colors hover:border-yellow hover:text-yellow"
                   >
-                    <Icon name={social.icon} size={19} />
+                    <BrandIcon name={social.icon} size={19} />
                   </a>
                 </li>
               ))}

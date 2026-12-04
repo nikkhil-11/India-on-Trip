@@ -24,6 +24,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     badge: "8N / 9D",
     meta: "Delhi → Shimla → Chitkul → Tabo → Kaza → Kalpa → Delhi",
     href: tripHref("winter-spiti-valley-group-trip", "Winter Spiti Valley Group Trip"),
+    image: "/images/packages/winter-spiti-valley-group-trip.jpg",
   },
   {
     slug: "winter-spiti-valley-self-drive-expedition",
@@ -34,6 +35,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     badge: "7N / 8D",
     meta: "Chandigarh → Kalpa → Nako → Tabo → Kaza → Rampur → Chandigarh",
     href: tripHref("winter-spiti-valley-self-drive-expedition", "4x4 Winter Self-Drive Expedition"),
+    image: "/images/packages/winter-spiti-valley-self-drive-expedition.jpg",
   },
   {
     slug: "winter-spiti-valley-private-trip",
@@ -44,6 +46,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     badge: "Flexible Plans",
     meta: "7N / 8D private SUV from Delhi or Chandigarh, on your dates",
     href: tripHref("winter-spiti-valley-private-trip", "Winter Private Customized Trip"),
+    image: "/images/packages/winter-spiti-valley-private-trip.jpg",
   },
   {
     slug: "summer-spiti-valley-group-trip",
@@ -54,6 +57,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     badge: "[Duration]",
     meta: "The Manali side over the high passes",
     href: tripHref("summer-spiti-valley-group-trip", "Summer Spiti Valley Group Trip"),
+    image: "/images/packages/summer-spiti-valley-group-trip.jpg",
   },
   {
     slug: "summer-spiti-valley-self-drive-expedition",
@@ -64,6 +68,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     badge: "[Duration]",
     meta: "Kunzum La, Chandratal and the Spiti circuit",
     href: tripHref("summer-spiti-valley-self-drive-expedition", "4x4 Summer Self-Drive Expedition"),
+    image: "/images/packages/summer-spiti-valley-self-drive-expedition.jpg",
   },
   {
     slug: "summer-spiti-valley-private-trip",
@@ -74,6 +79,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     badge: "Flexible Plans",
     meta: "Choose your route, stays and pace",
     href: tripHref("summer-spiti-valley-private-trip", "Summer Private Customized Trip"),
+    image: "/images/packages/summer-spiti-valley-private-trip.jpg",
   },
 ];
 

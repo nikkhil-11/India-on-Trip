@@ -3,7 +3,7 @@ import { Manrope, Inter } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
-import { EMAIL, PHONE, site } from "@/data/site";
+import { EMAIL, PHONE, site, socialLinks } from "@/data/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -58,6 +58,12 @@ const organizationJsonLd = {
     postalCode: "160055",
     addressCountry: "IN",
   },
+  /**
+   * `sameAs` is what ties these profiles to this business for a search
+   * engine, instead of four pages it has no reason to connect. Derived from
+   * the same list the footer renders, so the two cannot drift apart.
+   */
+  sameAs: socialLinks.map((social) => social.href),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

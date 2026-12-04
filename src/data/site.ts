@@ -1,4 +1,4 @@
-import type { IconName } from "@/components/ui/Icon";
+import type { BrandName } from "@/components/ui/BrandIcon";
 
 /**
  * Confirmed business contact details. These are the published defaults so the
@@ -40,11 +40,15 @@ export const utilityLinks: { label: string; href: string }[] = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-/** hrefs stay at "#" until the real profiles are confirmed. */
-export const socialLinks: { label: string; icon: IconName; href: string }[] = [
-  { label: "Instagram", icon: "camera", href: "#" },
-  { label: "Facebook", icon: "globe", href: "#" },
-  { label: "YouTube", icon: "play", href: "#" },
+/**
+ * The confirmed public profiles, in the order the owner gave them. These open
+ * in a new tab, so each one needs `rel="noopener noreferrer"` at the call site.
+ */
+export const socialLinks: { label: string; icon: BrandName; href: string }[] = [
+  { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/indiaontrip/" },
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/indiaontrip" },
+  { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@Indiaontrip" },
+  { label: "Pinterest", icon: "pinterest", href: "https://www.pinterest.com/indiaontrip/" },
 ];
 
 export const footerDestinations: { label: string; href: string }[] = [
