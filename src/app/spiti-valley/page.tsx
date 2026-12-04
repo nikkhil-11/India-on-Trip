@@ -29,6 +29,7 @@ export default function SpitiValleyPage() {
         {/* Fixed 400px height, so the needed width floors at ~600 CSS px
             rather than tracking the viewport. Same reasoning as HeroSlider. */}
         <PhotoSlot
+          src={spitiPage.banner}
           alt={spitiPage.bannerAlt}
           sizes="(max-width: 600px) 600px, 100vw"
           priority

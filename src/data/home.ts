@@ -25,7 +25,7 @@ export const heroSlides: HeroSlide[] = [
     ],
     cta: { label: "Plan Your Spiti Trip Now", href: "#enquiry" },
     secondaryHref: "/spiti-valley",
-    image: "/images/hero/spiti-monastery-snow.jpg",
+    image: "/images/hero/spiti-monastery-snow.svg",
     imageAlt: "Spiti Valley under snow with a hilltop monastery",
   },
   {
@@ -43,7 +43,7 @@ export const heroSlides: HeroSlide[] = [
       href: tripHref("winter-spiti-valley-self-drive-expedition", "4x4 Winter Self-Drive Expedition"),
     },
     secondaryHref: "/spiti-valley",
-    image: "/images/hero/spiti-4x4-convoy.jpg",
+    image: "/images/hero/spiti-4x4-convoy.svg",
     imageAlt: "A convoy of 4x4 SUVs on the snow beside Chicham bridge in Spiti",
   },
   {
@@ -58,7 +58,7 @@ export const heroSlides: HeroSlide[] = [
     ],
     cta: { label: "Explore Himachal", href: "#himachal-packages" },
     secondaryHref: "#himachal-packages",
-    image: "/images/hero/himachal-snow-village.jpg",
+    image: "/images/hero/himachal-snow-village.svg",
     imageAlt: "Snow-covered wooden houses and deodar forest in a Himachal valley",
   },
   {
@@ -73,7 +73,7 @@ export const heroSlides: HeroSlide[] = [
     ],
     cta: { label: "Explore Domestic Trips", href: "#domestic-trips" },
     secondaryHref: "#domestic-trips",
-    image: "/images/hero/kerala-backwaters-houseboat.jpg",
+    image: "/images/hero/kerala-backwaters-houseboat.svg",
     imageAlt: "A houseboat moored beside palm-fringed Kerala backwaters",
   },
 ];
