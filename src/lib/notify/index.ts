@@ -1,11 +1,12 @@
 import type { Lead } from "@/types/lead";
+import { emailNotifyConfigured, sendLeadByEmail } from "./email";
 import { sendLeadToWhatsApp, whatsappNotifyConfigured } from "./whatsapp";
 
 /**
  * Lead delivery, one call for every channel.
  *
  * Channels run in parallel and are independent: a WhatsApp alert that fails must
- * not stop the CRM forward, and vice versa. The route reports success to the
+ * not stop the email notification or the CRM forward, and vice versa. The route reports success to the
  * visitor when **any** configured channel accepted the lead, and DEMO MODE when
  * no channel is configured at all — the site never implies a lead was delivered
  * when it was not.
@@ -22,6 +23,7 @@ export type DeliveryReport = {
   /** At least one configured channel accepted the lead. */
   delivered: boolean;
   whatsapp: ChannelOutcome;
+  email: ChannelOutcome;
   webhook: ChannelOutcome;
 };
 
@@ -50,6 +52,14 @@ async function forwardToWebhook(lead: Lead): Promise<ChannelOutcome> {
   }
 }
 
+async function notifyEmail(lead: Lead): Promise<ChannelOutcome> {
+  const result = await sendLeadByEmail(lead);
+
+  if (result.ok) return { status: "sent", detail: result.provider };
+  if (result.skipped) return { status: "skipped", detail: result.reason };
+  return { status: "failed", detail: `${result.provider}: ${result.error}` };
+}
+
 async function notifyWhatsApp(lead: Lead): Promise<ChannelOutcome> {
   const result = await sendLeadToWhatsApp(lead);
 
@@ -60,13 +70,21 @@ async function notifyWhatsApp(lead: Lead): Promise<ChannelOutcome> {
 
 /** True when nothing is wired up, so the route can answer in DEMO MODE. */
 export function deliveryConfigured(): boolean {
-  return whatsappNotifyConfigured() || (process.env.LEADS_WEBHOOK_URL ?? "").trim().length > 0;
+  return (
+    whatsappNotifyConfigured() ||
+    emailNotifyConfigured() ||
+    (process.env.LEADS_WEBHOOK_URL ?? "").trim().length > 0
+  );
 }
 
 export async function deliverLead(lead: Lead): Promise<DeliveryReport> {
-  const [whatsapp, webhook] = await Promise.all([notifyWhatsApp(lead), forwardToWebhook(lead)]);
+  const [whatsapp, email, webhook] = await Promise.all([
+    notifyWhatsApp(lead),
+    notifyEmail(lead),
+    forwardToWebhook(lead),
+  ]);
 
-  const outcomes = [whatsapp, webhook];
+  const outcomes = [whatsapp, email, webhook];
   const configured = outcomes.some((outcome) => outcome.status !== "skipped");
   const delivered = outcomes.some((outcome) => outcome.status === "sent");
 
@@ -76,6 +94,7 @@ export async function deliverLead(lead: Lead): Promise<DeliveryReport> {
    */
   for (const [channel, outcome] of [
     ["whatsapp", whatsapp],
+    ["email", email],
     ["webhook", webhook],
   ] as const) {
     if (outcome.status === "failed") {
@@ -85,9 +104,9 @@ export async function deliverLead(lead: Lead): Promise<DeliveryReport> {
 
   if (configured && delivered) {
     console.log(
-      `[leads] ${lead.lead_id} delivered (whatsapp: ${whatsapp.status}, webhook: ${webhook.status})`,
+      `[leads] ${lead.lead_id} delivered (whatsapp: ${whatsapp.status}, email: ${email.status}, webhook: ${webhook.status})`,
     );
   }
 
-  return { configured, delivered, whatsapp, webhook };
+  return { configured, delivered, whatsapp, email, webhook };
 }

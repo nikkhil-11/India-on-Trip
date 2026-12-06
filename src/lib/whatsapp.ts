@@ -6,9 +6,31 @@
  * is set. `whatsappEnabled` stays as the guard: blank the env var deliberately
  * and every CTA falls back to the on-page enquiry form rather than linking
  * somewhere that does not exist.
+ *
+ * Preview and local builds use the owner's own handset instead, so an enquiry
+ * sent while testing a preview link lands on his WhatsApp rather than in the
+ * live business inbox. See `TEST_NUMBER` below.
+ */
+
+import { isTestDeploy } from "@/lib/deployEnv";
+
+/** The public number on the live site. */
+const BUSINESS_NUMBER = "919988373814";
+
+/**
+ * The owner's handset, used on everything that is not a production build.
+ * Already the `LEAD_WHATSAPP_TO` value in `.env.example`, so it is the number
+ * test enquiries have always been expected to reach.
+ */
+const TEST_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_TEST_NUMBER || "918544993278";
+
+/**
+ * The number every CTA and the enquiry hand-off point at. Inlined at build
+ * time, so changing the Vercel variables needs a redeploy to take effect.
  */
 export const WHATSAPP_NUMBER = (
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919988373814"
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ||
+  (isTestDeploy ? TEST_NUMBER : BUSINESS_NUMBER)
 ).replace(/\D/g, "");
 
 export const whatsappEnabled = WHATSAPP_NUMBER.length > 0;
@@ -24,7 +46,7 @@ export type WhatsAppMessageInput = {
 /** Builds the prefilled message, leaving out any line we have no value for. */
 export function buildWhatsAppMessage(input: WhatsAppMessageInput = {}): string {
   const lines = [
-    "Hi IndiaOnTrip! I would like to plan a trip.",
+    "Namaste IndiaOnTrip 🙏 I would love to plan a trip with you.",
     input.name && `Name: ${input.name}`,
     input.packageName && `Package: ${input.packageName}`,
     input.destination && `Destination: ${input.destination}`,
@@ -73,13 +95,31 @@ function oneLine(value: string | undefined): string {
  * the message arrives as an ordinary WhatsApp chat from them. No Cloud API, no
  * business verification and no per-message cost — and because they opened the
  * conversation, we can reply freely rather than through an approved template.
+ *
+ * Written in the traveller's own voice, because they are the one sending it:
+ * a greeting, then what they want, and only then the details the form already
+ * collected. A header like "New enquiry from the website" would read as if the
+ * business were talking, which is wrong in their chat history — and it is the
+ * first thing they see when they reply to us later. Kept warm but plain, so it
+ * still sounds like a person typing rather than a form submission.
  */
 export function buildEnquiryWhatsAppMessage(input: EnquiryHandoffInput = {}): string {
+  const trip = oneLine(input.packageName);
+  const destination = oneLine(input.destination);
+
+  const wish = trip
+    ? `I would love to book the ${trip}.`
+    : destination
+      ? `I would love to plan a trip to ${destination} with you.`
+      : "I would love to plan a trip with you.";
+
   const rows: [string, string][] = [
     ["Name", oneLine(input.name)],
     ["Mobile", oneLine(input.mobile)],
-    ["Trip", oneLine(input.packageName)],
-    ["Destination", oneLine(input.destination)],
+    // Repeated under the details even when the opening line names it, so the
+    // enquiry stays readable as a single block when it is forwarded on.
+    ["Trip", trip],
+    ["Destination", destination],
     ["Batch", oneLine(input.batch)],
     ["Travellers", oneLine(input.travellers)],
     ["Occupancy", oneLine(input.occupancy)],
@@ -91,5 +131,13 @@ export function buildEnquiryWhatsAppMessage(input: EnquiryHandoffInput = {}): st
     .filter(([, value]) => value.length > 0)
     .map(([label, value]) => `${label}: ${value}`);
 
-  return ["New enquiry from the IndiaOnTrip website", "", ...body].join("\n");
+  return [
+    "Namaste IndiaOnTrip 🙏",
+    "",
+    `${wish} Here are my details:`,
+    "",
+    ...body,
+    "",
+    "Could you please share the availability and the next steps? Thank you!",
+  ].join("\n");
 }

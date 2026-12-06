@@ -1,6 +1,10 @@
 /**
- * Sends one test enquiry to a running server, so WhatsApp delivery can be
- * verified without filling in the form by hand.
+ * Sends one test enquiry to a running server, so the SERVER-side channels
+ * (WhatsApp, Resend/Brevo email, the webhook forward) can be verified without
+ * filling in the form by hand.
+ *
+ * It cannot test Web3Forms. That relay refuses server-to-server calls, so the
+ * browser posts to it directly — only submitting the real form exercises it.
  *
  *   npm run dev                      # in one terminal
  *   npm run test:lead                # in another
@@ -49,19 +53,29 @@ console.log(`\nHTTP ${response.status}`);
 console.log(JSON.stringify(body, null, 2));
 
 if (body?.ok) {
-  const whatsapp = body.delivery?.whatsapp;
-  console.log(
-    whatsapp === "sent"
-      ? "\nWhatsApp alert sent — check the handset on LEAD_WHATSAPP_TO."
-      : `\nLead accepted, but WhatsApp was "${whatsapp ?? "unknown"}". See the server log.`,
-  );
+  const delivery = body.delivery ?? {};
+  const where = {
+    whatsapp: "the handset on LEAD_WHATSAPP_TO",
+    email: "the inbox on LEAD_EMAIL_TO",
+    webhook: "the LEADS_WEBHOOK_URL endpoint",
+  };
+
+  console.log("");
+  for (const channel of ["whatsapp", "email", "webhook"]) {
+    const status = delivery[channel] ?? "unknown";
+    if (status === "sent") console.log(`${channel}: sent — check ${where[channel]}.`);
+    else if (status === "skipped") console.log(`${channel}: skipped — not configured.`);
+    else console.log(`${channel}: ${status} — see the server log for the provider error.`);
+  }
   process.exit(0);
 }
 
 if (body?.demo) {
   console.log(
     "\nDEMO MODE — no delivery channel is configured, so nothing was sent.\n" +
-      "Set CALLMEBOT_API_KEY (or another provider) in .env.local and restart the server.",
+      "That is expected if Web3Forms is your only channel: it is posted from\n" +
+      "the browser, not from here, so submit the real form to test it.\n" +
+      "For a server-side channel see .env.example.",
   );
   process.exit(1);
 }
