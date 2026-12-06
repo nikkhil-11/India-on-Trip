@@ -13,8 +13,13 @@ import type { Lead, LeadResponse } from "@/types/lead";
  * run in parallel and independent of each other.
  *
  * With no channel configured it replies `{ ok: false, demo: true }` and the
- * form shows its DEMO MODE panel — the site never implies a lead was delivered
- * when it was not. The payload shape stays CRM-agnostic so a further channel or
+ * form shows its DEMO MODE panel — unless the browser's own Web3Forms post
+ * succeeded, which the client checks before deciding. Either way the site never
+ * implies a lead was delivered when it was not.
+ *
+ * Every reply past validation carries the stamped `lead`, including the
+ * failures: the browser needs it to post to Web3Forms, and that path has to
+ * keep working even when this route's own channels are down. The payload shape stays CRM-agnostic so a further channel or
  * an admin dashboard can be added behind the same endpoint.
  */
 
@@ -110,7 +115,7 @@ export async function POST(request: Request): Promise<NextResponse<LeadResponse>
 
   if (!report.delivered) {
     return NextResponse.json(
-      { ok: false, error: "We could not reach our enquiry service." },
+      { ok: false, error: "We could not reach our enquiry service.", lead },
       { status: 502 },
     );
   }
@@ -119,6 +124,7 @@ export async function POST(request: Request): Promise<NextResponse<LeadResponse>
     {
       ok: true,
       lead_id: lead.lead_id!,
+      lead,
       delivery: {
         whatsapp: report.whatsapp.status,
         email: report.email.status,

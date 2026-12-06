@@ -24,6 +24,9 @@ import {
   WHATSAPP_NUMBER,
   whatsappEnabled as envWhatsappEnabled,
 } from "@/lib/whatsapp";
+import { isTestDeploy } from "@/lib/deployEnv";
+import { sendLeadToWeb3Forms, web3formsEnabled } from "@/lib/web3forms";
+import ThankYouModal from "@/components/forms/ThankYouModal";
 
 export type EnquiryFormVariant = "sidebar" | "inline" | "page" | "modal";
 
@@ -134,7 +137,15 @@ export default function EnquiryForm({
   const [leadId, setLeadId] = useState<string | null>(null);
   const [demoLead, setDemoLead] = useState<Lead | null>(null);
   /** wa.me link holding the submitted enquiry, for the traveller to send. */
-  const [handoffHref, setHandoffHref] = useState<string | null>(null);
+  /**
+   * Only used when nothing could be delivered: the enquiry prefilled into the
+   * traveller's WhatsApp, offered by the error panel so a failed submit is not
+   * a dead end. A successful submit never sends anyone to WhatsApp — the page
+   * has its own WhatsApp buttons for that.
+   */
+  const [whatsappFallbackHref, setWhatsappFallbackHref] = useState<string | null>(null);
+  /** The thank-you dialog, shown once the enquiry is actually delivered. */
+  const [thanksOpen, setThanksOpen] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   /**
    * The outcome panel sits above the fields, so bring it into view — otherwise
@@ -267,6 +278,29 @@ export default function EnquiryForm({
     )}`;
   }
 
+  /**
+   * A lead shaped like the one `/api/leads` stamps, for when the route never
+   * answered. `lead_id` and the server clock are the only things missing, and
+   * the email simply drops the reference line when they are absent.
+   */
+  function buildLead(values: EnquiryValues): Lead {
+    return {
+      lead_id: null,
+      customer_name: values.fullName,
+      mobile_number: values.mobile.replace(/\D/g, ""),
+      country_code: values.countryCode,
+      destination: destination ?? values.destination ?? "",
+      package_name: values.packageName,
+      departure_batch: values.departureBatch ?? "",
+      occupancy: values.occupancy ?? "",
+      traveller_count: values.travellerCount ?? "",
+      additional_requirements: values.requirements ?? "",
+      source_page: sourcePage ?? values.sourcePage ?? "",
+      enquiry_channel: "web_form",
+      created_at: new Date().toISOString(),
+    };
+  }
+
   async function onSubmit(values: EnquiryValues) {
     setStatus("loading");
     setServerError(null);
@@ -276,12 +310,13 @@ export default function EnquiryForm({
       package_name: values.packageName,
     });
 
+    /** Held back for the error panel; a delivered enquiry never uses it. */
     const handoff = enquiryHandoffHref(values);
 
     /**
-     * The API call still runs: it is the record of the enquiry, and the only
-     * copy we keep if the traveller never taps Send in WhatsApp. A failure here
-     * must not stop the hand-off, so the response is read but never thrown on.
+     * The record of the enquiry. A failure here is not the end of it — the
+     * Web3Forms relay below runs either way — so the response is read but
+     * never thrown on.
      */
     let payload: LeadResponse | null = null;
     try {
@@ -304,9 +339,32 @@ export default function EnquiryForm({
     const sent = payload !== null && payload.ok ? payload : null;
     if (sent) setLeadId(sent.lead_id);
 
-    if (handoff) {
-      setHandoffHref(handoff);
+    /**
+     * The email alert, posted from here rather than from `/api/leads`.
+     * Web3Forms' free plan refuses server-to-server calls, so the browser is
+     * the only place this can run — see `src/lib/web3forms.ts`.
+     *
+     * The route echoes back the lead it stamped, but a request that never
+     * arrived has none, so one is rebuilt from the values in hand. That is the
+     * point of doing it here: the enquiry still reaches the inbox when our own
+     * API is down.
+     */
+    const relayed = web3formsEnabled()
+      ? await sendLeadToWeb3Forms(
+          (payload !== null && "lead" in payload && payload.lead) || buildLead(values),
+        )
+      : { ok: false as const, skipped: true as const, reason: "not configured" };
+
+    if (!relayed.ok && !relayed.skipped) {
+      console.error(`[web3forms] enquiry relay failed: ${relayed.error}`);
+    }
+
+    /** Anything that actually reached a human counts as delivered. */
+    const delivered = sent !== null || relayed.ok;
+
+    if (delivered) {
       setStatus("success");
+      setThanksOpen(true);
       revealStatus();
       track("enquiry_submit_success", {
         source_page: sourcePage,
@@ -314,28 +372,10 @@ export default function EnquiryForm({
         package_name: values.packageName,
         lead_id: sent ? sent.lead_id : null,
       });
-
-      /**
-       * Opening after an await can be refused by a popup blocker, so the
-       * success panel always shows the same link as a button the traveller can
-       * press themselves.
-       */
-      window.open(handoff, "_blank", "noopener,noreferrer");
       return;
     }
 
-    if (sent) {
-      setStatus("success");
-      revealStatus();
-      track("enquiry_submit_success", {
-        source_page: sourcePage,
-        variant,
-        package_name: values.packageName,
-        lead_id: sent.lead_id,
-      });
-      return;
-    }
-
+    /** Nothing is configured anywhere — say so rather than claiming a send. */
     if (payload !== null && "demo" in payload && payload.demo) {
       setDemoLead(payload.lead);
       setStatus("demo");
@@ -343,6 +383,7 @@ export default function EnquiryForm({
       return;
     }
 
+    setWhatsappFallbackHref(handoff);
     setServerError(payload !== null && "error" in payload ? payload.error : null);
     setStatus("error");
     revealStatus();
@@ -379,13 +420,21 @@ export default function EnquiryForm({
         Personalized trip assistance from our travel team.
       </p>
 
+      <ThankYouModal
+        open={thanksOpen}
+        onClose={() => setThanksOpen(false)}
+        name={waName}
+        phone={`${countryCodeValue} ${mobileValue}`}
+        packageName={waPackage}
+        leadId={leadId}
+      />
+
       <div id={`${scope}-status`}>
         {status === "success" ? (
           <SuccessPanel
             leadId={leadId}
             phone={`${countryCodeValue} ${mobileValue}`}
             packageName={waPackage}
-            handoffHref={handoffHref}
           />
         ) : null}
 
@@ -409,6 +458,20 @@ export default function EnquiryForm({
                 ) : null}
               </span>
             </p>
+
+            {/* Only offered here: the enquiry is written out already, so a
+                failed send does not mean typing it all again. */}
+            {whatsappFallbackHref ? (
+              <a
+                href={whatsappFallbackHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-btn bg-success font-sans text-[15px] font-bold text-white transition-opacity hover:opacity-90"
+              >
+                <Icon name="whatsapp" size={18} strokeWidth={2} />
+                Send it on WhatsApp instead
+              </a>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -810,53 +873,16 @@ function SuccessPanel({
   leadId,
   phone,
   packageName,
-  handoffHref,
 }: {
   leadId: string | null;
   phone: string;
   packageName?: string;
-  /** Present when the enquiry is handed to the traveller's own WhatsApp. */
-  handoffHref?: string | null;
 }) {
   /**
-   * With a hand-off the enquiry is not finished until the traveller presses
-   * Send in WhatsApp, so the panel asks for that rather than claiming the
-   * message is already with us.
+   * The quiet version of the thank-you dialog, left behind on the page after
+   * it is dismissed — so the confirmation survives a reload of the view and is
+   * still announced to a screen reader that missed the dialog.
    */
-  if (handoffHref) {
-    return (
-      <div
-        role="status"
-        className="mt-5 rounded-btn border border-success/35 bg-[#EEF8F2] p-4"
-      >
-        <p className="flex items-start gap-2 text-[15px] font-bold text-success">
-          <Icon name="checkcircle" size={19} className="mt-0.5 shrink-0" />
-          One last step — press Send in WhatsApp.
-        </p>
-        <p className="mt-2 pl-7 text-[14px] leading-[1.6] text-body">
-          WhatsApp should have opened with your enquiry already written out. If
-          it did not, use the button below.
-        </p>
-
-        <a
-          href={handoffHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-btn bg-success font-sans text-[15px] font-bold text-white transition-opacity hover:opacity-90"
-        >
-          <Icon name="whatsapp" size={18} strokeWidth={2} />
-          Open WhatsApp and send
-        </a>
-
-        <p className="mt-2.5 text-center text-[12.5px] leading-[1.6] text-muted">
-          We also have your number {phone}
-          {packageName ? ` and your interest in ${packageName}` : ""}, so our
-          team can reach you either way.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div
       role="status"
@@ -888,13 +914,11 @@ function DemoPanel({ lead }: { lead: Lead }) {
         No delivery channel is configured yet, so nothing was sent to anyone.
         Set{" "}
         <code className="rounded bg-white/70 px-1 py-0.5 text-[13px]">
-          RESEND_API_KEY
+          {isTestDeploy
+            ? "NEXT_PUBLIC_WEB3FORMS_TEST_ACCESS_KEY"
+            : "NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY"}
         </code>{" "}
-        and{" "}
-        <code className="rounded bg-white/70 px-1 py-0.5 text-[13px]">
-          LEAD_EMAIL_TO
-        </code>{" "}
-        in the environment to start emailing real enquiries — see{" "}
+        in the environment and rebuild to start emailing real enquiries — see{" "}
         <code className="rounded bg-white/70 px-1 py-0.5 text-[13px]">
           .env.example
         </code>{" "}

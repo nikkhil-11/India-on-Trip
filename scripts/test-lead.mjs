@@ -1,6 +1,10 @@
 /**
- * Sends one test enquiry to a running server, so lead delivery (WhatsApp and
- * email) can be verified without filling in the form by hand.
+ * Sends one test enquiry to a running server, so the SERVER-side channels
+ * (WhatsApp, Resend/Brevo email, the webhook forward) can be verified without
+ * filling in the form by hand.
+ *
+ * It cannot test Web3Forms. That relay refuses server-to-server calls, so the
+ * browser posts to it directly — only submitting the real form exercises it.
  *
  *   npm run dev                      # in one terminal
  *   npm run test:lead                # in another
@@ -69,8 +73,9 @@ if (body?.ok) {
 if (body?.demo) {
   console.log(
     "\nDEMO MODE — no delivery channel is configured, so nothing was sent.\n" +
-      "Set RESEND_API_KEY + LEAD_EMAIL_TO for email, or CALLMEBOT_API_KEY for\n" +
-      "WhatsApp, in .env.local and restart the server.",
+      "That is expected if Web3Forms is your only channel: it is posted from\n" +
+      "the browser, not from here, so submit the real form to test it.\n" +
+      "For a server-side channel see .env.example.",
   );
   process.exit(1);
 }

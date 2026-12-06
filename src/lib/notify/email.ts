@@ -4,13 +4,21 @@ import { leadEmailHtml, leadEmailSubject, leadEmailText } from "./leadMessage";
 /**
  * Server-side email delivery for new enquiries.
  *
- * Mirrors `./whatsapp`: the recipient and the sending service are both
- * environment driven, so the business can start on a free tier and move
- * provider later without touching this code.
+ * Mirrors `./whatsapp`: the sending service is environment driven, so the
+ * business can start on a free tier and move provider later without touching
+ * this code. Two providers, **resend** and **brevo** — both real transactional
+ * senders, so each needs a From address and a recipient, and both send the HTML
+ * template built in `./leadMessage`.
  *
- * Both providers are plain HTTPS APIs on purpose — no SMTP socket and no extra
- * npm dependency, which keeps this working on Vercel's serverless runtime where
+ * Both are plain HTTPS APIs on purpose — no SMTP socket and no extra npm
+ * dependency, which keeps this working on Vercel's serverless runtime where
  * outbound SMTP is slow and often blocked.
+ *
+ * **Web3Forms is deliberately not here.** Its free plan refuses server-to-server
+ * calls — Cloudflare answers a non-browser POST with a 403 challenge page, and
+ * the JSON error behind it says to call the API client side or buy Pro. That is
+ * why its access key is published rather than secret, and why the submission
+ * lives in `src/lib/web3forms.ts` and runs in the visitor's browser instead.
  *
  * Nothing here ever runs in the browser: the module is imported only by
  * `/api/leads`, and every credential it reads is a server-only variable.
@@ -82,7 +90,7 @@ export function resolveEmailProvider(): EmailProvider | null {
   return null;
 }
 
-/** True when a provider, a sender and at least one recipient are all set. */
+/** True when the chosen provider has everything it needs to send. */
 export function emailNotifyConfigured(): boolean {
   const provider = resolveEmailProvider();
   if (!provider) return false;
@@ -91,14 +99,16 @@ export function emailNotifyConfigured(): boolean {
 
 type Message = { to: string[]; from: string; subject: string; text: string; html: string };
 
+type PostResult = { ok: true } | { ok: false; error: string };
+
 async function postJson(
   url: string,
   headers: Record<string, string>,
   body: unknown,
-): Promise<{ ok: true } | { ok: false; error: string }> {
+): Promise<PostResult> {
   const response = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...headers },
+    headers: { "Content-Type": "application/json", Accept: "application/json", ...headers },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(TIMEOUT_MS),
     cache: "no-store",
@@ -107,13 +117,14 @@ async function postJson(
   if (response.ok) return { ok: true };
 
   // The provider's own message is the only useful clue for an unverified
-  // sender or an exhausted quota, so it is kept rather than swallowed.
+  // sender, a bad key or an exhausted quota, so it is kept rather than
+  // swallowed.
   const detail = (await response.text().catch(() => "")).slice(0, 300);
   return { ok: false, error: `HTTP ${response.status}${detail ? ` — ${detail}` : ""}` };
 }
 
 /** https://resend.com — 3,000 emails/month free at the time of writing. */
-async function sendViaResend(message: Message) {
+async function sendViaResend(message: Message): Promise<PostResult> {
   return postJson(
     "https://api.resend.com/emails",
     { Authorization: `Bearer ${env("RESEND_API_KEY")}` },
@@ -128,12 +139,12 @@ async function sendViaResend(message: Message) {
 }
 
 /** https://brevo.com — 300 emails/day free; the sender must be verified there. */
-async function sendViaBrevo(message: Message) {
+async function sendViaBrevo(message: Message): Promise<PostResult> {
   const from = parseAddress(message.from);
 
   return postJson(
     "https://api.brevo.com/v3/smtp/email",
-    { "api-key": env("BREVO_API_KEY"), accept: "application/json" },
+    { "api-key": env("BREVO_API_KEY") },
     {
       sender: { email: from.email, ...(from.name ? { name: from.name } : {}) },
       to: message.to.map((email) => ({ email })),
@@ -172,11 +183,14 @@ export async function sendLeadByEmail(lead: Lead): Promise<EmailResult> {
     html: leadEmailHtml(lead),
   };
 
+  const send =
+    provider === "resend" ? () => sendViaResend(message) : () => sendViaBrevo(message);
+
   let lastError = "unknown error";
 
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     try {
-      const result = provider === "resend" ? await sendViaResend(message) : await sendViaBrevo(message);
+      const result = await send();
       if (result.ok) return { ok: true, provider };
 
       lastError = result.error;

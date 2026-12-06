@@ -137,6 +137,9 @@ export function leadWhatsAppText(lead: Lead): string {
     .join("\n");
 
   const footer = [
+    // Short link on purpose: the prefilled version (`leadReplyHref`) is a few
+    // hundred characters once encoded, which would swamp a chat message. In
+    // the email it is a button, so the length never shows.
     `Reply: https://wa.me/${leadDigits(lead)}`,
     receivedAt(lead) && `Received: ${receivedAt(lead)}`,
     shortRef(lead) && `Ref: ${shortRef(lead)}`,
@@ -167,6 +170,62 @@ export function leadTemplateParams(lead: Lead, fields: TemplateField[] = []): st
   });
 }
 
+/**
+ * The welcome the owner sends *back* to the traveller, prefilled into the
+ * reply link so answering a lead is one tap and a Send rather than typing the
+ * same greeting out again.
+ *
+ * Written in the business's voice, because the business is the sender here —
+ * the opposite of the website hand-off in `@/lib/whatsapp`, which the
+ * traveller sends to us. Warm and unhurried on purpose: it thanks them, says
+ * they are welcome, confirms what they asked for so they know the enquiry
+ * arrived intact, says what is coming next, and ends on a question and an
+ * open invitation, so the conversation continues instead of stalling after
+ * the greeting.
+ *
+ * Deliberately promises nothing that is not already true: no price, no held
+ * seat, no confirmed booking. It is a draft in the owner's WhatsApp, editable
+ * before Send, not an automated message.
+ */
+export function buildLeadReplyMessage(lead: Lead): string {
+  const name = oneLine(lead.customer_name).split(" ")[0] ?? "";
+  const greeting = name ? `Namaste ${name} 🙏` : "Namaste 🙏";
+
+  const request = [
+    oneLine(lead.package_name),
+    oneLine(lead.departure_batch),
+    lead.traveller_count && `${oneLine(lead.traveller_count)} travellers`,
+    oneLine(lead.occupancy),
+  ]
+    .filter(Boolean)
+    .join(" | ");
+
+  const lines = [
+    greeting,
+    "",
+    "Thank you so much for your enquiry — it is a pleasure to hear from you, and a warm welcome to IndiaOnTrip!",
+  ];
+
+  if (request) lines.push("", `Your request: ${request}`);
+
+  lines.push(
+    "",
+    "It would be our pleasure to plan this journey for you. I will share the day-wise itinerary, seat availability and the complete cost right here, shortly.",
+    "",
+    "Whenever convenient, may I know which city you will be travelling from? And please do ask me anything at all — I am always happy to help. 😊",
+  );
+
+  return lines.join("\n");
+}
+
+/**
+ * The one-tap reply link used by every alert: the traveller's chat with the
+ * welcome above already typed into it.
+ */
+export function leadReplyHref(lead: Lead): string {
+  return `https://wa.me/${leadDigits(lead)}?text=${encodeURIComponent(buildLeadReplyMessage(lead))}`;
+}
+
 /* -------------------------------------------------------------------------
  * Email
  *
@@ -195,6 +254,19 @@ function emailRows(lead: Lead): [string, string][] {
   ).filter(([, value]) => value.length > 0);
 }
 
+/**
+ * Label/value pairs for a form-to-email relay that renders its own template
+ * from whatever fields it is given (Web3Forms and the like). The keys become
+ * the row labels in the email the owner receives, so they are written for a
+ * human rather than as snake_case field names.
+ */
+export function leadEmailFields(lead: Lead): Record<string, string> {
+  const fields: Record<string, string> = {};
+  for (const [label, value] of emailRows(lead)) fields[label] = value;
+  fields["Reply on WhatsApp"] = leadReplyHref(lead);
+  return fields;
+}
+
 /** `New enquiry: Winter Spiti Valley Group Trip — Ankit Rastogi (2 pax)` */
 export function leadEmailSubject(lead: Lead): string {
   const who = oneLine(lead.customer_name) || "Website visitor";
@@ -215,7 +287,7 @@ export function leadEmailText(lead: Lead): string {
     body,
     "",
     `Call: tel:+${leadDigits(lead)}`,
-    `Reply on WhatsApp: https://wa.me/${leadDigits(lead)}`,
+    `Reply on WhatsApp: ${leadReplyHref(lead)}`,
   ].join("\n");
 }
 
@@ -253,7 +325,7 @@ export function leadEmailHtml(lead: Lead): string {
     `<h1 style="margin:0 0 18px;font-size:20px;color:#0f172a">New trip enquiry</h1>`,
     `<table style="border-collapse:collapse;width:100%">${rows}</table>`,
     `<p style="margin:22px 0 0">`,
-    `<a href="https://wa.me/${digits}" style="display:inline-block;background:#128c7e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600">Reply on WhatsApp</a>`,
+    `<a href="${escapeHtml(leadReplyHref(lead))}" style="display:inline-block;background:#128c7e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600">Reply on WhatsApp</a>`,
     `<a href="tel:+${digits}" style="display:inline-block;margin-left:10px;color:#1d4ed8;text-decoration:none;padding:10px 4px;font-size:14px;font-weight:600">Call +${escapeHtml(digits)}</a>`,
     `</p>`,
     `</div></div>`,

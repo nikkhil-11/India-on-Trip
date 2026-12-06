@@ -36,11 +36,12 @@ site still works end to end — that is the point.
 
 | Variable | Scope | Effect when empty |
 |---|---|---|
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | client | Every WhatsApp CTA falls back to the on-page enquiry form. The form's "Continue on WhatsApp" button is disabled with the note *"WhatsApp number not configured yet"*. Digits only, including country code, no `+` (e.g. `91XXXXXXXXXX`). |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | client | The build's default number is used instead: the business number on production, the test handset on preview and local builds (see [Which number a build uses](#which-number-a-build-uses)). Set it to blank deliberately and every WhatsApp CTA falls back to the on-page enquiry form. Digits only, including country code, no `+` (e.g. `91XXXXXXXXXX`). |
+| `NEXT_PUBLIC_WHATSAPP_TEST_NUMBER` | client | Preview and local builds use the owner's handset hard-coded in `src/lib/whatsapp.ts`. Production builds ignore this variable. |
 | `NEXT_PUBLIC_PHONE` | client | Booking panel and footer show `[Phone — to be confirmed]` instead of a `tel:` link. |
 | `NEXT_PUBLIC_EMAIL` | client | Footer shows `[Email — to be confirmed]`. |
 | `LEADS_WEBHOOK_URL` | **server only** | Nothing is forwarded to a CRM. On its own this no longer means DEMO MODE — a WhatsApp alert counts as delivery. |
-| `LEAD_WHATSAPP_TO` | **server only** | Falls back to `NEXT_PUBLIC_WHATSAPP_NUMBER`. With neither set, no WhatsApp alert is attempted. Digits only, country code, no `+`. |
+| `LEAD_WHATSAPP_TO` | **server only** | Falls back to `NEXT_PUBLIC_WHATSAPP_NUMBER`, then to the build's default number — so on a preview deploy the alert goes to the test handset. Digits only, country code, no `+`. |
 | `WHATSAPP_PROVIDER` + its credentials | **server only** | No WhatsApp alert is sent. See [WhatsApp lead alerts](#whatsapp-lead-alerts). |
 
 With **no** delivery channel configured, `/api/leads` replies
@@ -50,6 +51,27 @@ otherwise.
 
 Never add the `NEXT_PUBLIC_` prefix to `LEADS_WEBHOOK_URL` or to any WhatsApp
 credential — it would ship the secret to the browser.
+
+### Which number a build uses
+
+Nothing to configure: `src/lib/whatsapp.ts` picks the number from the build
+environment, and `NEXT_PUBLIC_WHATSAPP_NUMBER` overrides it everywhere when set.
+
+| Build | WhatsApp CTAs and the enquiry hand-off go to |
+|---|---|
+| Vercel production (`NEXT_PUBLIC_VERCEL_ENV=production`) | the business number |
+| Vercel **preview** deploy — any branch or PR link | the owner's test handset |
+| `next dev` locally | the owner's test handset |
+| A production build anywhere else, or with Vercel's system variables switched off | the business number |
+
+The last row is deliberate: only `preview` and `development` are treated as
+test environments, so an unrecognised or missing `NEXT_PUBLIC_VERCEL_ENV` can
+never quietly route real enquiries to a personal handset.
+
+Two things to remember. `NEXT_PUBLIC_*` is inlined at build time, so switching a
+number needs a **redeploy**, not a restart. And a local `.env.local` that sets
+`NEXT_PUBLIC_WHATSAPP_NUMBER` wins over all of the above — blank that line to
+see the preview behaviour on `next dev`.
 
 ---
 
@@ -91,7 +113,9 @@ traveller's own WhatsApp with the whole enquiry already written out. They press
 Send and it arrives as a normal chat from them.
 
 ```
-New enquiry from the IndiaOnTrip website
+Namaste IndiaOnTrip 🙏
+
+I would love to book the Winter Spiti Valley Group Trip. Here are my details:
 
 Name: Rahul Sharma
 Mobile: +91 9876543210
@@ -102,7 +126,14 @@ Travellers: 4
 Occupancy: Triple Sharing
 Requirements: Need a pickup from Delhi
 Page: /spiti-valley/winter-spiti-valley-group-trip
+
+Could you please share the availability and the next steps? Thank you!
 ```
+
+It is written in the traveller's voice on purpose: this message sits in *their*
+chat history as something they said, so it opens with what they want and asks
+for a reply. It is not our reply to them — see
+[Replying to the traveller](#replying-to-the-traveller) for that.
 
 Why this is worth having even once Route 2 works:
 
@@ -119,6 +150,57 @@ automatic open.
 
 Empty fields are dropped and newlines in free text are collapsed, so the message
 stays one field per line.
+
+### Replying to the traveller
+
+Every alert carries a **Reply on WhatsApp** link, and that link is not an empty
+chat: it opens the traveller's chat with the welcome already typed, so answering
+a lead is one tap and Send. Built by `buildLeadReplyMessage()` in
+`src/lib/notify/leadMessage.ts`:
+
+```
+Namaste Rahul 🙏
+
+Thank you so much for your enquiry — it is a pleasure to hear from you, and a warm welcome to IndiaOnTrip!
+
+Your request: Winter Spiti Valley Group Trip | 12 Dec 2026 | 4 travellers | Triple Sharing
+
+It would be our pleasure to plan this journey for you. I will share the day-wise itinerary, seat availability and the complete cost right here, shortly.
+
+Whenever convenient, may I know which city you will be travelling from? And please do ask me anything at all — I am always happy to help. 😊
+```
+
+It thanks them, welcomes them, confirms what they asked for so they know the
+enquiry arrived intact, and ends on a question and an open invitation, so the
+conversation continues instead of stalling after the greeting. It is a draft in your WhatsApp, editable before you send it, so it
+promises nothing that is not yet true — no price, no held seat, no confirmed
+booking. Change the wording in one place and the email button, the plain-text
+email and any future channel all follow.
+
+The link is prefilled in the email (HTML button, plain-text part and the
+Web3Forms field). The WhatsApp alert in Route 2 keeps a short bare `wa.me` link
+instead — the encoded version runs past 800 characters, which reads
+fine behind an email button but would swamp a chat message.
+
+**Optional, and worth doing:** an automatic acknowledgement so nobody waits for
+you to open the email. The free way is the **WhatsApp Business app** (not
+ordinary WhatsApp) on the number travellers message: Settings → Business tools
+→ **Greeting message**, Recipients → Everyone. It fires the moment their
+hand-off arrives, including at 2am, and again after 14 days of silence.
+
+```
+Namaste 🙏 Thank you for reaching out to IndiaOnTrip!
+
+We have received your enquiry and a trip planner will reply here shortly
+with availability, the day-wise plan and the exact cost.
+```
+
+It cannot read the enquiry, so keep it to a welcome and a promise of a human
+reply. Two limits: it needs the Business app on a phone with that number
+registered, and a number can be registered to either the Business app **or**
+the Cloud API, never both — so switching to
+[Route 2](#route-2--cloud-api-alert-automatic-needs-meta-approval) later
+replaces this greeting rather than adding to it.
 
 ### Route 2 — Cloud API alert (automatic, needs Meta approval)
 

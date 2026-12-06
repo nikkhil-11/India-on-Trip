@@ -21,13 +21,20 @@ export type Lead = {
 /** Per-channel outcome, surfaced for debugging. `skipped` = not configured. */
 export type DeliveryStatus = "sent" | "skipped" | "failed";
 
+/**
+ * Every reply that got as far as validating carries the stamped `lead`, because
+ * the browser forwards it to Web3Forms itself — that relay refuses server-side
+ * calls, so the client is the only place it can be sent from. See
+ * `src/lib/web3forms.ts`.
+ */
 export type LeadResponse =
   | {
       ok: true;
       lead_id: string;
+      lead: Lead;
       /** At least one channel is `sent`; the others may have been skipped. */
       delivery?: { whatsapp: DeliveryStatus; email: DeliveryStatus; webhook: DeliveryStatus };
     }
-  /** No delivery channel configured — nothing was sent anywhere. */
+  /** No server-side delivery channel configured — nothing was sent from here. */
   | { ok: false; demo: true; lead: Lead }
-  | { ok: false; error: string; fieldErrors?: Record<string, string[]> };
+  | { ok: false; error: string; lead?: Lead; fieldErrors?: Record<string, string[]> };

@@ -1,3 +1,4 @@
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import type { Lead } from "@/types/lead";
 import {
   isTemplateField,
@@ -40,14 +41,17 @@ function digitsOnly(value: string): string {
 }
 
 /**
- * The business number that receives enquiry alerts. `LEAD_WHATSAPP_TO` wins so
- * alerts can be routed to a different handset than the public CTA number, but
- * falls back to the public number — one variable is enough for most setups.
+ * The handset that receives enquiry alerts. `LEAD_WHATSAPP_TO` wins so alerts
+ * can be routed somewhere other than the public CTA number, but falls back to
+ * the CTA number — one variable is enough for most setups, and on a preview or
+ * local build that CTA number is already the owner's test handset rather than
+ * the live business number (see `@/lib/whatsapp`).
  */
 export function leadRecipient(): string {
   return (
     digitsOnly(env("LEAD_WHATSAPP_TO")) ||
-    digitsOnly(env("NEXT_PUBLIC_WHATSAPP_NUMBER"))
+    digitsOnly(env("NEXT_PUBLIC_WHATSAPP_NUMBER")) ||
+    WHATSAPP_NUMBER
   );
 }
 
