@@ -8,13 +8,14 @@ import type { Lead, LeadResponse } from "@/types/lead";
  *
  * Validates with the same zod schema the form uses, stamps a server-generated
  * `lead_id` and `created_at`, then hands the lead to every configured delivery
- * channel (`src/lib/notify`): a WhatsApp alert to the business number and the
- * `LEADS_WEBHOOK_URL` forward, run in parallel and independent of each other.
+ * channel (`src/lib/notify`): a WhatsApp alert to the business number, an email
+ * notification to the business inbox, and the `LEADS_WEBHOOK_URL` forward, all
+ * run in parallel and independent of each other.
  *
  * With no channel configured it replies `{ ok: false, demo: true }` and the
  * form shows its DEMO MODE panel — the site never implies a lead was delivered
- * when it was not. The payload shape stays CRM-agnostic so email notifications
- * or an admin dashboard can be added behind the same endpoint.
+ * when it was not. The payload shape stays CRM-agnostic so a further channel or
+ * an admin dashboard can be added behind the same endpoint.
  */
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -118,7 +119,11 @@ export async function POST(request: Request): Promise<NextResponse<LeadResponse>
     {
       ok: true,
       lead_id: lead.lead_id!,
-      delivery: { whatsapp: report.whatsapp.status, webhook: report.webhook.status },
+      delivery: {
+        whatsapp: report.whatsapp.status,
+        email: report.email.status,
+        webhook: report.webhook.status,
+      },
     },
     { status: 201 },
   );

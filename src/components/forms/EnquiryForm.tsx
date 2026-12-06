@@ -885,13 +885,21 @@ function DemoPanel({ lead }: { lead: Lead }) {
         DEMO MODE — NOT SENT
       </p>
       <p className="mt-3 text-[14px] leading-[1.65] text-[#5C4600]">
-        No enquiry endpoint is configured yet, so nothing was delivered to
-        anyone. Set{" "}
+        No delivery channel is configured yet, so nothing was sent to anyone.
+        Set{" "}
         <code className="rounded bg-white/70 px-1 py-0.5 text-[13px]">
-          LEADS_WEBHOOK_URL
+          RESEND_API_KEY
         </code>{" "}
-        in the environment to start forwarding real enquiries. Your details
-        below have been kept in the form.
+        and{" "}
+        <code className="rounded bg-white/70 px-1 py-0.5 text-[13px]">
+          LEAD_EMAIL_TO
+        </code>{" "}
+        in the environment to start emailing real enquiries — see{" "}
+        <code className="rounded bg-white/70 px-1 py-0.5 text-[13px]">
+          .env.example
+        </code>{" "}
+        for the WhatsApp and webhook channels too. Your details below have been
+        kept in the form.
       </p>
       <details className="mt-3">
         <summary className="cursor-pointer text-[13px] font-bold text-[#5C4600]">

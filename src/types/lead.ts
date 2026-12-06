@@ -26,7 +26,7 @@ export type LeadResponse =
       ok: true;
       lead_id: string;
       /** At least one channel is `sent`; the others may have been skipped. */
-      delivery?: { whatsapp: DeliveryStatus; webhook: DeliveryStatus };
+      delivery?: { whatsapp: DeliveryStatus; email: DeliveryStatus; webhook: DeliveryStatus };
     }
   /** No delivery channel configured — nothing was sent anywhere. */
   | { ok: false; demo: true; lead: Lead }

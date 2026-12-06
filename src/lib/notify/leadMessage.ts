@@ -166,3 +166,96 @@ export function leadTemplateParams(lead: Lead, fields: TemplateField[] = []): st
     return value.length > MAX_PARAM_LENGTH ? `${value.slice(0, MAX_PARAM_LENGTH - 1)}…` : value;
   });
 }
+
+/* -------------------------------------------------------------------------
+ * Email
+ *
+ * The same lead, shaped for an inbox instead of a chat window. Subject line
+ * carries enough to triage from the notification alone; the body repeats every
+ * field and ends with the same one-tap `wa.me` reply link as the WhatsApp
+ * alert, because replying on WhatsApp is still how the business answers.
+ * ---------------------------------------------------------------------- */
+
+/** Rows shared by the text and HTML bodies — empty fields are dropped. */
+function emailRows(lead: Lead): [string, string][] {
+  return (
+    [
+      ["Name", oneLine(lead.customer_name)],
+      ["Phone", e164(lead)],
+      ["Trip", oneLine(lead.package_name)],
+      ["Destination", oneLine(lead.destination)],
+      ["Batch", oneLine(lead.departure_batch)],
+      ["Travellers", oneLine(lead.traveller_count)],
+      ["Occupancy", oneLine(lead.occupancy)],
+      ["Notes", oneLine(lead.additional_requirements)],
+      ["Page", oneLine(lead.source_page)],
+      ["Received", receivedAt(lead)],
+      ["Ref", shortRef(lead)],
+    ] as [string, string][]
+  ).filter(([, value]) => value.length > 0);
+}
+
+/** `New enquiry: Winter Spiti Valley Group Trip — Ankit Rastogi (2 pax)` */
+export function leadEmailSubject(lead: Lead): string {
+  const who = oneLine(lead.customer_name) || "Website visitor";
+  const trip = oneLine(lead.package_name) || "Trip enquiry";
+  const pax = lead.traveller_count ? ` (${oneLine(lead.traveller_count)} pax)` : "";
+  return `New enquiry: ${trip} — ${who}${pax}`;
+}
+
+/** Plain-text part. Every mail client can read this one. */
+export function leadEmailText(lead: Lead): string {
+  const body = emailRows(lead)
+    .map(([label, value]) => `${label}: ${value}`)
+    .join("\n");
+
+  return [
+    "New IndiaOnTrip enquiry",
+    "",
+    body,
+    "",
+    `Call: tel:+${leadDigits(lead)}`,
+    `Reply on WhatsApp: https://wa.me/${leadDigits(lead)}`,
+  ].join("\n");
+}
+
+/**
+ * Escapes every value before it reaches the HTML part. Lead fields are visitor
+ * input, so a note containing `<` must render as text, not as markup, in the
+ * owner's mail client.
+ */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** HTML part — a plain table, styled inline so every mail client renders it. */
+export function leadEmailHtml(lead: Lead): string {
+  const rows = emailRows(lead)
+    .map(
+      ([label, value]) =>
+        `<tr>` +
+        `<td style="padding:6px 14px 6px 0;color:#64748b;font-size:13px;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</td>` +
+        `<td style="padding:6px 0;color:#0f172a;font-size:14px;font-weight:600">${escapeHtml(value)}</td>` +
+        `</tr>`,
+    )
+    .join("");
+
+  const digits = leadDigits(lead);
+
+  return [
+    `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f8fafc;padding:24px">`,
+    `<div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:24px">`,
+    `<p style="margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b">IndiaOnTrip</p>`,
+    `<h1 style="margin:0 0 18px;font-size:20px;color:#0f172a">New trip enquiry</h1>`,
+    `<table style="border-collapse:collapse;width:100%">${rows}</table>`,
+    `<p style="margin:22px 0 0">`,
+    `<a href="https://wa.me/${digits}" style="display:inline-block;background:#128c7e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600">Reply on WhatsApp</a>`,
+    `<a href="tel:+${digits}" style="display:inline-block;margin-left:10px;color:#1d4ed8;text-decoration:none;padding:10px 4px;font-size:14px;font-weight:600">Call +${escapeHtml(digits)}</a>`,
+    `</p>`,
+    `</div></div>`,
+  ].join("");
+}
