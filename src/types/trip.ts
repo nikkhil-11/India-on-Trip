@@ -68,9 +68,22 @@ export type Trip = {
     fromPrice: number | null;
     oldPrice: number | null;
     offer: string;
-    occupancy: { id: OccupancyId; label: string; short: string; price: number | null }[];
+    /**
+     * `note` qualifies a row whose price does not apply to every departure —
+     * an occupancy sold on festive dates only, for example. It renders beside
+     * the label so the table never quotes a rate without its condition.
+     */
+    occupancy: {
+      id: OccupancyId;
+      label: string;
+      short: string;
+      price: number | null;
+      note?: string;
+    }[];
     gst: string;
     booking: string;
+    /** Optional line under the occupancy table, e.g. a separate festive tier. */
+    note?: string;
   };
 
   batchMonths: string[];

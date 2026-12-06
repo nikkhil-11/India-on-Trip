@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState } from "react";
 import type { OccupancyId, Trip } from "@/types/trip";
-import { findBatch } from "@/lib/trip";
+import { defaultOccupancy, findBatch } from "@/lib/trip";
 
 type TripStateValue = {
   trip: Trip;
@@ -29,7 +29,7 @@ const TripStateContext = createContext<TripStateValue | null>(null);
  */
 export default function TripStateProvider({ trip, children }: { trip: Trip; children: React.ReactNode }) {
   const [batchId, setBatchId] = useState<string | null>(null);
-  const [occupancy, setOccupancy] = useState<OccupancyId>(trip.pricing.occupancy[0]?.id ?? "quad");
+  const [occupancy, setOccupancy] = useState<OccupancyId>(defaultOccupancy(trip));
   const [month, setMonth] = useState<string>(trip.batchMonths[0] ?? "");
   const [modalOpen, setModalOpen] = useState(false);
 

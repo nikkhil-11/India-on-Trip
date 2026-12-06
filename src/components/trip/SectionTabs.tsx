@@ -10,7 +10,6 @@ export const tripSections = [
   { id: "exclusions", label: "Exclusions" },
   { id: "batches", label: "Batches" },
   { id: "packing", label: "Things to Pack" },
-  { id: "payment", label: "Payment Policy" },
   { id: "faqs", label: "FAQs" },
 ] as const;
 
@@ -118,10 +117,33 @@ export default function SectionTabs({ batchesLabel }: { batchesLabel?: string })
     };
   }, []);
 
-  // Keep the active tab in view on narrow screens.
+  /**
+   * Keep the active tab in view on narrow screens.
+   *
+   * This moves the rail's own `scrollLeft` by hand instead of calling
+   * `scrollIntoView`. That method walks *every* scrollable ancestor, the
+   * document included, so on mount — when this bar sits a gallery, a title
+   * block and a booking panel below the fold — it dragged the whole page down
+   * to the tab bar. Opening a trip from the Spiti grid therefore landed the
+   * visitor halfway down the page rather than at its top. Scrolling the list
+   * element alone cannot touch the page scroll.
+   */
   useEffect(() => {
-    const active = listRef.current?.querySelector<HTMLElement>(`[data-tab="${activeId}"]`);
-    active?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const list = listRef.current;
+    const active = list?.querySelector<HTMLElement>(`[data-tab="${activeId}"]`);
+    if (!list || !active) return;
+
+    const left =
+      active.getBoundingClientRect().left -
+      list.getBoundingClientRect().left +
+      list.scrollLeft;
+    const right = left + active.offsetWidth;
+
+    if (left < list.scrollLeft) {
+      list.scrollLeft = left;
+    } else if (right > list.scrollLeft + list.clientWidth) {
+      list.scrollLeft = right - list.clientWidth;
+    }
   }, [activeId]);
 
   return (

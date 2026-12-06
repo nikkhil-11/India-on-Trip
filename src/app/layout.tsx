@@ -68,7 +68,22 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
+    /*
+      `data-scroll-behavior="smooth"` is not decoration: it is the flag the
+      router looks for. `globals.css` sets `scroll-behavior: smooth` on <html>
+      so the in-page section jumps glide, but the router resets scroll on a
+      route change with `documentElement.scrollTop = 0` — which that same rule
+      turns into an animation the navigation then cancels, so the reset never
+      lands. Without this attribute the router cannot tell the rule is there
+      and skips the override, and opening a trip from a scrolled Spiti grid
+      drops you into the middle of the new page. See
+      https://nextjs.org/docs/messages/missing-data-scroll-behavior
+    */
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${manrope.variable} ${inter.variable}`}
+    >
       <body className="flex min-h-screen flex-col">
         <script
           type="application/ld+json"

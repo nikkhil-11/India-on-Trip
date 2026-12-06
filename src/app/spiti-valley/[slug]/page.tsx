@@ -11,14 +11,11 @@ import ItinerarySection from "@/components/trip/sections/ItinerarySection";
 import BatchesSection from "@/components/trip/sections/BatchesSection";
 import PrivateRates from "@/components/trip/sections/PrivateRates";
 import {
-  CancellationPolicy,
   FaqSection,
   InclusionsSection,
   PackingSection,
-  PaymentPolicy,
   RelatedTrips,
   ReviewsSection,
-  RouteResponsible,
 } from "@/components/trip/sections/StaticSections";
 import {
   FinalCta,
@@ -137,9 +134,6 @@ export default async function TripPage({ params }: PageProps<"/spiti-valley/[slu
             <InclusionsSection trip={trip} />
             {trip.privateRates ? <PrivateRates trip={trip} /> : <BatchesSection />}
             <PackingSection trip={trip} />
-            <RouteResponsible trip={trip} />
-            <PaymentPolicy trip={trip} />
-            <CancellationPolicy trip={trip} />
             <FaqSection trip={trip} />
             <ReviewsSection trip={trip} />
             <RelatedTrips trip={trip} />

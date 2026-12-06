@@ -31,7 +31,10 @@ export default function ItinerarySection({ trip }: { trip: Trip }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        {/* Itinerary controls are desktop/tablet only — on phones the group
+            wraps onto two rows and crowds the heading, so it is hidden below
+            640px. */}
+        <div className="flex flex-wrap items-center gap-2.5 max-b640:hidden">
           <button
             type="button"
             onClick={() => setOpenDays(new Set(trip.days.map((day) => day.n)))}

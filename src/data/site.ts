@@ -1,4 +1,11 @@
 import type { BrandName } from "@/components/ui/BrandIcon";
+import {
+  domesticDestinations,
+  himachalDestinations,
+  spitiPackages,
+  weekendTrips2N3D,
+  weekendTrips3N4D,
+} from "./packages";
 
 /**
  * Confirmed business contact details. These are the published defaults so the
@@ -24,12 +31,54 @@ export const site = {
   promoChip: "Winter Spiti season is open — ask for departures",
 } as const;
 
-/** Primary navigation. The active link gets a 3px yellow underline. */
-export const navLinks: { label: string; href: string }[] = [
-  { label: "Spiti Valley", href: "/spiti-valley" },
-  { label: "Himachal", href: "/#himachal-packages" },
-  { label: "Domestic Trips", href: "/#domestic-trips" },
-  { label: "Weekend Group Trips", href: "/#weekend-trips" },
+/** One product under a primary nav item. `meta` is the small grey right-hand note. */
+export type NavChild = { label: string; href: string; meta?: string };
+
+export type NavLink = { label: string; href: string; children?: NavChild[] };
+
+/**
+ * Primary navigation. The active link gets a 3px yellow underline.
+ *
+ * Every section carries its own products as a submenu, built from the same
+ * card data the pages render, so a new package appears in the menu as soon as
+ * it is added to `data/packages.ts` — there is no second list to keep in sync.
+ */
+export const navLinks: NavLink[] = [
+  {
+    label: "Spiti Valley",
+    href: "/spiti-valley",
+    children: spitiPackages.map((item) => ({
+      label: item.title,
+      href: item.href,
+      meta: item.badge,
+    })),
+  },
+  {
+    label: "Himachal",
+    href: "/#himachal-packages",
+    children: himachalDestinations.map((item) => ({
+      label: item.title,
+      href: item.href,
+      meta: item.badge,
+    })),
+  },
+  {
+    label: "Domestic Trips",
+    href: "/#domestic-trips",
+    children: domesticDestinations.map((item) => ({
+      label: item.title,
+      href: item.href,
+    })),
+  },
+  {
+    label: "Weekend Group Trips",
+    href: "/#weekend-trips",
+    children: [...weekendTrips2N3D, ...weekendTrips3N4D].map((item) => ({
+      label: item.title,
+      href: item.href,
+      meta: item.duration,
+    })),
+  },
 ];
 
 export const utilityLinks: { label: string; href: string }[] = [

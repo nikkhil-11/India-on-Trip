@@ -10,9 +10,17 @@ import { navLinks, site, utilityLinks } from "@/data/site";
 import { track } from "@/lib/track";
 import { whatsappEnabled, whatsappHrefOrFallback } from "@/lib/whatsapp";
 
+/** Stable DOM id for a nav section's mobile submenu. */
+function slugify(label: string) {
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  // Which mobile section has its product submenu expanded; one at a time so
+  // the panel never becomes a wall of links.
+  const [openSection, setOpenSection] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -24,7 +32,7 @@ export default function Header() {
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        closeMenu();
         toggleRef.current?.focus();
       }
     }
@@ -32,6 +40,11 @@ export default function Header() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
+
+  function closeMenu() {
+    setMenuOpen(false);
+    setOpenSection(null);
+  }
 
   function isActive(href: string) {
     if (href.startsWith("/#") || href === "/") return false;
@@ -76,23 +89,71 @@ export default function Header() {
           <Logo priority showTagline={false} height={58} />
 
           <nav aria-label="Main" className="hidden items-center gap-1 b960:flex">
-            {navLinks.map((link) => {
+            {navLinks.map((link, index) => {
               const active = isActive(link.href);
+              const children = link.children ?? [];
+              // Weekend getaways run to ten entries — those go two-up so the
+              // panel never runs past the bottom of the viewport.
+              const wide = children.length > 6;
+              const last = index === navLinks.length - 1;
+
               return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={clsx(
-                    "relative inline-flex h-11 items-center px-3.5 text-[15px] font-semibold transition-colors",
-                    active ? "text-deep" : "text-body hover:text-primary",
-                  )}
-                >
-                  {link.label}
-                  {active ? (
-                    <span className="absolute inset-x-3 -bottom-[18px] h-[3px] rounded-full bg-yellow" aria-hidden="true" />
+                <div key={link.label} className="group relative">
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={clsx(
+                      "relative inline-flex h-11 items-center gap-1.5 px-3.5 text-[15px] font-semibold transition-colors",
+                      active ? "text-deep" : "text-body hover:text-primary",
+                    )}
+                  >
+                    {link.label}
+                    {children.length > 0 ? (
+                      <Icon
+                        name="chevron"
+                        size={15}
+                        className="transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    {active ? (
+                      <span className="absolute inset-x-3 -bottom-[18px] h-[3px] rounded-full bg-yellow" aria-hidden="true" />
+                    ) : null}
+                  </Link>
+
+                  {/* Opens on hover and on keyboard focus. The `pt-3` wrapper is
+                      a transparent bridge, so the pointer can cross the gap
+                      between the link and the panel without it closing. */}
+                  {children.length > 0 ? (
+                    <div
+                      className={clsx(
+                        "invisible absolute top-full z-50 pt-3 opacity-0 transition-[opacity,visibility] duration-150",
+                        "group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100",
+                        last ? "right-0" : "left-0",
+                      )}
+                    >
+                      <div
+                        className={clsx(
+                          "rounded-card border border-line bg-white p-2 shadow-hover",
+                          wide ? "grid w-[620px] grid-cols-2 gap-x-1" : "w-[340px]",
+                        )}
+                      >
+                        {children.map((child) => (
+                          <Link
+                            key={`${child.label}-${child.href}`}
+                            href={child.href}
+                            className="flex items-center justify-between gap-3 rounded-btn px-3 py-2.5 text-[14.5px] font-semibold text-body transition-colors hover:bg-light hover:text-primary"
+                          >
+                            <span>{child.label}</span>
+                            {child.meta ? (
+                              <span className="shrink-0 text-[12.5px] font-medium text-muted">{child.meta}</span>
+                            ) : null}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   ) : null}
-                </Link>
+                </div>
               );
             })}
           </nav>
@@ -139,23 +200,69 @@ export default function Header() {
             <nav aria-label="Main (mobile)" className="flex flex-col">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
+                const children = link.children ?? [];
+                const expanded = openSection === link.label;
+                const panelId = `mobile-submenu-${slugify(link.label)}`;
+
                 return (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={clsx(
-                      "flex h-12 items-center justify-between border-b border-line text-[15px] font-semibold",
-                      active ? "text-deep" : "text-body",
-                    )}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      {active ? <span className="h-5 w-[3px] rounded-full bg-yellow" aria-hidden="true" /> : null}
-                      {link.label}
-                    </span>
-                    <Icon name="right" size={18} className="text-primary" />
-                  </Link>
+                  <div key={link.label} className="border-b border-line">
+                    <div className="flex items-center">
+                      <Link
+                        href={link.href}
+                        aria-current={active ? "page" : undefined}
+                        onClick={closeMenu}
+                        className={clsx(
+                          "flex h-12 flex-1 items-center gap-2.5 text-[15px] font-semibold",
+                          active ? "text-deep" : "text-body",
+                        )}
+                      >
+                        {active ? <span className="h-5 w-[3px] rounded-full bg-yellow" aria-hidden="true" /> : null}
+                        {link.label}
+                      </Link>
+
+                      {children.length > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => setOpenSection(expanded ? null : link.label)}
+                          aria-expanded={expanded}
+                          aria-controls={panelId}
+                          className="grid h-12 w-12 shrink-0 place-items-center text-primary"
+                        >
+                          {/* The chevron alone has no accessible name, so the
+                              control says which section it opens. */}
+                          <span className="sr-only">
+                            {expanded ? `Hide packages under ${link.label}` : `Show packages under ${link.label}`}
+                          </span>
+                          <Icon
+                            name="chevron"
+                            size={18}
+                            className={clsx("transition-transform duration-200", expanded && "rotate-180")}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ) : (
+                        <Icon name="right" size={18} className="mr-[13px] shrink-0 text-primary" aria-hidden="true" />
+                      )}
+                    </div>
+
+                    {children.length > 0 ? (
+                      <div id={panelId} hidden={!expanded} className="pb-2 pl-2.5">
+                        {children.map((child) => (
+                          <Link
+                            key={`${child.label}-${child.href}`}
+                            href={child.href}
+                            onClick={closeMenu}
+                            className="flex items-center justify-between gap-3 border-l-2 border-line py-2.5 pl-3 text-[14.5px] font-medium text-muted"
+                          >
+                            <span>{child.label}</span>
+                            {child.meta ? (
+                              <span className="shrink-0 text-[12.5px] text-muted/80">{child.meta}</span>
+                            ) : null}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
                 );
               })}
             </nav>
@@ -165,7 +272,7 @@ export default function Header() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className="text-[13.5px] font-medium text-muted"
                 >
                   {link.label}

@@ -67,6 +67,8 @@ const icons = {
   left: <path d="M19.5 12h-15M11 5.5 4.5 12 11 18.5" />,
   right: <path d="M4.5 12h15M13 5.5l6.5 6.5L13 18.5" />,
   down: <path d="M12 4.5v15M5.5 13l6.5 6.5L18.5 13" />,
+  // Menu-disclosure caret — lighter than `down`, which is a full arrow.
+  chevron: <path d="M6 9.5 12 15.5l6-6" />,
   pin: (
     <>
       <path d="M12 21.5c4-4.4 6.5-7.6 6.5-11a6.5 6.5 0 0 0-13 0c0 3.4 2.5 6.6 6.5 11z" />

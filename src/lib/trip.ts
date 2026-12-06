@@ -36,6 +36,18 @@ export function priceLabel(trip: Trip, batchId: string | null, occupancy: Occupa
   return formatPrice(resolvePrice(trip, batchId, occupancy));
 }
 
+/**
+ * The occupancy a trip page opens on. Rows are ordered for reading — largest
+ * party first — which is not the same as the one to pre-select, so this skips
+ * any row carrying a `note` (an occupancy sold on some departures only) and
+ * lands on the first unconditional one. Falls back to the first row for a
+ * trip whose rates are all conditional.
+ */
+export function defaultOccupancy(trip: Trip): OccupancyId {
+  const rows = trip.pricing.occupancy;
+  return (rows.find((row) => !row.note) ?? rows[0])?.id ?? "triple";
+}
+
 export function occupancyLabel(trip: Trip, occupancy: OccupancyId): string {
   return trip.pricing.occupancy.find((item) => item.id === occupancy)?.label ?? "";
 }

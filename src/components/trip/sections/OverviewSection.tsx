@@ -53,6 +53,11 @@ export default function OverviewSection({ trip }: { trip: Trip }) {
         ))}
       </div> */}
 
+      {/* "Best Places to Visit" rail — hidden for now at the client's request.
+          The `places` data is still populated on every trip and still required
+          by the `Trip` type, so restoring this is a matter of deleting this
+          comment wrapper and nothing else.
+
       <h3 className="mt-12 font-display text-[22px] font-extrabold text-deep max-b640:mt-8 max-b640:text-[18px]">
         Best Places to Visit
       </h3>
@@ -73,6 +78,7 @@ export default function OverviewSection({ trip }: { trip: Trip }) {
           />
         ))}
       </div>
+      */}
 
       {/* High-altitude advisory — hidden for now at the client's request.
           The `altitude` data (title/points/note) is still populated on every
