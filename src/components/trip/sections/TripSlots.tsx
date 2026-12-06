@@ -153,7 +153,7 @@ export function FinalCta() {
             )}
             aria-label={whatsappEnabled ? "WhatsApp Us" : "WhatsApp not configured — go to the enquiry form"}
           >
-            <Icon name="chat" size={19} strokeWidth={2} />
+            <Icon name="whatsapp" size={19} strokeWidth={2} />
             WhatsApp Us
           </a>
         </div>

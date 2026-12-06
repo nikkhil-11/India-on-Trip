@@ -30,7 +30,7 @@ export default function FloatingWhatsApp() {
         isTripPage && "max-b1100:hidden",
       )}
     >
-      <Icon name="chat" size={27} strokeWidth={1.9} />
+      <Icon name="whatsapp" size={27} strokeWidth={1.9} />
     </a>
   );
 }

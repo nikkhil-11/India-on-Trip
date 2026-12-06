@@ -712,7 +712,7 @@ export default function EnquiryForm({
                 }
                 className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-btn border border-primary bg-white font-sans text-[16px] font-bold text-primary transition-colors hover:bg-tint max-b640:h-12 max-b640:text-[15px]"
               >
-                <Icon name="chat" size={19} strokeWidth={2} />
+                <Icon name="whatsapp" size={19} strokeWidth={2} />
                 Continue on WhatsApp
               </a>
             ) : (
@@ -722,7 +722,7 @@ export default function EnquiryForm({
                   disabled
                   className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-btn border border-field bg-white font-sans text-[16px] font-bold text-muted opacity-60 max-b640:h-12 max-b640:text-[15px]"
                 >
-                  <Icon name="chat" size={19} strokeWidth={2} />
+                  <Icon name="whatsapp" size={19} strokeWidth={2} />
                   Continue on WhatsApp
                 </button>
                 <p className="mt-2 text-center text-[12.5px] text-muted">
@@ -844,7 +844,7 @@ function SuccessPanel({
           rel="noopener noreferrer"
           className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-btn bg-success font-sans text-[15px] font-bold text-white transition-opacity hover:opacity-90"
         >
-          <Icon name="chat" size={18} strokeWidth={2} />
+          <Icon name="whatsapp" size={18} strokeWidth={2} />
           Open WhatsApp and send
         </a>
 

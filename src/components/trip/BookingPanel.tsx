@@ -183,7 +183,7 @@ export default function BookingPanel({
         {...(waHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         className="mt-3 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-btn border border-white/55 font-sans text-[16px] font-bold text-white transition-colors hover:bg-white/12 max-b640:h-12 max-b640:text-[15px]"
       >
-        <Icon name="chat" size={19} strokeWidth={2} />
+        <Icon name="whatsapp" size={19} strokeWidth={2} />
         WhatsApp Us
       </a>
       {whatsappEnabled ? null : (

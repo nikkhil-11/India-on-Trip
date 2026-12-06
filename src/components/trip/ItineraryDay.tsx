@@ -29,19 +29,21 @@ export default function ItineraryDay({
   ];
 
   return (
-    <li className="relative pl-16 max-b640:pl-12">
-      {/* Timeline rail */}
+    <li className="relative pl-16 max-b640:pl-0">
+      {/* Timeline rail and day badge. Dropped below 640px: they cost 48px of
+          card width on a phone, and the day number is already in the card
+          header, so nothing is lost. */}
       {isLast ? null : (
         <span
           aria-hidden="true"
-          className="absolute left-[21px] top-11 h-[calc(100%-20px)] w-0.5 bg-line max-b640:left-[19px] max-b640:top-10"
+          className="absolute left-[21px] top-11 h-[calc(100%-20px)] w-0.5 bg-line max-b640:hidden"
         />
       )}
 
       <span
         aria-hidden="true"
         className={clsx(
-          "absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border-2 font-display text-[13px] font-extrabold transition-colors max-b640:h-10 max-b640:w-10 max-b640:text-[12px]",
+          "absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border-2 font-display text-[13px] font-extrabold transition-colors max-b640:hidden",
           open ? "border-primary bg-primary text-white" : "border-line bg-white text-primary",
         )}
       >
@@ -90,14 +92,24 @@ export default function ItineraryDay({
             ))}
           </ul>
 
-          <dl className="mt-4 grid grid-cols-3 gap-3 max-b760:grid-cols-2">
+          {/* Drive / Distance / Meals stay on one row at every width. On a phone
+              that leaves roughly 100px a tile, so the type, padding and icon all
+              step down to keep "DISTANCE" on a single line. */}
+          <dl className="mt-4 grid grid-cols-3 gap-3 max-b640:gap-2">
             {meta.map((item) => (
-              <div key={item.label} className="rounded-btn bg-light p-3">
-                <dt className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted">
-                  <Icon name={item.icon} size={14} strokeWidth={2} className="text-primary" />
+              <div key={item.label} className="rounded-btn bg-light p-3 max-b640:p-2.5">
+                <dt className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted max-b640:gap-1 max-b640:text-[9.5px] max-b640:tracking-[0.03em]">
+                  <Icon
+                    name={item.icon}
+                    size={14}
+                    strokeWidth={2}
+                    className="text-primary max-b640:h-3 max-b640:w-3"
+                  />
                   {item.label}
                 </dt>
-                <dd className="mt-1 text-[13.5px] font-bold text-deep">{item.value}</dd>
+                <dd className="mt-1 text-[13.5px] font-bold text-deep max-b640:mt-0.5 max-b640:text-[12px]">
+                  {item.value}
+                </dd>
               </div>
             ))}
           </dl>

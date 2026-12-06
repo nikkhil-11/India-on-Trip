@@ -59,7 +59,7 @@ export default function StickyBookingBar({
             aria-label={whatsappEnabled ? "Chat with us on WhatsApp" : "WhatsApp not configured — go to the enquiry form"}
             className="grid h-12 w-12 place-items-center rounded-btn border border-primary text-primary transition-colors hover:bg-tint"
           >
-            <Icon name="chat" size={21} strokeWidth={2} />
+            <Icon name="whatsapp" size={21} strokeWidth={2} />
           </a>
 
           <button

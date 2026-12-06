@@ -104,7 +104,7 @@ export default function Header() {
               {...(waHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-btn bg-yellow px-3 font-sans text-[15px] font-bold text-deep transition-colors hover:bg-[#F0C800] b520:px-5"
             >
-              <Icon name="chat" size={19} strokeWidth={2} />
+              <Icon name="whatsapp" size={19} strokeWidth={2} />
               {/* Stays in the accessibility tree when the label is hidden at
                   <=520px, so the accessible name always matches the visible
                   text where there is one. */}
@@ -179,7 +179,7 @@ export default function Header() {
               {...(waHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="mb-3 flex h-12 w-full items-center justify-center gap-2 rounded-btn bg-yellow font-sans text-[15px] font-bold text-deep"
             >
-              <Icon name="chat" size={19} strokeWidth={2} />
+              <Icon name="whatsapp" size={19} strokeWidth={2} />
               WhatsApp Us
             </a>
           </div>
