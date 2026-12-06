@@ -375,8 +375,21 @@ export default function EnquiryForm({
       return;
     }
 
-    /** Nothing is configured anywhere — say so rather than claiming a send. */
-    if (payload !== null && "demo" in payload && payload.demo) {
+    /**
+     * `skipped` means the relay never ran because its key was deliberately
+     * blanked — as opposed to running and failing.
+     */
+    const relayUnconfigured = !relayed.ok && relayed.skipped === true;
+
+    /**
+     * DEMO MODE is only the truth when nothing is wired up *anywhere*: the
+     * route found no channel of its own and the browser relay had no key
+     * either. A configured relay that tried and failed is a delivery failure,
+     * not an unconfigured site — telling a traveller "no delivery channel is
+     * configured" there sends them away with a developer notice instead of the
+     * WhatsApp fallback below, and hides a real outage behind a setup message.
+     */
+    if (relayUnconfigured && payload !== null && "demo" in payload && payload.demo) {
       setDemoLead(payload.lead);
       setStatus("demo");
       revealStatus();
@@ -384,7 +397,13 @@ export default function EnquiryForm({
     }
 
     setWhatsappFallbackHref(handoff);
-    setServerError(payload !== null && "error" in payload ? payload.error : null);
+    setServerError(
+      payload !== null && "error" in payload
+        ? payload.error
+        : !relayed.ok && !relayed.skipped
+          ? relayed.error
+          : null,
+    );
     setStatus("error");
     revealStatus();
     track("enquiry_submit_error", {

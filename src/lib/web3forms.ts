@@ -21,12 +21,13 @@ import type { Lead } from "@/types/lead";
  * defence; `/api/leads` still validates and rate-limits every enquiry that goes
  * through the form itself.
  *
- * **Two keys, one per environment.** A Web3Forms key emails whichever address
- * created it, and the free plan has no way to redirect a single submission
- * elsewhere, so routing preview enquiries to a different inbox means a second
- * key registered to that address. Production uses
- * `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`; preview and local `next dev` prefer
- * `NEXT_PUBLIC_WEB3FORMS_TEST_ACCESS_KEY`.
+ * **One key, every environment.** A Web3Forms key emails whichever address
+ * created it and the free plan cannot redirect a single submission, so a
+ * separate preview inbox would need a second account. That was declined, so
+ * preview and production both mail the business inbox and test enquiries are
+ * instead labelled — see `TEST_SUBJECT_PREFIX` below. Set
+ * `NEXT_PUBLIC_WEB3FORMS_TEST_ACCESS_KEY` later and preview switches to it
+ * with no code change.
  */
 
 const ENDPOINT = "https://api.web3forms.com/submit";
@@ -37,31 +38,40 @@ const TIMEOUT_MS = 8000;
  * system variables present. Read literally, like every other `NEXT_PUBLIC_*`
  * lookup here, because only literal lookups are inlined at build time.
  */
-const isLocalDev =
-  !process.env.NEXT_PUBLIC_VERCEL_ENV && process.env.NODE_ENV === "development";
+/**
+ * The live key, registered to the business inbox.
+ *
+ * Hardcoded rather than left to the environment, and safe to commit: Web3Forms
+ * publishes this value next to the words "This is a public key. You can use it
+ * in client side code", because the browser has to send it anyway. It sits
+ * here for the same reason `BUSINESS_NUMBER` sits in `@/lib/whatsapp` — so a
+ * deploy works from a `git push` alone, with no dashboard step to forget. The
+ * worst someone can do with it is spend the 250/month quota, which Web3Forms'
+ * own spam filtering is there to stop.
+ */
+const DEFAULT_KEY = "863c244e-26e0-417e-9727-c5e2c061e842";
 
 /**
- * The key for this build, inlined at build time — so it must be set before the
- * build, not after, and changing it in Vercel needs a redeploy.
+ * The key for this build. Environment variables still win where set, so a
+ * second Web3Forms account can be slotted in later without touching code —
+ * but every environment has a working key by default.
  *
- * A **preview** build with no test key falls through to an empty string rather
- * than borrowing the production one. That is deliberate: a preview link is a
- * URL other people can open, and one that quietly mails the live business
- * inbox is worse than one that shows the DEMO MODE panel and names the
- * variable to set.
- *
- * **Local `next dev` does borrow it**, because the opposite trade-off applies:
- * nobody else can reach localhost, the only person submitting is the developer
- * testing their own form, and an enquiry that cannot be delivered makes the
- * whole success path — the thank-you dialog included — impossible to try. Set
- * the test key and it wins here too.
+ * `NEXT_PUBLIC_*` is inlined at build time, so an override set in Vercel needs
+ * a redeploy before it takes effect.
  */
 export const WEB3FORMS_KEY = (
-  isTestDeploy
-    ? (process.env.NEXT_PUBLIC_WEB3FORMS_TEST_ACCESS_KEY ?? "") ||
-      (isLocalDev ? (process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "") : "")
-    : (process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "")
+  (isTestDeploy
+    ? process.env.NEXT_PUBLIC_WEB3FORMS_TEST_ACCESS_KEY ||
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+    : process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY) || DEFAULT_KEY
 ).trim();
+
+/**
+ * Preview and local builds share the live inbox, so every enquiry they send
+ * carries this in the subject. Without it a test submission is indistinguishable
+ * from a real traveller at a glance in the inbox list.
+ */
+const TEST_SUBJECT_PREFIX = "[TEST] ";
 
 export function web3formsEnabled(): boolean {
   return WEB3FORMS_KEY.length > 0;
@@ -77,15 +87,10 @@ export type Web3FormsResult =
  * dead relay must not take the rest of the submit handler down with it.
  */
 export async function sendLeadToWeb3Forms(lead: Lead): Promise<Web3FormsResult> {
+  // Only reachable if someone deliberately blanks the key to switch the relay
+  // off; there is a working default otherwise.
   if (!web3formsEnabled())
-    return {
-      ok: false,
-      skipped: true,
-      reason: isTestDeploy
-        ? "No NEXT_PUBLIC_WEB3FORMS_TEST_ACCESS_KEY set for this preview build."
-        : "No NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY set.",
-
-    };
+    return { ok: false, skipped: true, reason: "Web3Forms key blanked for this build." };
 
   try {
     const response = await fetch(ENDPOINT, {
@@ -93,9 +98,14 @@ export async function sendLeadToWeb3Forms(lead: Lead): Promise<Web3FormsResult> 
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         access_key: WEB3FORMS_KEY,
-        subject: leadEmailSubject(lead),
-        from_name: "IndiaOnTrip Website",
+        subject: isTestDeploy
+          ? TEST_SUBJECT_PREFIX + leadEmailSubject(lead)
+          : leadEmailSubject(lead),
+        from_name: isTestDeploy ? "IndiaOnTrip Website (test)" : "IndiaOnTrip Website",
         ...leadEmailFields(lead),
+        ...(isTestDeploy
+          ? { Environment: "Preview / local build — not a real enquiry" }
+          : {}),
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
