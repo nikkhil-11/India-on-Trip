@@ -29,7 +29,7 @@ export const heroSlides: HeroSlide[] = [
     imageAlt: "Spiti Valley under snow with a hilltop monastery",
   },
   {
-    eyebrow: "4x4 Winter Self-Drive Expedition",
+    eyebrow: "Spiti Valley 4x4 Winter Self-Drive Expedition",
     title: "Drive Into Frozen Spiti",
     text: "Eight days from Chandigarh into the frozen heart of Spiti in your own 4x4 — one convoy, an expedition lead vehicle and support on the road.",
     chips: [
@@ -40,7 +40,7 @@ export const heroSlides: HeroSlide[] = [
     ],
     cta: {
       label: "See the Expedition",
-      href: tripHref("winter-spiti-valley-self-drive-expedition", "4x4 Winter Self-Drive Expedition"),
+      href: tripHref("winter-spiti-valley-self-drive-expedition", "Spiti Valley 4x4 Winter Self-Drive Expedition"),
     },
     secondaryHref: "/spiti-valley",
     image: "/images/hero/spiti-4x4-convoy.svg",
