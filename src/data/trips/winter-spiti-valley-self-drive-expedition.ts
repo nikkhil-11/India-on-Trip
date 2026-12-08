@@ -2,7 +2,7 @@ import type { Trip } from "@/types/trip";
 import { spitiPackagesExcept } from "../packages";
 
 /**
- * Winter Spiti Valley 4x4 Self-Drive Expedition — 7N / 8D, Chandigarh to
+ * Spiti Valley 4x4 Winter Self-Drive Expedition — 7N / 8D, Chandigarh to
  * Chandigarh, one fixed departure on 30 Jan – 06 Feb 2027.
  *
  * Built from the operator's 18-page "4x4 Winter Self-Drive Expedition" deck.
@@ -49,7 +49,7 @@ import { spitiPackagesExcept } from "../packages";
  * temperature and snow levels, network and ATM detail, and all three reviews.
  */
 export const winterSpitiValleySelfDriveExpedition: Trip = {
-  title: "Winter Spiti Valley 4x4 Self-Drive Expedition",
+  title: "Spiti Valley 4x4 Winter Self-Drive Expedition",
   slug: "winter-spiti-valley-self-drive-expedition",
   destination: "Spiti Valley",
   destinationHref: "/spiti-valley",
@@ -581,8 +581,8 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
   ],
 
   relatedTrips: spitiPackagesExcept([
-    "4x4 Winter Self-Drive Expedition",
-    "4x4 Summer Self-Drive Expedition",
+    "Spiti Valley 4x4 Winter Self-Drive Expedition",
+    "Spiti Valley 4x4 Summer Self-Drive Expedition",
   ]),
 
   cta: {
@@ -591,7 +591,7 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
   },
 
   enquiryConfig: {
-    packageName: "Winter Spiti Valley 4x4 Self-Drive Expedition",
+    packageName: "Spiti Valley 4x4 Winter Self-Drive Expedition",
     sourcePage: "/spiti-valley/winter-spiti-valley-self-drive-expedition",
   },
 };

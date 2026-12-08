@@ -2,7 +2,7 @@ import type { Trip } from "@/types/trip";
 import { spitiPackagesExcept } from "../packages";
 
 /**
- * Winter Spiti Valley Private Customized Trip — 7N / 8D, ex-Delhi or Chandigarh.
+ * Spiti Valley Winter Private Customized Trip — 7N / 8D, ex-Delhi or Chandigarh.
  *
  * Built from the operator's "Customize Winter Trip — Spiti Valley" sheet.
  * Sold privately, so there are no fixed departures: `batches` is empty and
@@ -34,7 +34,7 @@ import { spitiPackagesExcept } from "../packages";
  * reviews.
  */
 export const winterSpitiValleyPrivateTrip: Trip = {
-  title: "Winter Spiti Valley Private Customized Trip",
+  title: "Spiti Valley Winter Private Customized Trip",
   slug: "winter-spiti-valley-private-trip",
   destination: "Spiti Valley",
   destinationHref: "/spiti-valley",
@@ -515,7 +515,7 @@ export const winterSpitiValleyPrivateTrip: Trip = {
     },
   ],
 
-  relatedTrips: spitiPackagesExcept(["Winter Private Customized Trip", "4x4 Summer Self-Drive Expedition"]),
+  relatedTrips: spitiPackagesExcept(["Spiti Valley Winter Private Customized Trip", "Spiti Valley 4x4 Summer Self-Drive Expedition"]),
 
   cta: {
     heading: "Plan Your Private Spiti Trip",
@@ -523,7 +523,7 @@ export const winterSpitiValleyPrivateTrip: Trip = {
   },
 
   enquiryConfig: {
-    packageName: "Winter Spiti Valley Private Customized Trip",
+    packageName: "Spiti Valley Winter Private Customized Trip",
     sourcePage: "/spiti-valley/winter-spiti-valley-private-trip",
   },
 };

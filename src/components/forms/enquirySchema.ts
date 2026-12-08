@@ -24,12 +24,12 @@ export const packageOptionGroups: { label: string; options: string[] }[] = [
   {
     label: "Spiti Valley",
     options: [
-      "Winter Spiti Valley Group Trip",
-      "4x4 Winter Self-Drive Expedition",
-      "Winter Private Customized Trip",
-      "Summer Spiti Valley Group Trip",
-      "4x4 Summer Self-Drive Expedition",
-      "Summer Private Customized Trip",
+      "Spiti Valley Winter Group Trip",
+      "Spiti Valley 4x4 Winter Self-Drive Expedition",
+      "Spiti Valley Winter Private Customized Trip",
+      "Spiti Valley Summer Group Trip",
+      "Spiti Valley 4x4 Summer Self-Drive Expedition",
+      "Spiti Valley Summer Private Customized Trip",
     ],
   },
   {

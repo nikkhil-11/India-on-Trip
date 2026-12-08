@@ -2,7 +2,7 @@ import type { Trip } from "@/types/trip";
 import { spitiPackagesExcept } from "../packages";
 
 /**
- * Winter Spiti Valley Group Trip — 8N / 9D, Delhi to Delhi.
+ * Spiti Valley Winter Group Trip — 8N / 9D, Delhi to Delhi.
  *
  * Built from the operator's "Winter Wonders of Spiti Valley" itinerary sheet.
  * Everything the sheet states is set here verbatim in substance; everything it
@@ -32,7 +32,7 @@ import { spitiPackagesExcept } from "../packages";
  * policies, and all three reviews.
  */
 export const winterSpitiValleyGroupTrip: Trip = {
-  title: "Winter Spiti Valley Group Trip",
+  title: "Spiti Valley Winter Group Trip",
   slug: "winter-spiti-valley-group-trip",
   destination: "Spiti Valley",
   destinationHref: "/spiti-valley",
@@ -758,8 +758,8 @@ export const winterSpitiValleyGroupTrip: Trip = {
   ],
 
   relatedTrips: spitiPackagesExcept([
-    "Winter Group Trip",
-    "4x4 Summer Self-Drive Expedition",
+    "Spiti Valley Winter Group Trip",
+    "Spiti Valley 4x4 Summer Self-Drive Expedition",
   ]),
 
   cta: {
@@ -768,7 +768,7 @@ export const winterSpitiValleyGroupTrip: Trip = {
   },
 
   enquiryConfig: {
-    packageName: "Winter Spiti Valley Group Trip",
+    packageName: "Spiti Valley Winter Group Trip",
     sourcePage: "/spiti-valley/winter-spiti-valley-group-trip",
   },
 };
