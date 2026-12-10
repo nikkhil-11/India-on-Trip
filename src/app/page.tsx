@@ -9,6 +9,7 @@ import Recognitions from "@/components/home/Recognitions";
 import ReviewCarousel from "@/components/home/ReviewCarousel";
 import BookingSteps from "@/components/home/BookingSteps";
 import EnquiryForm from "@/components/forms/EnquiryForm";
+import { departuresByPackage } from "@/data/departures";
 import { weekendTrips2N3D, weekendTrips3N4D } from "@/data/packages";
 import { site } from "@/data/site";
 
@@ -65,7 +66,12 @@ export default function Home() {
 
           <div className="min-w-0">
             <div className="b1100:sticky b1100:top-24">
-              <EnquiryForm variant="sidebar" sourcePage="/" uid="home-sidebar" />
+              <EnquiryForm
+                variant="sidebar"
+                sourcePage="/"
+                uid="home-sidebar"
+                departures={departuresByPackage}
+              />
             </div>
           </div>
         </div>

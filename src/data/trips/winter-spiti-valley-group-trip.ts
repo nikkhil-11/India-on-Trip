@@ -335,31 +335,21 @@ export const winterSpitiValleyGroupTrip: Trip = {
     offer: "Christmas & New Year departures priced separately",
     /**
      * Two tiers in the operator's sheet. Regular Delhi-to-Delhi batches sell
-     * triple (₹17,999) and dual (₹18,999); the Christmas and New Year tier
-     * sells quad (₹17,999), triple (₹18,999) and dual (₹19,999).
+     * triple (₹17,999) and dual (₹18,999); the Christmas and New Year tier is
+     * priced separately and is quoted on enquiry.
      *
-     * Quad therefore carries a `note` rather than a bare price: ₹17,999 is
-     * real, but only on festive departures, and the sheet never says which
-     * dates those are, so no batch carries a `prices` override to enforce it.
-     *
-     * Rows read largest party first. Quad leading the list is why
-     * `defaultOccupancy` skips noted rows instead of taking `occupancy[0]`:
-     * the pre-selected option has to be one every departure actually sells.
+     * The operator's festive tier also lists a quad rate, but quad sharing is
+     * not offered on this site, so no quad row appears here. Rows read largest
+     * party first; `defaultOccupancy` still skips any row carrying a `note`,
+     * so the pre-selected option is one every departure actually sells.
      */
     occupancy: [
-      {
-        id: "quad",
-        label: "Quad Sharing",
-        short: "Quad",
-        price: 17999,
-        note: "Christmas & New Year departures only",
-      },
       { id: "triple", label: "Triple Sharing", short: "Triple", price: 17999 },
       { id: "double", label: "Dual Sharing", short: "Dual", price: 18999 },
     ],
     gst: "5% GST extra",
     booking: "₹5,000 per person",
-    note: "Christmas & New Year departures are priced separately — quad ₹17,999, triple ₹18,999 and dual ₹19,999 per person. [Confirm which departure dates fall in this tier.]",
+    note: "Christmas & New Year departures are priced separately — triple ₹18,999 and dual ₹19,999 per person. [Confirm which departure dates fall in this tier.]",
   },
 
   batchMonths: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"],
@@ -689,7 +679,7 @@ export const winterSpitiValleyGroupTrip: Trip = {
         refund: "[Placeholder]",
       },
     ],
-    link: "/contact",
+    link: "/cancellation-policy",
   },
 
   faqs: [

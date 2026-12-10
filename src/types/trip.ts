@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/ui/Icon";
 import type { PackageCardItem, Season } from "./package";
 
-export type OccupancyId = "quad" | "triple" | "double";
+export type OccupancyId = "triple" | "double";
 
 export type BatchStatus = "Available" | "Filling Fast" | "Sold Out";
 

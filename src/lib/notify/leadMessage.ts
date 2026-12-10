@@ -27,6 +27,8 @@ const istTime = new Intl.DateTimeFormat("en-IN", {
 export const templateFieldMap = {
   name: (lead: Lead) => lead.customer_name,
   phone: (lead: Lead) => e164(lead),
+  email: (lead: Lead) => lead.email ?? "",
+  subject: (lead: Lead) => lead.subject ?? "",
   trip: (lead: Lead) => lead.package_name,
   destination: (lead: Lead) => lead.destination,
   batch: (lead: Lead) => lead.departure_batch,
@@ -79,6 +81,30 @@ function e164(lead: Lead): string {
   return `+${code} ${local}`;
 }
 
+/**
+ * Whether there is a real number to call or open a chat with.
+ *
+ * The trip enquiry form requires one, but the general contact form does not —
+ * someone writing about a career or a piece of feedback may leave it blank.
+ * `country_code` defaults to `+91` either way, so a blank number would
+ * otherwise render as a bare "+91" and a `wa.me/91` link that opens nothing.
+ */
+function hasPhone(lead: Lead): boolean {
+  return splitNumber(lead).local.length > 0;
+}
+
+/** `e164`, or an empty string when there is no number — so the row is dropped. */
+function phoneOrBlank(lead: Lead): string {
+  return hasPhone(lead) ? e164(lead) : "";
+}
+
+/** Titles the alert by what it is, so the inbox can be triaged at a glance. */
+function alertTitle(lead: Lead): string {
+  return lead.enquiry_channel === "contact_form"
+    ? "New IndiaOnTrip message"
+    : "New IndiaOnTrip enquiry";
+}
+
 function receivedAt(lead: Lead): string {
   const when = new Date(lead.created_at);
   if (Number.isNaN(when.getTime())) return "";
@@ -121,7 +147,9 @@ export function leadSummaryLine(lead: Lead): string {
 export function leadWhatsAppText(lead: Lead): string {
   const rows: [string, string][] = [
     ["Name", oneLine(lead.customer_name)],
-    ["Phone", e164(lead)],
+    ["Phone", phoneOrBlank(lead)],
+    ["Email", oneLine(lead.email ?? "")],
+    ["Subject", oneLine(lead.subject ?? "")],
     ["Trip", oneLine(lead.package_name)],
     ["Destination", oneLine(lead.destination)],
     ["Batch", oneLine(lead.departure_batch)],
@@ -140,12 +168,17 @@ export function leadWhatsAppText(lead: Lead): string {
     // Short link on purpose: the prefilled version (`leadReplyHref`) is a few
     // hundred characters once encoded, which would swamp a chat message. In
     // the email it is a button, so the length never shows.
-    `Reply: https://wa.me/${leadDigits(lead)}`,
+    //
+    // A general contact message may carry no phone number at all, in which
+    // case there is no chat to open and the line is dropped rather than
+    // printing a wa.me link to a country code.
+    hasPhone(lead) && `Reply: https://wa.me/${leadDigits(lead)}`,
+    lead.email && `Reply by email: ${oneLine(lead.email)}`,
     receivedAt(lead) && `Received: ${receivedAt(lead)}`,
     shortRef(lead) && `Ref: ${shortRef(lead)}`,
   ].filter(Boolean);
 
-  return [`*New IndiaOnTrip enquiry*`, "", body, "", ...footer].join("\n");
+  return [`*${alertTitle(lead)}*`, "", body, "", ...footer].join("\n");
 }
 
 /** Meta rejects a parameter longer than this, so a long note is trimmed. */
@@ -240,7 +273,9 @@ function emailRows(lead: Lead): [string, string][] {
   return (
     [
       ["Name", oneLine(lead.customer_name)],
-      ["Phone", e164(lead)],
+      ["Phone", phoneOrBlank(lead)],
+      ["Email", oneLine(lead.email ?? "")],
+      ["Subject", oneLine(lead.subject ?? "")],
       ["Trip", oneLine(lead.package_name)],
       ["Destination", oneLine(lead.destination)],
       ["Batch", oneLine(lead.departure_batch)],
@@ -263,16 +298,25 @@ function emailRows(lead: Lead): [string, string][] {
 export function leadEmailFields(lead: Lead): Record<string, string> {
   const fields: Record<string, string> = {};
   for (const [label, value] of emailRows(lead)) fields[label] = value;
-  fields["Reply on WhatsApp"] = leadReplyHref(lead);
+  if (hasPhone(lead)) fields["Reply on WhatsApp"] = leadReplyHref(lead);
   return fields;
 }
 
-/** `New enquiry: Winter Spiti Valley Group Trip — Ankit Rastogi (2 pax)` */
+/**
+ * `New enquiry: Winter Spiti Valley Group Trip — Ankit Rastogi (2 pax)`, or
+ * `New message: Careers — Ankit Rastogi` for a general contact message.
+ */
 export function leadEmailSubject(lead: Lead): string {
   const who = oneLine(lead.customer_name) || "Website visitor";
+
+  if (lead.enquiry_channel === "contact_form") {
+    const subject = oneLine(lead.subject ?? "") || "General enquiry";
+    return `New message: ${subject} — ${who}`;
+  }
+
   const trip = oneLine(lead.package_name) || "Trip enquiry";
   const pax = lead.traveller_count ? ` (${oneLine(lead.traveller_count)} pax)` : "";
-  return `New enquiry: ${trip} — ${who}${pax}`;
+  return `New enquiry: ${trip} — ${who}`.concat(pax);
 }
 
 /** Plain-text part. Every mail client can read this one. */
@@ -282,12 +326,14 @@ export function leadEmailText(lead: Lead): string {
     .join("\n");
 
   return [
-    "New IndiaOnTrip enquiry",
+    alertTitle(lead),
     "",
     body,
     "",
-    `Call: tel:+${leadDigits(lead)}`,
-    `Reply on WhatsApp: ${leadReplyHref(lead)}`,
+    ...(hasPhone(lead)
+      ? [`Call: tel:+${leadDigits(lead)}`, `Reply on WhatsApp: ${leadReplyHref(lead)}`]
+      : []),
+    ...(lead.email ? [`Reply by email: ${oneLine(lead.email)}`] : []),
   ].join("\n");
 }
 
@@ -317,17 +363,30 @@ export function leadEmailHtml(lead: Lead): string {
     .join("");
 
   const digits = leadDigits(lead);
+  const heading =
+    lead.enquiry_channel === "contact_form" ? "New website message" : "New trip enquiry";
+
+  /**
+   * A general contact message may arrive with an email address and no phone
+   * number, so the action buttons are built from what the lead actually
+   * carries — a "Call +91" button on a blank number is worse than no button.
+   */
+  const actions = [
+    hasPhone(lead) &&
+      `<a href="${escapeHtml(leadReplyHref(lead))}" style="display:inline-block;background:#128c7e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600">Reply on WhatsApp</a>`,
+    hasPhone(lead) &&
+      `<a href="tel:+${digits}" style="display:inline-block;margin-left:10px;color:#1d4ed8;text-decoration:none;padding:10px 4px;font-size:14px;font-weight:600">Call +${escapeHtml(digits)}</a>`,
+    lead.email &&
+      `<a href="mailto:${escapeHtml(lead.email)}" style="display:inline-block;margin-left:10px;color:#1d4ed8;text-decoration:none;padding:10px 4px;font-size:14px;font-weight:600">Reply by email</a>`,
+  ].filter(Boolean);
 
   return [
     `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f8fafc;padding:24px">`,
     `<div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:24px">`,
     `<p style="margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b">IndiaOnTrip</p>`,
-    `<h1 style="margin:0 0 18px;font-size:20px;color:#0f172a">New trip enquiry</h1>`,
+    `<h1 style="margin:0 0 18px;font-size:20px;color:#0f172a">${heading}</h1>`,
     `<table style="border-collapse:collapse;width:100%">${rows}</table>`,
-    `<p style="margin:22px 0 0">`,
-    `<a href="${escapeHtml(leadReplyHref(lead))}" style="display:inline-block;background:#128c7e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600">Reply on WhatsApp</a>`,
-    `<a href="tel:+${digits}" style="display:inline-block;margin-left:10px;color:#1d4ed8;text-decoration:none;padding:10px 4px;font-size:14px;font-weight:600">Call +${escapeHtml(digits)}</a>`,
-    `</p>`,
+    ...(actions.length > 0 ? [`<p style="margin:22px 0 0">`, ...actions, `</p>`] : []),
     `</div></div>`,
   ].join("");
 }

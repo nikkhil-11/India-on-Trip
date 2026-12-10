@@ -1,9 +1,11 @@
+import Image from "next/image";
+
 import SectionHeading from "@/components/ui/SectionHeading";
 import { recognitions } from "@/data/site";
 
 /**
- * Registrations and platform listings. The wording stays factual — a
- * registration is never presented as an award.
+ * Registrations shown with the issuing authority's own logo. The wording
+ * stays factual — a registration is never presented as an award.
  */
 export default function Recognitions() {
   return (
@@ -12,18 +14,24 @@ export default function Recognitions() {
         <SectionHeading
           eyebrow="Verified Business"
           title="Our Recognitions"
-          subtitle="Registrations and platform listings, shown exactly as they are."
+          subtitle="Government registrations, shown exactly as they are."
           align="center"
         />
 
-        <ul className="mt-12 grid grid-cols-4 gap-5 max-b900:grid-cols-2 max-b640:mt-8 max-b640:gap-3">
+        <ul className="mx-auto mt-12 grid max-w-[640px] grid-cols-2 gap-5 max-b640:mt-8 max-b640:gap-3">
           {recognitions.map((item) => (
             <li
               key={item.title}
               className="rounded-card border border-line bg-white p-5 text-center shadow-card max-b640:p-4"
             >
-              <span className="grid h-[72px] place-items-center rounded-btn border-2 border-dashed border-field bg-light text-[12px] font-bold text-muted max-b640:h-[60px]">
-                Official logo
+              <span className="grid h-[72px] place-items-center max-b640:h-[60px]">
+                <Image
+                  src={item.logo}
+                  alt={item.logoAlt}
+                  width={240}
+                  height={72}
+                  className={`object-contain ${item.logoClass}`}
+                />
               </span>
               <h3 className="mt-4 font-display text-[15px] font-extrabold leading-[1.35] text-deep">
                 {item.title}

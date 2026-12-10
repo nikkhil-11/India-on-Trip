@@ -391,6 +391,7 @@ confirmed information.
 - [ ] `NEXT_PUBLIC_PHONE` — replaces `[Phone — to be confirmed]`
 - [ ] `NEXT_PUBLIC_EMAIL` — replaces `[Email — to be confirmed]`
 - [ ] Office address — `ADDRESS_LABEL` in `src/data/site.ts`, currently `[Office address]`
+- [ ] Business hours — `businessHours.value` in `src/data/site.ts`, currently `[Business hours — to be confirmed]`, shown on the contact page
 - [ ] `NEXT_PUBLIC_WHATSAPP_NUMBER`
 - [ ] A WhatsApp alert provider — `LEAD_WHATSAPP_TO` is set to `918544993278` in `.env.local`, but no provider credential is filled in yet, so the form is still in DEMO MODE. See [WhatsApp lead alerts](#whatsapp-lead-alerts)
 - [ ] Social links — `socialLinks` in `src/data/site.ts`, all `href: "#"`
@@ -425,7 +426,43 @@ confirmed information.
 - [ ] Homepage testimonials — `sampleReviews` in `src/data/home.ts`, all bracketed and labelled *"Sample placeholder"*, with the star row explicitly marked *"(placeholder rating — not a real score)"*
 - [ ] Spiti explainer cards — `[Confirm stops per itinerary.]` and `[Add your season dates.]` in `src/data/spiti.ts`
 - [ ] Package durations — `[Duration]` on the three Spiti cards whose itineraries are not written yet (`src/data/packages.ts`)
-- [ ] About Us, Blogs, Careers, Payments, FAQs, Terms & Conditions and Privacy Policy pages — these links all currently route to `/contact`
+- [ ] Blogs, Careers and Payments pages — these three links still route to `/contact`. About Us, Terms & Conditions, Privacy Policy and the Cancellation Policy now have pages of their own.
+
+### About Us (`src/data/about.ts`)
+- [ ] `story.paragraphs[0]` — `[Founding year — confirm]`, `[a short account of how the company started — confirm with the owner]` and `[first routes run — confirm]`
+- [ ] `story.stats` — `Operating since`, `Travellers hosted` and `Departures run` are all `[Confirm]`. The fourth, *Trips on sale today*, is counted from `data/packages.ts` and needs nothing. A visible note under the row explains why the other three are bracketed; delete it once they are filled in
+- [ ] Team profiles — `expertise` describes four real roles but names nobody. Add named profiles and photographs if the owner wants them
+
+### Policy pages (`src/data/legal/`)
+
+Everything below is a figure or a legal choice a traveller could hold us to, so
+each one is a visible bracketed placeholder rather than a plausible default.
+Nothing on these three pages should go live unreviewed.
+
+**All three** — `updated` is `[Effective date — confirm]`, and each page names
+`[the registered legal entity — confirm]` rather than assuming the brand name is
+the legal one.
+
+`privacy.ts`
+- [ ] Where enquiry records are kept once they leave the inbox, and who has access
+- [ ] Retention periods — one for an enquiry that did not convert, one for a booked trip
+- [ ] The named grievance officer the IT Rules require, and the response time we commit to
+- [ ] Whether to name each third-party processor explicitly, rather than by role
+
+`terms.ts`
+- [ ] Booking amount, balance due date, accepted payment modes, and whether GST is on top of or inside the quoted cost
+- [ ] Any pregnancy limit, minimum and maximum age per trip type, and the consent form for a minor travelling without a parent
+- [ ] Whether we may use trip photographs in marketing, and how a traveller opts out
+- [ ] The complaint window (30 days is written as a placeholder) and whether disputes go to arbitration or to court
+- [ ] The courts named as having exclusive jurisdiction. Our office is in Punjab, but naming a forum is a legal decision and is deliberately left unstated
+
+`cancellation.ts`
+- [ ] **Every cell of both deduction tables.** Five notice periods for trips of three days or more, three for weekend trips — each with a deduction and a refundable amount, all `[Confirm]`
+- [ ] The booking amount, and whether it can become a credit note in exceptional cases
+- [ ] The payment gateway charge, and whether it is waived on UPI
+- [ ] Refund processing timelines — confirming the amount, and releasing it
+- [ ] Whether force majeure gives a cash refund, a credit note or a choice, and how long a credit note stays valid
+- [ ] Notice periods for rescheduling and for transferring a place to another traveller
 
 ---
 

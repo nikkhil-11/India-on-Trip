@@ -1,4 +1,5 @@
 import { formatPrice } from "./format";
+import { isoFromDayMonthYear } from "./date";
 import type { OccupancyId, Trip, TripBatch } from "@/types/trip";
 
 /** Human label for a departure, e.g. "[DD] Nov 2026 → [DD] Nov 2026". */
@@ -6,9 +7,58 @@ export function batchLabel(batch: TripBatch): string {
   return `${batch.start} → ${batch.end}`;
 }
 
+/**
+ * The same departure with the year said once, for a dropdown row too narrow
+ * to hold it twice: "28 Nov → 06 Dec 2026". A departure that crosses into the
+ * next year keeps both years, because dropping either would misread.
+ *
+ * Display only. What an enquiry carries to the team stays `batchLabel`, so a
+ * date can never reach them half-written.
+ */
+export function compactBatchLabel(batch: TripBatch): string {
+  const year = /\s\d{4}$/;
+  const startYear = batch.start.match(year)?.[0];
+  const endYear = batch.end.match(year)?.[0];
+
+  if (startYear && startYear === endYear) {
+    return `${batch.start.replace(year, "")} → ${batch.end}`;
+  }
+
+  return batchLabel(batch);
+}
+
 /** Departures a traveller can still enquire about. */
 export function openBatches(trip: Trip): TripBatch[] {
   return trip.batches.filter((batch) => batch.status !== "Sold Out");
+}
+
+/**
+ * One open departure, shaped for the enquiry form's Departure Batch field.
+ *
+ * `value` is what an enquiry carries and `label` what the field shows, which
+ * are deliberately not the same string. `start` and `end` are null when the
+ * date is still a `[DD] Nov 2026` placeholder — such a departure cannot be
+ * put on a calendar, so the field falls back to a plain list.
+ */
+export type DepartureChoice = {
+  value: string;
+  label: string;
+  /** The month heading it belongs under, for the list fallback. */
+  month: string;
+  start: string | null;
+  end: string | null;
+  hint?: string;
+};
+
+export function departureChoices(trip: Trip): DepartureChoice[] {
+  return openBatches(trip).map((batch) => ({
+    value: batchLabel(batch),
+    label: compactBatchLabel(batch),
+    month: batch.month,
+    start: isoFromDayMonthYear(batch.start),
+    end: isoFromDayMonthYear(batch.end),
+    hint: batch.status === "Filling Fast" ? "Filling fast" : undefined,
+  }));
 }
 
 export function findBatch(trip: Trip, batchId: string | null): TripBatch | undefined {

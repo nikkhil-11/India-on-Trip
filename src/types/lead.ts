@@ -1,4 +1,9 @@
-export type EnquiryChannel = "web_form" | "whatsapp";
+/**
+ * Where a lead came from. `contact_form` is the general message form on the
+ * contact page — the same pipeline, but the sender picked a subject rather
+ * than a trip, so the alert is titled differently.
+ */
+export type EnquiryChannel = "web_form" | "whatsapp" | "contact_form";
 
 export type Lead = {
   /** Generated server-side. Null until the API route has created it. */
@@ -6,6 +11,14 @@ export type Lead = {
   customer_name: string;
   mobile_number: string;
   country_code: string;
+  /**
+   * Optional throughout. The trip enquiry form does not ask for an email —
+   * the business replies on WhatsApp — so only a general contact message
+   * carries one, and every consumer drops the row when it is empty.
+   */
+  email?: string;
+  /** The subject chosen on the general contact form. Empty for a trip enquiry. */
+  subject?: string;
   destination: string;
   package_name: string;
   departure_batch: string;

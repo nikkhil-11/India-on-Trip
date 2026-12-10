@@ -3,7 +3,7 @@ import { Manrope, Inter } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
-import { EMAIL, PHONE, site, socialLinks } from "@/data/site";
+import { EMAIL, PHONE, businessHours, site, socialLinks } from "@/data/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -57,6 +57,18 @@ const organizationJsonLd = {
     addressRegion: "Punjab",
     postalCode: "160055",
     addressCountry: "IN",
+  },
+  /**
+   * Office hours, in the one form a search engine reads: a single
+   * specification covering Monday to Saturday, with 24-hour times. Derived
+   * from the same `businessHours` the contact card and footer render, so the
+   * published hours and the structured ones cannot drift apart.
+   */
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: businessHours.schema.days,
+    opens: businessHours.schema.opens,
+    closes: businessHours.schema.closes,
   },
   /**
    * `sameAs` is what ties these profiles to this business for a search
