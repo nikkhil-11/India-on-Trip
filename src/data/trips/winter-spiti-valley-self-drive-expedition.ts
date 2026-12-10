@@ -498,7 +498,7 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
       { period: "[7–14 days before departure — confirm]", refund: "[Placeholder]" },
       { period: "[Less than 7 days or no-show — confirm]", refund: "[Placeholder]" },
     ],
-    link: "/contact",
+    link: "/cancellation-policy",
   },
 
   faqs: [

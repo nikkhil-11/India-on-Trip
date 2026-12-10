@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import clsx from "clsx";
 import Icon from "./Icon";
+import { fixedBox, portalHost } from "@/lib/popover";
 
 /**
  * Brand dropdown.
@@ -29,6 +30,8 @@ import Icon from "./Icon";
 export type SelectOption = {
   value: string;
   label: string;
+  /** Shown on the closed field in place of `label`, for narrow fields. */
+  short?: string;
   /** Muted trailing text, e.g. a departure's status. */
   hint?: string;
   disabled?: boolean;
@@ -62,6 +65,11 @@ export type SelectProps = {
   disabled?: boolean;
   invalid?: boolean;
   tone?: SelectTone;
+  /**
+   * Tightens the padding, gap and chevron so a field only as wide as a dial
+   * code still shows its value in full. The popup is unaffected.
+   */
+  compact?: boolean;
   className?: string;
   /** Fires when focus leaves the field for good — drives validation on touch. */
   onBlur?: () => void;
@@ -138,6 +146,7 @@ export default function Select({
   disabled = false,
   invalid = false,
   tone = "light",
+  compact = false,
   className,
   onBlur,
   "aria-label": ariaLabel,
@@ -176,12 +185,16 @@ export default function Select({
      */
     const width = Math.max(rect.width, MIN_PANEL_WIDTH);
     const left = Math.min(rect.left, Math.max(8, window.innerWidth - width - 8));
+    /* Everything above is in viewport coordinates; these are the ones the
+       panel's own `fixed` offsets are read against, which is not the same
+       thing inside the enquiry dialog. */
+    const box = fixedBox(portalHost(trigger));
 
     setPosition({
-      left,
+      left: left - box.left,
       width,
-      top: flip ? undefined : rect.bottom + PANEL_GAP,
-      bottom: flip ? window.innerHeight - rect.top + PANEL_GAP : undefined,
+      top: flip ? undefined : rect.bottom + PANEL_GAP - box.top,
+      bottom: flip ? box.bottom - (rect.top - PANEL_GAP) : undefined,
       maxHeight: Math.min(MAX_PANEL_HEIGHT, room),
     });
   }, []);
@@ -193,7 +206,7 @@ export default function Select({
     const atSelected = rows.findIndex((row) => !row.placeholder && row.value === value);
     setActive(atSelected === -1 ? firstEnabled : atSelected);
     measure();
-    setContainer(triggerRef.current?.closest("dialog") ?? document.body);
+    setContainer(portalHost(triggerRef.current));
     setOpen(true);
   }
 
@@ -368,7 +381,8 @@ export default function Select({
           if (!open) onBlur?.();
         }}
         className={clsx(
-          "flex h-[50px] w-full items-center gap-2 rounded-btn border-[1.5px] bg-white px-3.5 text-left text-[15px] outline-none transition-[border-color,box-shadow]",
+          "flex h-[50px] w-full items-center rounded-btn border-[1.5px] bg-white text-left text-[15px] outline-none transition-[border-color,box-shadow]",
+          compact ? "gap-1 px-2.5" : "gap-2 px-3.5",
           // Matches the 16px the real inputs take on phones, so a select and
           // the field beside it do not read at two different sizes.
           "max-b640:text-[16px]",
@@ -377,11 +391,11 @@ export default function Select({
         )}
       >
         <span className={clsx("min-w-0 flex-1 truncate", selected ? undefined : "text-muted")}>
-          {selected ? selected.label : placeholder}
+          {selected ? (selected.short ?? selected.label) : placeholder}
         </span>
         <Icon
           name="down"
-          size={16}
+          size={compact ? 14 : 16}
           strokeWidth={2}
           className={clsx(
             "shrink-0 text-primary transition-transform duration-200 ease-brand",

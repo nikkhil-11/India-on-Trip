@@ -5,19 +5,25 @@ import { z } from "zod";
  * /api/leads on the server. Never trust the client copy alone.
  */
 
+/**
+ * `short` is what the closed field shows and `label` what the open list
+ * shows. The dial code alone keeps the country field narrow enough that the
+ * mobile number beside it is never clipped on a phone, and the open list —
+ * which has its own minimum width — can afford to spell the country out.
+ */
 export const countryCodes = [
-  { value: "+91", label: "IN +91" },
-  { value: "+971", label: "AE +971" },
-  { value: "+1", label: "US +1" },
-  { value: "+44", label: "UK +44" },
-  { value: "+65", label: "SG +65" },
-  { value: "+61", label: "AU +61" },
-  { value: "+977", label: "NP +977" },
+  { value: "+91", label: "India +91", short: "+91" },
+  { value: "+971", label: "UAE +971", short: "+971" },
+  { value: "+1", label: "USA +1", short: "+1" },
+  { value: "+44", label: "UK +44", short: "+44" },
+  { value: "+65", label: "Singapore +65", short: "+65" },
+  { value: "+61", label: "Australia +61", short: "+61" },
+  { value: "+977", label: "Nepal +977", short: "+977" },
 ] as const;
 
 export const travellerCounts = ["1", "2", "3", "4", "5", "6–10", "11–20", "20+"] as const;
 
-export const occupancyOptions = ["Quad Sharing", "Triple Sharing", "Double Sharing"] as const;
+export const occupancyOptions = ["Triple Sharing", "Double Sharing"] as const;
 
 /** Grouped <optgroup> options for the "Interested Trip / Package" select. */
 export const packageOptionGroups: { label: string; options: string[] }[] = [
@@ -73,13 +79,21 @@ export const allPackageOptions = packageOptionGroups.flatMap((group) => group.op
 
 const countryCodeValues = countryCodes.map((item) => item.value) as [string, ...string[]];
 
+/*
+  Every message below is kept short on purpose. A field error is rendered
+  beside its icon under a form column that is only ~230px wide at the two-up
+  breakpoint, and anything much over thirty characters wraps onto a second
+  line there — which shifts the fields under it and reads as clutter. Detail
+  that does not fit belongs in the field's label, placeholder or hint, not in
+  the error.
+*/
 export const enquirySchema = z
   .object({
     fullName: z
       .string()
       .trim()
-      .min(2, "Please enter your full name (at least 2 characters).")
-      .max(80, "Please use 80 characters or fewer."),
+      .min(2, "Enter your full name.")
+      .max(80, "Use 80 characters or fewer."),
 
     countryCode: z.enum(countryCodeValues, { message: "Select a country code." }),
 
@@ -91,13 +105,13 @@ export const enquirySchema = z
     mobile: z
       .string()
       .trim()
-      .min(1, "Please enter your mobile number.")
+      .min(1, "Enter your mobile number.")
       .refine((value) => {
         const digits = value.replace(/\D/g, "");
         return digits.length >= 6 && digits.length <= 14;
-      }, "Enter a mobile number between 6 and 14 digits."),
+      }, "Enter 6 to 14 digits."),
 
-    packageName: z.string().trim().min(1, "Please choose the trip you are interested in."),
+    packageName: z.string().trim().min(1, "Choose a trip."),
 
     departureBatch: z.string().trim().max(120).optional().default(""),
 
@@ -105,10 +119,10 @@ export const enquirySchema = z
 
     occupancy: z.string().trim().max(40).optional().default(""),
 
-    requirements: z.string().trim().max(1200, "Please use 1200 characters or fewer.").optional().default(""),
+    requirements: z.string().trim().max(1200, "Use 1200 characters or fewer.").optional().default(""),
 
     consent: z.literal(true, {
-      message: "Please agree to be contacted so we can reply to your enquiry.",
+      message: "Please tick this to continue.",
     }),
 
     destination: z.string().trim().max(80).optional().default(""),
@@ -126,7 +140,7 @@ export const enquirySchema = z
         ctx.addIssue({
           code: "custom",
           path: ["mobile"],
-          message: "Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.",
+          message: "Enter a valid 10-digit number.",
         });
       }
       return;
@@ -136,7 +150,7 @@ export const enquirySchema = z
       ctx.addIssue({
         code: "custom",
         path: ["mobile"],
-        message: "Enter a mobile number between 6 and 14 digits.",
+        message: "Enter 6 to 14 digits.",
       });
     }
   });

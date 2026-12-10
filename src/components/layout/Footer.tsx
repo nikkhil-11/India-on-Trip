@@ -10,6 +10,7 @@ import {
   PHONE,
   PHONE_LABEL,
   businessCredentials,
+  businessHours,
   copyright,
   footerDestinations,
   quickLinks,
@@ -130,6 +131,10 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <Icon name="pin" size={17} className="mt-0.5 shrink-0 text-yellow" />
                 <span>{ADDRESS_LABEL}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Icon name="clock" size={17} className="mt-0.5 shrink-0 text-yellow" />
+                <span>{businessHours.short}</span>
               </li>
             </ul>
           </div>

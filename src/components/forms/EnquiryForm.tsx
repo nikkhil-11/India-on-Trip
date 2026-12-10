@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
-import Icon, { type IconName } from "@/components/ui/Icon";
+import Icon from "@/components/ui/Icon";
+import { Field, FieldError, INPUT_CLASS, TEXTAREA_CLASS } from "./fields";
 import Select, { type SelectItem } from "@/components/ui/Select";
+import DepartureCalendar, { type CalendarDeparture } from "@/components/ui/DepartureCalendar";
 import {
   countryCodes,
   enquiryDefaults,
@@ -15,6 +17,7 @@ import {
   travellerCounts,
   type EnquiryValues,
 } from "./enquirySchema";
+import type { DepartureChoice, DeparturesByPackage } from "@/data/departures";
 import type { Lead, LeadResponse } from "@/types/lead";
 import { shortDestination } from "@/lib/format";
 import { track } from "@/lib/track";
@@ -28,19 +31,27 @@ import { isTestDeploy } from "@/lib/deployEnv";
 import { sendLeadToWeb3Forms, web3formsEnabled } from "@/lib/web3forms";
 import ThankYouModal from "@/components/forms/ThankYouModal";
 
-export type EnquiryFormVariant = "sidebar" | "inline" | "page" | "modal";
+export type EnquiryFormVariant = "sidebar" | "inline" | "page" | "modal" | "tab";
 
 export type EnquiryFormProps = {
   variant?: EnquiryFormVariant;
   destination?: string;
   packageName?: string;
   selectedBatch?: string;
-  selectedOccupancy?: "Quad Sharing" | "Triple Sharing" | "Double Sharing" | "";
+  selectedOccupancy?: "Triple Sharing" | "Double Sharing" | "";
   travellerCount?: string;
   sourcePage?: string;
   submitLabel?: string;
   whatsappEnabled?: boolean;
-  batchOptions?: string[];
+  /** The open departures of one known trip — the trip pages pass their own. */
+  departureOptions?: DepartureChoice[];
+  /**
+   * Open departures for every package that has them, for the forms that are
+   * not on a trip page and so have no `departureOptions` of their own. Built on
+   * the server by `data/departures.ts` and handed in as a prop, which keeps
+   * the trip data itself out of the browser bundle.
+   */
+  departures?: DeparturesByPackage;
   heading?: string;
   uid?: string;
 };
@@ -50,44 +61,41 @@ type Status = "idle" | "loading" | "success" | "error" | "demo";
 /** Destinations where the Himalayan wording is accurate. */
 const HIMALAYAN = ["spiti", "himachal", "ladakh", "kashmir", "uttarakhand"];
 
+/**
+ * `frame` is the card the form sits in. `tab` is the one variant with none: it
+ * is rendered inside a panel that already draws the border, the radius, the
+ * shadow and the yellow top edge, so repeating them would double every line.
+ */
 const variantStyles: Record<
   EnquiryFormVariant,
-  { pad: string; heading: string; topBorder: string; shadow: string }
+  { frame: string; pad: string; heading: string }
 > = {
   sidebar: {
+    frame: "rounded-panel border border-line border-t-4 border-t-yellow shadow-card",
     pad: "p-[22px] max-b640:p-4",
     heading: "text-[22px] max-b640:text-[19px]",
-    topBorder: "border-t-4 border-t-yellow",
-    shadow: "shadow-card",
   },
   inline: {
+    frame: "rounded-panel border border-line border-t-[5px] border-t-yellow shadow-card",
     pad: "p-9 max-b640:p-5",
     heading: "text-[30px] max-b640:text-[21px]",
-    topBorder: "border-t-[5px] border-t-yellow",
-    shadow: "shadow-card",
   },
   page: {
+    frame: "rounded-panel border border-line border-t-[5px] border-t-yellow shadow-hover",
     pad: "p-10 max-b640:p-5",
     heading: "text-[32px] max-b640:text-[22px]",
-    topBorder: "border-t-[5px] border-t-yellow",
-    shadow: "shadow-hover",
   },
   modal: {
+    frame: "rounded-panel border border-line shadow-card",
     pad: "p-8 max-b640:p-4",
     heading: "text-[26px] max-b640:text-[19px]",
-    topBorder: "",
-    shadow: "shadow-card",
+  },
+  tab: {
+    frame: "",
+    pad: "p-10 max-b640:p-5",
+    heading: "text-[28px] max-b640:text-[21px]",
   },
 };
-
-/*
-  `max-b640:text-[16px]` is not a sizing choice. iOS Safari zooms the whole
-  page in when a focused field's text is under 16px, and the page is left
-  scrolled sideways afterwards — so phones get exactly 16px here while the
-  desktop form keeps its 15px.
-*/
-const INPUT_CLASS =
-  "h-[50px] w-full rounded-btn border-[1.5px] border-field bg-white px-3.5 text-[15px] text-body outline-none transition-[border-color,box-shadow] focus:border-primary focus:shadow-ring aria-invalid:border-danger max-b640:text-[16px]";
 
 /* Dropdown option lists, shaped once at module level because none of them
    depend on props. `Select` renders the open list itself, so these replace the
@@ -96,6 +104,7 @@ const INPUT_CLASS =
 const countryCodeOptions: SelectItem[] = countryCodes.map((option) => ({
   value: option.value,
   label: option.label,
+  short: option.short,
 }));
 
 const packageOptions: SelectItem[] = packageOptionGroups.map((group) => ({
@@ -113,6 +122,9 @@ const occupancySelectOptions: SelectItem[] = occupancyOptions.map((option) => ({
   label: option,
 }));
 
+/** The way out of a fixed departure list, for dates that are not on it. */
+const OTHER_DATES = "Other dates — I'll explain below";
+
 export default function EnquiryForm({
   variant = "inline",
   destination,
@@ -123,7 +135,8 @@ export default function EnquiryForm({
   sourcePage,
   submitLabel = "Send My Trip Enquiry",
   whatsappEnabled = envWhatsappEnabled,
-  batchOptions,
+  departureOptions,
+  departures,
   heading,
   uid,
 }: EnquiryFormProps) {
@@ -198,12 +211,6 @@ export default function EnquiryForm({
       setValue("travellerCount", travellerCount);
   }, [travellerCount, setValue]);
 
-  /** Batch labels passed down by the trip page, shaped for the dropdown. */
-  const batchSelectOptions = useMemo<SelectItem[]>(
-    () => (batchOptions ?? []).map((option) => ({ value: option, label: option })),
-    [batchOptions],
-  );
-
   const errorCount = Object.keys(errors).length;
   const loading = status === "loading";
 
@@ -241,6 +248,74 @@ export default function EnquiryForm({
       "countryCode",
     ],
   });
+
+  /**
+   * Which departures this form can offer. A trip page passes its own and
+   * they win — nothing the package select says can be more specific than the
+   * page the traveller is standing on. Otherwise it is whatever the chosen
+   * package has. Empty means an open calendar: no package picked yet, a
+   * package with no trip data behind it, or a private trip that runs on the
+   * traveller's own dates.
+   */
+  const choices: DepartureChoice[] =
+    departureOptions && departureOptions.length > 0
+      ? departureOptions
+      : (departures?.[waPackage ?? ""] ?? []);
+
+  /*
+    Both lists below are derived on every render rather than memoised: a
+    trip's departures are rebuilt upstream each render anyway, so a memo
+    keyed on them would never hit, and thirty dates cost nothing to shape.
+  */
+
+  /** The same departures as calendar days, once every date is a real one. */
+  const calendarDepartures: CalendarDeparture[] | null =
+    choices.length > 0 && choices.every((choice) => choice.start && choice.end)
+      ? choices.map((choice) => ({
+          value: choice.value,
+          label: choice.label,
+          start: choice.start as string,
+          end: choice.end as string,
+          hint: choice.hint,
+        }))
+      : null;
+
+  /**
+   * The fallback for a trip whose departure dates are still `[DD]`
+   * placeholders: they cannot be put on a calendar, but they can still be
+   * listed, grouped under their months the way the batches section lists
+   * them.
+   */
+  const listDepartures: SelectItem[] | null = (() => {
+    if (choices.length === 0 || calendarDepartures) return null;
+
+    const groups: { label: string; options: { value: string; label: string }[] }[] = [];
+    for (const choice of choices) {
+      const last = groups[groups.length - 1];
+      const option = { value: choice.value, label: choice.label };
+      if (last && last.label === choice.month) last.options.push(option);
+      else groups.push({ label: choice.month, options: [option] });
+    }
+
+    return [...groups, { value: OTHER_DATES, label: OTHER_DATES }];
+  })();
+
+  /*
+    A departure belongs to the trip it was chosen for. Changing the package
+    clears it, so an enquiry can never reach the team carrying one trip's
+    dates against another trip's name. Only for the forms driven by the
+    package select — on a trip page the batch is the page's own state.
+  */
+  const lastPackage = useRef<string | null>(null);
+  useEffect(() => {
+    if (!departures) return;
+
+    const current = waPackage ?? "";
+    const previous = lastPackage.current;
+    lastPackage.current = current;
+
+    if (previous !== null && previous !== current) setValue("departureBatch", "");
+  }, [departures, waPackage, setValue]);
 
   const waHref =
     whatsappEnabled && WHATSAPP_NUMBER
@@ -415,12 +490,7 @@ export default function EnquiryForm({
 
   return (
     <section
-      className={clsx(
-        "rounded-panel border border-line bg-white",
-        styles.pad,
-        styles.topBorder,
-        styles.shadow,
-      )}
+      className={clsx("bg-white", styles.frame, styles.pad)}
       aria-labelledby={fieldId("heading")}
     >
       <h2
@@ -570,7 +640,13 @@ export default function EnquiryForm({
                   <Select
                     id={fieldId("countryCode")}
                     aria-label="Country code"
-                    className="w-[112px] shrink-0"
+                    /*
+                      Only as wide as the longest dial code needs. The number
+                      beside it is the field people actually read back, so the
+                      country select gives up the width rather than clipping it.
+                    */
+                    className="w-[86px] shrink-0"
+                    compact
                     options={countryCodeOptions}
                     hidePlaceholderOption
                     value={field.value ?? ""}
@@ -586,7 +662,13 @@ export default function EnquiryForm({
                 inputMode="tel"
                 autoComplete="tel-national"
                 placeholder="Mobile number"
-                className={INPUT_CLASS}
+                /*
+                  `min-w-0` overrides the intrinsic minimum width a text input
+                  carries into a flex row (about 20 characters), which would
+                  otherwise push the row past a narrow column and cut the last
+                  digits off.
+                */
+                className={`${INPUT_CLASS} min-w-0`}
                 aria-invalid={errors.mobile ? true : undefined}
                 aria-describedby={errors.mobile ? errorId("mobile") : undefined}
                 {...register("mobile")}
@@ -628,30 +710,34 @@ export default function EnquiryForm({
             htmlFor={fieldId("departureBatch")}
             optional
           >
-            {batchOptions && batchOptions.length > 0 ? (
-              <Controller
-                control={control}
-                name="departureBatch"
-                render={({ field }) => (
+            <Controller
+              control={control}
+              name="departureBatch"
+              render={({ field }) =>
+                listDepartures ? (
                   <Select
                     id={fieldId("departureBatch")}
-                    options={batchSelectOptions}
+                    options={listDepartures}
                     placeholder="Not decided yet"
                     value={field.value ?? ""}
                     onChange={field.onChange}
                     onBlur={field.onBlur}
                   />
-                )}
-              />
-            ) : (
-              <input
-                id={fieldId("departureBatch")}
-                type="text"
-                placeholder="Preferred travel dates"
-                className={INPUT_CLASS}
-                {...register("departureBatch")}
-              />
-            )}
+                ) : (
+                  <DepartureCalendar
+                    id={fieldId("departureBatch")}
+                    departures={calendarDepartures ?? undefined}
+                    otherOption={calendarDepartures ? OTHER_DATES : undefined}
+                    placeholder={
+                      calendarDepartures ? "Pick a departure" : "Preferred travel date"
+                    }
+                    value={field.value ?? ""}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                  />
+                )
+              }
+            />
           </Field>
 
           <Field
@@ -711,10 +797,7 @@ export default function EnquiryForm({
                 id={fieldId("requirements")}
                 rows={3}
                 placeholder="Anything we should know — group type, pace, food preferences, add-ons."
-                className={clsx(
-                  INPUT_CLASS,
-                  "h-auto min-h-[104px] resize-y py-3 leading-[1.6]",
-                )}
+                className={TEXTAREA_CLASS}
                 aria-invalid={errors.requirements ? true : undefined}
                 aria-describedby={
                   errors.requirements ? errorId("requirements") : undefined
@@ -830,63 +913,6 @@ export default function EnquiryForm({
 }
 
 /* -------------------------------------------------------------------------- */
-
-function Field({
-  label,
-  icon,
-  htmlFor,
-  required = false,
-  optional = false,
-  error,
-  errorId,
-  children,
-}: {
-  label: string;
-  icon: IconName;
-  htmlFor: string;
-  required?: boolean;
-  optional?: boolean;
-  error?: string;
-  errorId?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="min-w-0">
-      <label
-        htmlFor={htmlFor}
-        className="mb-1.5 flex items-center gap-1.5 text-[13px] font-bold text-deep"
-      >
-        <Icon name={icon} size={15} strokeWidth={2} className="text-primary" />
-        {label}
-        {required ? (
-          <>
-            <span className="text-danger" aria-hidden="true">
-              *
-            </span>
-            <span className="sr-only">(required)</span>
-          </>
-        ) : null}
-        {optional ? (
-          <span className="font-medium text-muted">(optional)</span>
-        ) : null}
-      </label>
-      {children}
-      {error && errorId ? <FieldError id={errorId} message={error} /> : null}
-    </div>
-  );
-}
-
-function FieldError({ id, message }: { id: string; message: string }) {
-  return (
-    <p
-      id={id}
-      className="mt-1.5 flex items-start gap-1.5 text-[12.5px] font-semibold text-danger"
-    >
-      <Icon name="alert" size={14} className="mt-0.5 shrink-0" />
-      {message}
-    </p>
-  );
-}
 
 function SuccessPanel({
   leadId,

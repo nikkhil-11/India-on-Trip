@@ -6,6 +6,7 @@ import PhotoSlot from "@/components/ui/PhotoSlot";
 import SectionHeading from "@/components/ui/SectionHeading";
 import SpitiFilters from "@/components/spiti/SpitiFilters";
 import EnquiryForm from "@/components/forms/EnquiryForm";
+import { departuresByPackage } from "@/data/departures";
 import { aboutSpiti, spitiPage } from "@/data/spiti";
 import { site } from "@/data/site";
 
@@ -123,6 +124,7 @@ export default function SpitiValleyPage() {
                 destination="Spiti Valley"
                 sourcePage="/spiti-valley"
                 uid="spiti-sidebar"
+                departures={departuresByPackage}
               />
             </div>
           </div>

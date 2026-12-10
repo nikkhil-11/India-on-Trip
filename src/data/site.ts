@@ -1,4 +1,5 @@
 import type { BrandName } from "@/components/ui/BrandIcon";
+import type { IconName } from "@/components/ui/Icon";
 import {
   domesticDestinations,
   himachalDestinations,
@@ -82,7 +83,7 @@ export const navLinks: NavLink[] = [
 ];
 
 export const utilityLinks: { label: string; href: string }[] = [
-  { label: "About Us", href: "/contact" },
+  { label: "About Us", href: "/about" },
   { label: "Blogs", href: "/contact" },
   { label: "Careers", href: "/contact" },
   { label: "Payments", href: "/contact" },
@@ -110,27 +111,100 @@ export const footerDestinations: { label: string; href: string }[] = [
 ];
 
 export const quickLinks: { label: string; href: string }[] = [
-  { label: "About Us", href: "/contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
   { label: "Blogs", href: "/contact" },
   { label: "Careers", href: "/contact" },
   { label: "Payments", href: "/contact" },
-  { label: "FAQs", href: "/contact" },
-  { label: "Terms & Conditions", href: "/contact" },
-  { label: "Privacy Policy", href: "/contact" },
+  { label: "FAQs", href: "/contact#faqs" },
+  { label: "Terms & Conditions", href: "/terms-conditions" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Cancellation Policy", href: "/cancellation-policy" },
 ];
 
 /**
- * Registrations and platform listings — never presented as awards.
- * Each tile keeps a dashed slot for the official logo artwork.
+ * The three policy pages, in the order a traveller meets them: what we do with
+ * their details, what they agree to when they book, and what happens if the
+ * plan changes. Rendered as the cross-links at the foot of each policy page, so
+ * every one of them points at the other two without a hand-maintained list per
+ * page.
  */
-export const recognitions: { title: string; kind: string }[] = [
-  { title: "Government of India", kind: "Registration" },
-  { title: "GST Registered Business", kind: "Registration" },
-  { title: "Startup India", kind: "Recognition" },
-  { title: "Goibibo", kind: "Platform listing" },
+export const legalLinks: { label: string; href: string; summary: string; icon: IconName }[] = [
+  {
+    label: "Privacy Policy",
+    href: "/privacy-policy",
+    summary: "What we collect from an enquiry, who processes it and how long we keep it.",
+    icon: "lock",
+  },
+  {
+    label: "Terms & Conditions",
+    href: "/terms-conditions",
+    summary: "The terms a booking is made under — fitness, documents, pricing and liability.",
+    icon: "document",
+  },
+  {
+    label: "Cancellation & Refund Policy",
+    href: "/cancellation-policy",
+    summary: "How to cancel, what is refundable, and what happens if we have to call a trip off.",
+    icon: "calendar",
+  },
 ];
 
-export const businessCredentials =
-  "MSME | GST Registered | Startup India | [Other verified business credentials]";
+/**
+ * Office hours, confirmed by the owner: Monday to Saturday, 10am to 7pm.
+ *
+ * One definition serves three shapes, so a change here moves every surface at
+ * once: `value` for the contact card, `short` for a line inside running copy
+ * (the footer and the legal contact blocks), and `schema` for the
+ * `openingHoursSpecification` in the Organization JSON-LD, where the times
+ * must be 24-hour and the days must be schema.org day names.
+ */
+export const businessHours = {
+  value: "Monday to Saturday, 10:00 am – 7:00 pm",
+  note: "The enquiry form and WhatsApp stay open around the clock — we reply within these hours.",
+  short: "Mon–Sat, 10 am – 7 pm",
+  schema: {
+    days: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ],
+    opens: "10:00",
+    closes: "19:00",
+  },
+} as const;
+
+/**
+ * Registrations — never presented as awards. Each tile carries the official
+ * logo artwork of the issuing authority.
+ */
+export const recognitions: {
+  title: string;
+  kind: string;
+  logo: string;
+  logoAlt: string;
+  /** Per-logo sizing — a tall symbol and a wide lockup need different caps. */
+  logoClass: string;
+}[] = [
+  {
+    title: "GST Registered Business",
+    kind: "Registration",
+    logo: "/images/recognitions/gst.svg",
+    logoAlt: "Goods and Services Tax, Government of India",
+    logoClass: "h-[60px] w-auto max-b640:h-[52px]",
+  },
+  {
+    title: "MSME Registered",
+    kind: "Registration",
+    logo: "/images/recognitions/msme.png",
+    logoAlt: "Ministry of Micro, Small & Medium Enterprises, Government of India",
+    logoClass: "h-auto w-full max-w-[215px] max-b640:max-w-[160px]",
+  },
+];
+
+export const businessCredentials = "MSME | GST Registered";
 
 export const copyright = `Copyright © 2026 ${site.name}. All rights reserved.`;

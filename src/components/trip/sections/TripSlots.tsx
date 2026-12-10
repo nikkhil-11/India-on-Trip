@@ -7,7 +7,7 @@ import EnquiryModal from "../EnquiryModal";
 import StickyBookingBar from "@/components/layout/StickyBookingBar";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { useTripState } from "../TripState";
-import { batchLabel, occupancyLabel, openBatches } from "@/lib/trip";
+import { batchLabel, departureChoices, occupancyLabel } from "@/lib/trip";
 import { track } from "@/lib/track";
 import { whatsappEnabled, whatsappHrefOrFallback } from "@/lib/whatsapp";
 
@@ -24,11 +24,10 @@ function useFormProps() {
     sourcePage: trip.enquiryConfig.sourcePage,
     selectedBatch: batch ? batchLabel(batch) : "",
     selectedOccupancy: occupancyLabel(trip, occupancy) as
-      | "Quad Sharing"
       | "Triple Sharing"
       | "Double Sharing"
       | "",
-    batchOptions: openBatches(trip).map(batchLabel),
+    departureOptions: departureChoices(trip),
   };
 }
 
