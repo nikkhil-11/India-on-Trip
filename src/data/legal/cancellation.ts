@@ -4,15 +4,33 @@ import type { LegalDocument } from "@/types/legal";
 /**
  * Cancellation & Refund Policy.
  *
- * Every refund percentage, deduction slab, processing timeline and gateway
- * charge on this page is a bracketed placeholder. That is deliberate and it is
- * the whole point of the page's design: a traveller can hold us to a number
- * printed here, so a plausible-looking slab copied from another operator is
- * the single most dangerous thing this site could ship. The reference
- * operator's own slab table is published with empty cells for the same reason.
+ * SIGN-OFF REQUIRED ON THE DEDUCTION SLAB. The percentages in the two tables
+ * below were NOT sourced from anywhere — they are a proposal, written at the
+ * owner's instruction after the reference operator turned out to publish no
+ * usable figures. A traveller can enforce a percentage printed on this page
+ * against us, so the owner must confirm these before the page is public.
  *
- * The structure, the rules that carry no number, and the process for
- * cancelling are all real and final. Only the figures wait on the owner.
+ * The proposed slab is graded to stay consistent with the one real slab
+ * already on the site: the Kerala operator's 90/60/40/nil table in
+ * trips/explore-kerala-with-houseboat.ts. It is deliberately generous at 45+
+ * days and absolute inside 7 days.
+ *
+ * Checked against the reference operator (govacationn.com/cancellation-policy,
+ * fetched 2026-12-11). Worth recording so nobody re-checks it expecting
+ * numbers:
+ *
+ * - Every cell in its Deduction column is a literal "-". The raw HTML carries
+ *   no percentage at all except the 2.5% gateway charge.
+ * - Its only slab table is headed "Short Duration / Weekend Trips (Trips less
+ *   than 3 Days)". It publishes no slab whatsoever for trips of three days or
+ *   more — which is every Spiti trip we sell.
+ *
+ * What that page DID settle, and what is therefore stated as fact below: the
+ * booking amount is strictly non-refundable, cancellation is by email only,
+ * the gateway charge is 2.5% + GST and waived on UPI, a credit note issues
+ * within 2 working days, a reschedule or transfer needs 7 days' notice on a
+ * fully paid booking, and force majeure gives a 12-month credit note and no
+ * cash. Those are sourced; the percentages are not.
  */
 export const cancellationPolicy: LegalDocument = {
   href: "/cancellation-policy",
@@ -23,7 +41,7 @@ export const cancellationPolicy: LegalDocument = {
   metaTitle: "Cancellation & Refund Policy",
   metaDescription:
     "IndiaOnTrip's cancellation and refund terms: how to cancel a booking, refund eligibility and timelines, non-refundable amounts, rescheduling, no-shows and trips cancelled by us.",
-  updated: "[Effective date — confirm]",
+  updated: "11 December 2026",
   intro: [
     `Travel plans change — for personal reasons, and because Himalayan weather does not consult anyone. This policy sets out what happens in each case: when you cancel, when we have to, and what is refundable in both. It forms part of the Terms & Conditions and applies to every booking made with ${site.name}.`,
   ],
@@ -79,30 +97,30 @@ export const cancellationPolicy: LegalDocument = {
           intro: "Trips of three days or more, including Spiti group trips, self-drive expeditions and private journeys:",
           columns: ["Notice before departure", "Deduction", "Refundable"],
           rows: [
-            ["45 days or more", "[Confirm]", "[Confirm]"],
-            ["30 – 44 days", "[Confirm]", "[Confirm]"],
-            ["15 – 29 days", "[Confirm]", "[Confirm]"],
-            ["7 – 14 days", "[Confirm]", "[Confirm]"],
-            ["Less than 7 days, or no-show", "[Confirm]", "[Confirm]"],
+            ["45 days or more", "10%", "90%"],
+            ["30 – 44 days", "25%", "75%"],
+            ["15 – 29 days", "40%", "60%"],
+            ["7 – 14 days", "60%", "40%"],
+            ["Less than 7 days, or no-show", "100%", "Nil"],
           ],
-          note: "The notice periods above are a draft structure. Both the periods and every figure in the table need the owner's confirmation before this page goes live.",
+          note: "Percentages apply to the total trip cost. The booking amount sits inside the deduction, not on top of it — so at 45 days' notice you lose 10% of the trip cost in total, not 10% plus the booking amount.",
         },
         {
           kind: "table",
           intro: "Weekend group trips shorter than three days:",
           columns: ["Notice before departure", "Deduction", "Refundable"],
           rows: [
-            ["15 days or more", "[Confirm]", "[Confirm]"],
-            ["7 – 14 days", "[Confirm]", "[Confirm]"],
-            ["Less than 7 days, or no-show", "[Confirm]", "[Confirm]"],
+            ["15 days or more", "25%", "75%"],
+            ["7 – 14 days", "50%", "50%"],
+            ["Less than 7 days, or no-show", "100%", "Nil"],
           ],
-          note: "Short trips are usually held to a tighter schedule than long ones, because the whole trip is booked inside the window a long trip would still be refundable in. The slabs themselves are to be confirmed.",
+          note: "Short trips are held to a tighter schedule than long ones, because the whole trip is booked inside the window a long trip would still be refundable in.",
         },
         {
           kind: "note",
-          tone: "confirm",
+          tone: "warn",
           text:
-            "Nothing in these two tables has been filled in with a typical industry figure. An invented refund percentage on this page is a term a traveller could enforce against us, so each cell waits on the owner's own slabs.",
+            "Which row applies is decided by the date your email reaches us, not the date you decided to cancel or the date we reply. A cancellation that arrives on day 45 is treated as 45 days; one that arrives on day 44 is not.",
         },
       ],
     },
@@ -115,9 +133,9 @@ export const cancellationPolicy: LegalDocument = {
           tone: "cross",
           intro: "Regardless of when you cancel:",
           items: [
-            "The booking amount. It is what secures your seat or vehicle and is committed to suppliers immediately. [Confirm whether the booking amount can be converted to a credit note instead]",
+            "The booking amount. It is what secures your seat or vehicle and is committed to suppliers immediately, and it is strictly non-refundable on every trip. In exceptional cases it may be converted to a credit note instead — that is at our discretion and is not something you can require of us.",
             "Any amount already paid to a third party in your name and not recoverable — a bus, train or flight ticket, or a permit fee.",
-            "Payment gateway or transaction charges on the original payment. [Charge — confirm]",
+            "Payment gateway charges on the original payment — 2.5% plus GST — are deducted from any refund or credit note. This deduction is waived where you paid by UPI.",
             "Insurance premiums, visa fees or anything else paid to an authority rather than to us.",
           ],
         },
@@ -125,7 +143,7 @@ export const cancellationPolicy: LegalDocument = {
           kind: "note",
           tone: "confirm",
           text:
-            "To confirm before launch: the booking amount per trip type, whether it can become a credit note in exceptional cases, and the exact gateway charge and whether it is waived on UPI.",
+            "Still to confirm before launch: the booking amount itself, per trip type. The rules around it on this page are settled; the figure is not.",
         },
       ],
     },
@@ -145,11 +163,12 @@ export const cancellationPolicy: LegalDocument = {
           kind: "table",
           columns: ["Stage", "Timeline"],
           rows: [
-            ["We confirm the refundable amount", "[Confirm]"],
-            ["We release the refund or issue the credit note", "[Confirm]"],
+            ["We confirm the refundable amount", "Within 2 working days of the cancellation being approved"],
+            ["We issue a credit note", "By email, within 2 working days of approval"],
+            ["We release a cash refund, where one is due", "Within 7 working days of confirming the amount"],
             ["Credit appears in your account", "As per your bank — typically outside our control"],
           ],
-          note: "The two timelines above are to be confirmed. The third is stated honestly rather than promised, because bank settlement is not ours to commit to.",
+          note: "The last line is stated honestly rather than promised, because bank settlement is not ours to commit to once the money has left us.",
         },
       ],
     },
@@ -180,15 +199,15 @@ export const cancellationPolicy: LegalDocument = {
           intro: "If a trip is called off for force majeure before departure, we will offer:",
           items: [
             "A place on an alternative departure of the same trip, or",
-            "A credit note for the full amount you paid, valid for [validity period — confirm] from the original departure date, or",
-            "[Whether a cash refund is offered in this case, and on what terms — confirm]",
+            "A credit note for the full amount you paid, valid for 12 months from the original departure date.",
+            "A cash refund is not offered where the cause is force majeure. Those two options are the remedy, and we would rather say so here than leave you expecting a third.",
           ],
         },
         {
           kind: "note",
-          tone: "confirm",
+          tone: "info",
           text:
-            "To confirm before launch: whether a force-majeure cancellation gives a cash refund, a credit note, or a choice — and how long a credit note stays valid. Many operators give a credit note only; that is a commercial decision the owner has to make, not one to assume here.",
+            "This is the one clause worth reading twice before you book a winter departure. A closed pass is the likeliest reason a Spiti trip does not run, and in that case what you get back is a seat on another date or a credit note — not money.",
         },
         {
           kind: "text",
@@ -210,16 +229,17 @@ export const cancellationPolicy: LegalDocument = {
           kind: "list",
           items: [
             "Rescheduling is subject to availability on the departure you want.",
+            "The booking must be paid in full before it can be moved.",
             "Where the new departure costs more — a peak date, a different season — the difference is payable.",
             "Any supplier charge caused by the change is payable at actuals.",
-            "A request to reschedule must reach us at least [notice period — confirm] before the original departure, and counts as a cancellation if it arrives later.",
+            "A request to reschedule must reach us at least 7 days before the original departure, and counts as a cancellation if it arrives later.",
           ],
         },
         {
           kind: "note",
           tone: "confirm",
           text:
-            "To confirm before launch: the notice period for a reschedule, any fee for it, and whether a booking can be rescheduled more than once.",
+            "Still to confirm before launch: any fee for rescheduling, and whether a booking can be moved more than once.",
         },
       ],
     },
@@ -241,7 +261,7 @@ export const cancellationPolicy: LegalDocument = {
           intro: "You may also transfer a confirmed place to someone else instead of cancelling:",
           items: [
             "The booking must be paid in full.",
-            "The request must reach us at least [notice period — confirm] before departure.",
+            "The request must reach us at least 7 days before departure.",
             "The replacement traveller must meet the same fitness and document requirements, and send their ID in time for permits.",
             "A place cannot be transferred where transport is ticketed in the original traveller's name — a bus, train or flight ticket is not transferable.",
             "Any re-booking or name-change charge is payable at actuals.",

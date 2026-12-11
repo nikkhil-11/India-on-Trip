@@ -3,6 +3,7 @@ import type { IconName } from "@/components/ui/Icon";
 import {
   domesticDestinations,
   himachalDestinations,
+  keralaPackages,
   spitiPackages,
   weekendTrips2N3D,
   weekendTrips3N4D,
@@ -49,6 +50,15 @@ export const navLinks: NavLink[] = [
     label: "Spiti Valley",
     href: "/spiti-valley",
     children: spitiPackages.map((item) => ({
+      label: item.title,
+      href: item.href,
+      meta: item.badge,
+    })),
+  },
+  {
+    label: "Kerala",
+    href: "/kerala",
+    children: keralaPackages.map((item) => ({
       label: item.title,
       href: item.href,
       meta: item.badge,
@@ -102,10 +112,9 @@ export const socialLinks: { label: string; icon: BrandName; href: string }[] = [
 ];
 
 export const footerDestinations: { label: string; href: string }[] = [
-  { label: "Spiti Valley Packages", href: "/spiti-valley" },
   { label: "Himachal Packages", href: "/#himachal-packages" },
   { label: "Ladakh Tours", href: "/#domestic-trips" },
-  { label: "Kerala Tours", href: "/#domestic-trips" },
+  { label: "Kerala Packages", href: "/kerala" },
   { label: "Rajasthan Tours", href: "/#domestic-trips" },
   { label: "Kashmir Tours", href: "/#domestic-trips" },
 ];

@@ -7,6 +7,19 @@ import { tripHref } from "./trip-slugs";
  * Durations are only stated where they have been confirmed; everywhere else a
  * visible `[Duration]` placeholder is used rather than a guess. Private trips
  * carry the yellow "Flexible Plans" badge instead of a duration.
+ *
+ * `priceFrom` is the lowest PER-PERSON rate in the trip's own data file, and
+ * is asserted against it at build time in `trips/index.ts` — this file cannot
+ * import the trips directly, because the trip files import back from here for
+ * their related-trips rows.
+ *
+ * `startPoint` / `endPoint` are the first and last stop of the trip's own
+ * `route` array, and are asserted against it by the same build-time check.
+ *
+ * Per-person is the load-bearing word. The self-drive expedition also has a
+ * per-vehicle hire table starting at ₹38,000, which is lower than its ₹39,999
+ * entry fee but buys a car rather than a place on the trip; showing it as the
+ * "from" price would understate what joining actually costs.
  */
 
 /** Enquiry link used by cards whose own page is not built yet. */
@@ -22,7 +35,10 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     type: "Group Trip",
     typeIcon: "users",
     badge: "8N / 9D",
-    meta: "Delhi → Shimla → Chitkul → Tabo → Kaza → Kalpa → Delhi",
+    /** Triple sharing, the lowest of the two occupancy rates. */
+    priceFrom: 17999,
+    startPoint: "Delhi",
+    endPoint: "Delhi",
     href: tripHref("winter-spiti-valley-group-trip", "Spiti Valley Winter Group Trip"),
     image: "/images/packages/winter-spiti-valley-group-trip.svg",
   },
@@ -33,7 +49,10 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     type: "Self-Drive",
     typeIcon: "car",
     badge: "7N / 8D",
-    meta: "Chandigarh → Kalpa → Nako → Tabo → Kaza → Rampur → Chandigarh",
+    /** Expedition fee bringing your own 4x4. Vehicle hire is separate and per vehicle. */
+    priceFrom: 39999,
+    startPoint: "Chandigarh",
+    endPoint: "Chandigarh",
     href: tripHref("winter-spiti-valley-self-drive-expedition", "Spiti Valley 4x4 Winter Self-Drive Expedition"),
     image: "/images/packages/winter-spiti-valley-self-drive-expedition.svg",
   },
@@ -44,7 +63,10 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     type: "Private",
     typeIcon: "user",
     badge: "Flexible Plans",
-    meta: "7N / 8D private SUV from Delhi or Chandigarh, on your dates",
+    /** Six sharing, Chandigarh start — the cheapest cell in the rate card. */
+    priceFrom: 20500,
+    startPoint: "Delhi / Chandigarh",
+    endPoint: "Delhi / Chandigarh",
     href: tripHref("winter-spiti-valley-private-trip", "Spiti Valley Winter Private Customized Trip"),
     image: "/images/packages/winter-spiti-valley-private-trip.svg",
   },
@@ -55,7 +77,10 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     type: "Group Trip",
     typeIcon: "users",
     badge: "[Duration]",
-    meta: "The Manali side over the high passes",
+    /** No trip data file yet. */
+    priceFrom: null,
+    startPoint: null,
+    endPoint: null,
     href: tripHref("summer-spiti-valley-group-trip", "Spiti Valley Summer Group Trip"),
     image: "/images/packages/summer-spiti-valley-group-trip.svg",
   },
@@ -66,7 +91,10 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     type: "Self-Drive",
     typeIcon: "car",
     badge: "[Duration]",
-    meta: "Kunzum La, Chandratal and the Spiti circuit",
+    /** No trip data file yet. */
+    priceFrom: null,
+    startPoint: null,
+    endPoint: null,
     href: tripHref("summer-spiti-valley-self-drive-expedition", "Spiti Valley 4x4 Summer Self-Drive Expedition"),
     image: "/images/packages/summer-spiti-valley-self-drive-expedition.svg",
   },
@@ -77,7 +105,10 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     type: "Private",
     typeIcon: "user",
     badge: "Flexible Plans",
-    meta: "Choose your route, stays and pace",
+    /** No trip data file yet. */
+    priceFrom: null,
+    startPoint: null,
+    endPoint: null,
     href: tripHref("summer-spiti-valley-private-trip", "Spiti Valley Summer Private Customized Trip"),
     image: "/images/packages/summer-spiti-valley-private-trip.svg",
   },
@@ -86,6 +117,56 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
 /** Related-trips rows: the Spiti line-up minus the trips being excluded. */
 export function spitiPackagesExcept(titles: string[]): PackageCardItem[] {
   return spitiPackages.filter((item) => !titles.includes(item.title));
+}
+
+/**
+ * Kerala. One written-up itinerary plus the open "tell us what you want"
+ * card, which is the same `Kerala Tour` option the enquiry form already
+ * carries — nothing here is a product the operator has not offered.
+ *
+ * Both card images are cropped to the 1000 x 560 package-card spec from the
+ * operator's own "Explore Kerala with Houseboat" deck. They replaced three
+ * crops of a single backwaters frame that the banner above them already uses
+ * — the destination page was showing one photograph three times over.
+ *
+ * The houseboat card reuses the deck frame that also fills the trip page's
+ * `kerala-houseboat-moored` gallery slot. The two never share a page:
+ * `keralaPackagesExcept` drops this card from its own trip's related row, so
+ * the only card beside that gallery is `Kerala Tour`.
+ */
+export const keralaPackages: (PackageCardItem & { slug: string })[] = [
+  {
+    slug: "explore-kerala-with-houseboat",
+    title: "Explore Kerala with Houseboat",
+    season: "Year-Round",
+    type: "Private",
+    typeIcon: "user",
+    badge: "4N / 5D",
+    /** The operator's itinerary publishes no rate card. */
+    priceFrom: null,
+    startPoint: "Cochin",
+    endPoint: "Cochin",
+    href: tripHref("explore-kerala-with-houseboat", "Explore Kerala with Houseboat (4N / 5D)"),
+    image: "/images/packages/explore-kerala-with-houseboat.svg",
+  },
+  {
+    slug: "kerala-tour",
+    title: "Kerala Tour",
+    type: "Private",
+    typeIcon: "user",
+    badge: "Flexible Plans",
+    /** Quoted per enquiry; no published rate. */
+    priceFrom: null,
+    startPoint: null,
+    endPoint: null,
+    href: enquiryHref("Kerala Tour"),
+    image: "/images/packages/kerala-tour.svg",
+  },
+];
+
+/** Related-trips row on a Kerala trip page: the Kerala line-up minus itself. */
+export function keralaPackagesExcept(titles: string[]): PackageCardItem[] {
+  return keralaPackages.filter((item) => !titles.includes(item.title));
 }
 
 export const himachalDestinations: DestinationItem[] = [
@@ -184,7 +265,7 @@ export const domesticDestinations: DestinationItem[] = [
   {
     title: "Kerala",
     text: "Backwaters, tea hills and the Malabar coast.",
-    href: enquiryHref("Kerala Tour"),
+    href: "/kerala",
   },
   {
     title: "Rajasthan",

@@ -16,7 +16,7 @@ import {
   quickLinks,
   socialLinks,
 } from "@/data/site";
-import { weekendTrips2N3D, weekendTrips3N4D } from "@/data/packages";
+import { spitiPackages } from "@/data/packages";
 
 function ColumnHeading({ children }: { children: React.ReactNode }) {
   return <h3 className="mb-4 font-display text-[15px] font-extrabold text-white max-b640:mb-2.5">{children}</h3>;
@@ -35,31 +35,56 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   );
 }
 
+/**
+ * Five columns: the brand blurb, then three link lists, then the contact
+ * block — with the social icons moved down to the bottom bar, centred between
+ * the copyright and the registration line.
+ *
+ * The Spiti column carries every package from the packages data, with the
+ * "Spiti Valley" prefix stripped off each title: the column heading already
+ * says it, and repeating it six times reads as noise. Each `href` is whatever
+ * the data decided — a trip page where one exists, the contact form with the
+ * package pre-filled where it does not — so this list never points at a page
+ * that has not been built.
+ */
+const spitiLinks = spitiPackages.map((pkg) => ({
+  href: pkg.href,
+  label: pkg.title.replace(/^Spiti Valley\s+/, ""),
+}));
+
 export default function Footer() {
   return (
     <footer className="mt-auto bg-deep text-white">
       <div className="container-page py-14 max-b640:py-9">
-        <div className="grid grid-cols-5 gap-x-8 gap-y-10 max-b1024:grid-cols-3 max-b640:grid-cols-2 max-b640:gap-x-5 max-b640:gap-y-7 max-b420:grid-cols-1">
-          <div>
+        <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr_1.5fr] gap-x-8 gap-y-10 max-b1180:grid-cols-3 max-b640:grid-cols-2 max-b640:gap-x-5 max-b640:gap-y-7 max-b420:grid-cols-1">
+          <div className="max-b1180:col-span-3 max-b640:col-span-2 max-b420:col-span-1">
             <Logo tone="dark" />
-            <p className="mt-4 max-w-[280px] text-[14px] leading-[1.7] text-white/72">
+            <p className="mt-4 max-w-[340px] text-[14px] leading-[1.7] text-white/72 max-b1180:max-w-[560px]">
               Curated group trips, self-drive expeditions and private journeys across the Himalaya and
               beyond — planned by a team that travels these routes.
             </p>
-            <ul className="mt-5 flex gap-2.5">
-              {socialLinks.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${social.label} — opens in a new tab`}
-                    className="grid h-11 w-11 place-items-center rounded-btn border border-white/22 text-white/85 transition-colors hover:border-yellow hover:text-yellow"
-                  >
-                    <BrandIcon name={social.icon} size={19} />
-                  </a>
-                </li>
+          </div>
+
+          <div>
+            <ColumnHeading>Company</ColumnHeading>
+            <ul>
+              {quickLinks.map((item) => (
+                <FooterLink key={item.label} href={item.href}>
+                  {item.label}
+                </FooterLink>
               ))}
+            </ul>
+          </div>
+
+          <div>
+            <ColumnHeading>Spiti Valley Packages</ColumnHeading>
+            <ul>
+              {spitiLinks.map((pkg) => (
+                <FooterLink key={pkg.label} href={pkg.href}>
+                  {pkg.label}
+                </FooterLink>
+              ))}
+              <FooterLink href="/spiti-valley">All Spiti Valley packages</FooterLink>
             </ul>
           </div>
 
@@ -75,39 +100,12 @@ export default function Footer() {
           </div>
 
           <div>
-            <ColumnHeading>Weekend Trips (2N/3D)</ColumnHeading>
-            <ul>
-              {weekendTrips2N3D.map((trip) => (
-                <FooterLink key={trip.title} href={trip.href}>
-                  {trip.title}
-                </FooterLink>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <ColumnHeading>Weekend Trips (3N/4D)</ColumnHeading>
-            <ul>
-              {weekendTrips3N4D.map((trip) => (
-                <FooterLink key={trip.title} href={trip.href}>
-                  {trip.title}
-                </FooterLink>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <ColumnHeading>Quick Links</ColumnHeading>
-            <ul>
-              {quickLinks.map((item) => (
-                <FooterLink key={item.label} href={item.href}>
-                  {item.label}
-                </FooterLink>
-              ))}
-            </ul>
-
-            <h3 className="mb-4 mt-7 font-display text-[15px] font-extrabold text-white max-b640:mb-2.5 max-b640:mt-6">Contact Us</h3>
+            <ColumnHeading>Contact Us</ColumnHeading>
             <ul className="space-y-2.5 text-[14px] text-white/72">
+              <li className="flex items-start gap-2.5">
+                <Icon name="pin" size={17} className="mt-0.5 shrink-0 text-yellow" />
+                <span>{ADDRESS_LABEL}</span>
+              </li>
               <li className="flex items-start gap-2.5">
                 <Icon name="phone" size={17} className="mt-0.5 shrink-0 text-yellow" />
                 {PHONE ? (
@@ -121,16 +119,12 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <Icon name="mail" size={17} className="mt-0.5 shrink-0 text-yellow" />
                 {EMAIL ? (
-                  <a href={`mailto:${EMAIL}`} className="break-words transition-colors hover:text-yellow">
+                  <a href={`mailto:${EMAIL}`} className="whitespace-nowrap transition-colors hover:text-yellow">
                     <EmailText email={EMAIL_LABEL} />
                   </a>
                 ) : (
                   <span>{EMAIL_LABEL}</span>
                 )}
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Icon name="pin" size={17} className="mt-0.5 shrink-0 text-yellow" />
-                <span>{ADDRESS_LABEL}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Icon name="clock" size={17} className="mt-0.5 shrink-0 text-yellow" />
@@ -142,9 +136,26 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/14">
-        <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-[13px] text-white/65 max-b640:py-4 max-b640:text-[12.5px]">
-          <p>{copyright}</p>
-          <p>{businessCredentials}</p>
+        <div className="container-page grid grid-cols-3 items-center gap-x-6 gap-y-4 py-5 text-[13px] text-white/65 max-b900:grid-cols-1 max-b900:justify-items-center max-b900:text-center max-b640:py-4 max-b640:text-[12.5px]">
+          <p className="max-b900:order-2">{copyright}</p>
+
+          <ul className="flex justify-center gap-2.5 max-b900:order-1">
+            {socialLinks.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${social.label} — opens in a new tab`}
+                  className="grid h-11 w-11 place-items-center rounded-full bg-white/12 text-white transition-colors hover:bg-yellow hover:text-deep"
+                >
+                  <BrandIcon name={social.icon} size={19} />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <p className="text-right max-b900:order-3 max-b900:text-center">{businessCredentials}</p>
         </div>
       </div>
     </footer>

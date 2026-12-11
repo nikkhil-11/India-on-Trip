@@ -19,7 +19,6 @@ import {
   PHONE,
   PHONE_LABEL,
   businessHours,
-  legalLinks,
   site,
   socialLinks,
 } from "@/data/site";
@@ -247,27 +246,6 @@ export default function ContactPage() {
                       className="grid h-11 w-11 place-items-center rounded-btn border border-line text-primary transition-colors hover:border-primary hover:bg-tint"
                     >
                       <BrandIcon name={social.icon} size={19} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Policy cross-links, in place of the old "these pages are still
-                to be written" notice. */}
-            <div className="mt-8 rounded-card border border-line bg-light p-5 max-b640:mt-6 max-b640:p-4">
-              <h3 className="font-display text-[15px] font-extrabold leading-[1.3] text-deep">
-                Before you book
-              </h3>
-              <ul className="mt-3 space-y-2.5">
-                {legalLinks.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="flex min-h-11 items-center gap-2.5 text-[14px] font-semibold text-primary transition-colors hover:text-deep"
-                    >
-                      <Icon name={link.icon} size={17} className="shrink-0" />
-                      {link.label}
                     </a>
                   </li>
                 ))}

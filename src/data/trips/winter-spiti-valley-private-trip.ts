@@ -56,14 +56,55 @@ export const winterSpitiValleyPrivateTrip: Trip = {
     { name: "Delhi / Chandigarh", note: "Drop" },
   ],
 
+  /*
+    Six of these are the operator's own winter photographs, lifted from the
+    private-trip deck. Which place each one shows was read off the page it sits
+    on rather than guessed: the deck runs one day per page, so the picture on
+    the Day 3 page is Nako and the one on the Day 6 page is Kalpa. That check
+    mattered — the Nako courtyard reads like Tabo until you see which day it
+    illustrates.
+
+    Chicham is the exception: the deck's own bridge shot is only 578px wide, so
+    the slot keeps the sharper 1024px frame already on disk from the self-drive
+    deck. It is the same bridge on the same route.
+
+    Left out on purpose: every frame carrying Go Vacationn's banner, logo, office
+    or UPI QR, the Google reviews from named individuals (see the source-doc
+    note), and the group photographs — those show other operators' customers,
+    whose faces are not ours to publish.
+
+    Sizes are the deck's own, 578–1080px wide, under the 1600 x 1200 gallery
+    spec. They are not padded out; `next/image` would not upscale them anyway.
+  */
   gallery: [
-    { alt: "Snow-covered road through Narkanda in winter" },
-    { alt: "Chitkul village and the Baspa river under snow" },
-    { alt: "Nako village and monastery in the Trans-Himalaya" },
-    { alt: "The frozen Spiti river seen from above Tabo" },
-    { alt: "Key Monastery on its hilltop in falling snow" },
-    { alt: "Chicham bridge spanning the gorge above Kaza" },
-    { alt: "Snow-covered Kalpa below the Kinner Kailash range" },
+    {
+      src: "/images/gallery/spiti-narkanda-road-snow.svg",
+      alt: "A snow-covered mountain road running past hillside houses on the climb to Narkanda",
+    },
+    {
+      src: "/images/gallery/spiti-chitkul-baspa-snow.svg",
+      alt: "Dawn light burning red on the peaks above Chitkul in the snow-covered Baspa valley",
+    },
+    {
+      src: "/images/gallery/spiti-nako-village-monastery.svg",
+      alt: "The snow-covered monastery courtyard and stupa at Nako, ringed by Trans-Himalayan slopes",
+    },
+    {
+      src: "/images/gallery/spiti-frozen-river-tabo.svg",
+      alt: "The frozen Spiti river winding across a snow-covered valley floor below Tabo",
+    },
+    {
+      src: "/images/gallery/spiti-key-monastery-snowfall.svg",
+      alt: "Key Monastery stacked on its hilltop, half lost in falling snow",
+    },
+    {
+      src: "/images/gallery/spiti-chicham-bridge-winter.svg",
+      alt: "Chicham bridge spanning the snow-covered gorge above Kaza",
+    },
+    {
+      src: "/images/gallery/spiti-kalpa-kinner-kailash.svg",
+      alt: "Snow-covered Kalpa under the Kinner Kailash range",
+    },
   ],
 
   facts: [
@@ -439,10 +480,11 @@ export const winterSpitiValleyPrivateTrip: Trip = {
 
   cancellationPolicy: {
     rows: [
-      { period: "[30+ days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[15–29 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[7–14 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[Less than 7 days or no-show — confirm]", refund: "[Placeholder]" },
+      { period: "45 days or more before departure", refund: "90% refunded" },
+      { period: "30 – 44 days before departure", refund: "75% refunded" },
+      { period: "15 – 29 days before departure", refund: "60% refunded" },
+      { period: "7 – 14 days before departure", refund: "40% refunded" },
+      { period: "Less than 7 days, or no-show", refund: "No refund" },
     ],
     link: "/cancellation-policy",
   },

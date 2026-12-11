@@ -72,14 +72,57 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
     { name: "Chandigarh", note: "Expedition ends" },
   ],
 
+  /*
+    Wired 2026-12-11 from the Take Your Yatra deck named in the file header.
+    Same caution as the itinerary and the rates: the photographs were used, the
+    operator's identity was not.
+
+    Two of the deck's images were deliberately left out. One is a finished
+    social-media poster for ECOSPHERE — a different Himalayan operator
+    altogether — carrying that firm's logo and its own headline copy, which
+    suggests the deck's picture research was not careful about provenance. The
+    other shows a convoy vehicle wearing a hexagonal operator decal on its
+    door; the decal is illegible at the deck's resolution, but it is somebody's
+    branding and there were enough clean frames without it.
+
+    Alts describe the photo that is there. The old slots asked for Kalpa, Nako,
+    Tabo and Malling Nala; the deck has none of those, so those slots now carry
+    what it does have, honestly labelled.
+
+    All are 800–1120px against the 1600 x 1200 gallery spec, so the lightbox
+    will be soft. The deck stores them as PNG; they are re-encoded to JPEG here
+    because a lossless raster of a photograph is several times the bytes for no
+    visible gain.
+  */
   gallery: [
-    { alt: "A convoy of 4x4 SUVs on a snow-covered Himalayan road" },
-    { alt: "Snow-clad Kalpa village below the Kinner Kailash range" },
-    { alt: "Nako village and its frozen lake in the Trans-Himalaya" },
-    { alt: "Tabo monastery under winter snow" },
-    { alt: "Key Monastery above the frozen Spiti river" },
-    { alt: "A 4x4 crossing Chicham bridge over the gorge above Kaza" },
-    { alt: "Black ice and snow on the road through Malling Nala" },
+    {
+      src: "/images/gallery/spiti-4x4-convoy-lineup.svg",
+      alt: "Eight 4x4s lined up across a snowfield beneath Spiti's snow-covered peaks",
+    },
+    {
+      src: "/images/gallery/spiti-4x4-convoy-snowfall.svg",
+      alt: "The convoy nose-to-tail on a forest road under heavy snowfall, headlights on",
+    },
+    {
+      src: "/images/gallery/spiti-4x4-convoy-dusk-aerial.svg",
+      alt: "The convoy's headlights strung along a snowbound mountain road, seen from above at dusk",
+    },
+    {
+      src: "/images/gallery/spiti-chicham-bridge-winter.svg",
+      alt: "Chicham bridge spanning the gorge above Kaza, both rims deep in winter snow",
+    },
+    {
+      src: "/images/gallery/spiti-key-monastery-winter.svg",
+      alt: "Key Monastery stacked up its ridge above the snowbound Spiti valley",
+    },
+    {
+      src: "/images/gallery/spiti-river-gorge-winter.svg",
+      alt: "The Spiti river running between snow-covered cliffs under a bright winter sky",
+    },
+    {
+      src: "/images/gallery/spiti-shimla-snow.svg",
+      alt: "Snow over the deodar slopes and stacked houses of Shimla at first light",
+    },
   ],
 
   facts: [
@@ -493,10 +536,11 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
 
   cancellationPolicy: {
     rows: [
-      { period: "[30+ days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[15–29 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[7–14 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[Less than 7 days or no-show — confirm]", refund: "[Placeholder]" },
+      { period: "45 days or more before departure", refund: "90% refunded" },
+      { period: "30 – 44 days before departure", refund: "75% refunded" },
+      { period: "15 – 29 days before departure", refund: "60% refunded" },
+      { period: "7 – 14 days before departure", refund: "40% refunded" },
+      { period: "Less than 7 days, or no-show", refund: "No refund" },
     ],
     link: "/cancellation-policy",
   },

@@ -62,14 +62,55 @@ export const winterSpitiValleyGroupTrip: Trip = {
     { name: "Delhi", note: "Morning drop" },
   ],
 
+  /*
+    A group departure sells on the people as much as the places, so the first
+    five frames are the operator's own group photographs and the last two are
+    the landscape. Each one's location was read off the deck page it sits on,
+    since that deck runs one day per page: the Chitkul sign and the mud-brick
+    monastery are both on the Day 3 page (Chitkul to Tabo via Nako), Langza is
+    Day 5, Chicham is Day 6, and the open-road shot is Day 7, the drive out to
+    Kalpa.
+
+    Two group frames were left out, and the reason is not squeamishness — both
+    carry a competitor's branding onto our page. One is a group holding a green
+    "Go Vacationn Spiti Valley Trip" banner across the middle of the shot. In
+    the other, the man standing dead centre wears a Go Vacationn hoodie with
+    their phone number and a QR code printed across his back. Neither crops out
+    without destroying the photograph.
+
+    These show another operator's travellers. That is the owner's call to make
+    and he has made it; it is worth confirming the reseller relationship covers
+    their customers' images before the page goes public.
+  */
   gallery: [
-    { alt: "Snow-covered Spiti valley with a hilltop monastery" },
-    { alt: "Chitkul village under snow in the Baspa valley" },
-    { alt: "Nako lake and village on the Ka Loops" },
-    { alt: "Tabo monastery in winter" },
-    { alt: "Key Monastery above the frozen Spiti river" },
-    { alt: "Langza Buddha statue against snow peaks" },
-    { alt: "Kinnaur Kailash range at dawn from Kalpa" },
+    {
+      src: "/images/gallery/spiti-group-chicham-bridge.svg",
+      alt: "The group gathered under the Chicham bridge towers above a snow-filled gorge near Kaza",
+    },
+    {
+      src: "/images/gallery/spiti-group-chitkul-sign.svg",
+      alt: "The group at the Chitkul village sign, snow peaks of the Baspa valley rising behind",
+    },
+    {
+      src: "/images/gallery/spiti-group-langza-buddha.svg",
+      alt: "The group below the Langza Buddha statue, on the day out to Hikkim, Komic and Langza",
+    },
+    {
+      src: "/images/gallery/spiti-group-tabo-monastery.svg",
+      alt: "The group outside the mud-brick monastery walls at Tabo, reached from Chitkul via Nako",
+    },
+    {
+      src: "/images/gallery/spiti-group-spiti-road.svg",
+      alt: "The whole group stopped on the open Spiti road as the trip turns back towards Kalpa",
+    },
+    {
+      src: "/images/gallery/spiti-key-monastery-winter.svg",
+      alt: "Key Monastery stepped across its hilltop above the snow-covered Spiti valley",
+    },
+    {
+      src: "/images/gallery/spiti-kalpa-kinner-kailash.svg",
+      alt: "Snow-covered Kalpa under the Kinner Kailash range",
+    },
   ],
 
   facts: [
@@ -662,22 +703,11 @@ export const winterSpitiValleyGroupTrip: Trip = {
 
   cancellationPolicy: {
     rows: [
-      {
-        period: "[30+ days before departure — confirm]",
-        refund: "[Placeholder]",
-      },
-      {
-        period: "[15–29 days before departure — confirm]",
-        refund: "[Placeholder]",
-      },
-      {
-        period: "[7–14 days before departure — confirm]",
-        refund: "[Placeholder]",
-      },
-      {
-        period: "[Less than 7 days or no-show — confirm]",
-        refund: "[Placeholder]",
-      },
+      { period: "45 days or more before departure", refund: "90% refunded" },
+      { period: "30 – 44 days before departure", refund: "75% refunded" },
+      { period: "15 – 29 days before departure", refund: "60% refunded" },
+      { period: "7 – 14 days before departure", refund: "40% refunded" },
+      { period: "Less than 7 days, or no-show", refund: "No refund" },
     ],
     link: "/cancellation-policy",
   },
