@@ -78,31 +78,24 @@ export const winterSpitiValleyPrivateTrip: Trip = {
   */
   gallery: [
     {
-      src: "/images/gallery/spiti-narkanda-road-snow.svg",
       alt: "A snow-covered mountain road running past hillside houses on the climb to Narkanda",
     },
     {
-      src: "/images/gallery/spiti-chitkul-baspa-snow.svg",
       alt: "Dawn light burning red on the peaks above Chitkul in the snow-covered Baspa valley",
     },
     {
-      src: "/images/gallery/spiti-nako-village-monastery.svg",
       alt: "The snow-covered monastery courtyard and stupa at Nako, ringed by Trans-Himalayan slopes",
     },
     {
-      src: "/images/gallery/spiti-frozen-river-tabo.svg",
       alt: "The frozen Spiti river winding across a snow-covered valley floor below Tabo",
     },
     {
-      src: "/images/gallery/spiti-key-monastery-snowfall.svg",
       alt: "Key Monastery stacked on its hilltop, half lost in falling snow",
     },
     {
-      src: "/images/gallery/spiti-chicham-bridge-winter.svg",
       alt: "Chicham bridge spanning the snow-covered gorge above Kaza",
     },
     {
-      src: "/images/gallery/spiti-kalpa-kinner-kailash.svg",
       alt: "Snow-covered Kalpa under the Kinner Kailash range",
     },
   ],

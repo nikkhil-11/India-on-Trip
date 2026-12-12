@@ -84,31 +84,24 @@ export const winterSpitiValleyGroupTrip: Trip = {
   */
   gallery: [
     {
-      src: "/images/gallery/spiti-group-chicham-bridge.svg",
       alt: "The group gathered under the Chicham bridge towers above a snow-filled gorge near Kaza",
     },
     {
-      src: "/images/gallery/spiti-group-chitkul-sign.svg",
       alt: "The group at the Chitkul village sign, snow peaks of the Baspa valley rising behind",
     },
     {
-      src: "/images/gallery/spiti-group-langza-buddha.svg",
       alt: "The group below the Langza Buddha statue, on the day out to Hikkim, Komic and Langza",
     },
     {
-      src: "/images/gallery/spiti-group-tabo-monastery.svg",
       alt: "The group outside the mud-brick monastery walls at Tabo, reached from Chitkul via Nako",
     },
     {
-      src: "/images/gallery/spiti-group-spiti-road.svg",
       alt: "The whole group stopped on the open Spiti road as the trip turns back towards Kalpa",
     },
     {
-      src: "/images/gallery/spiti-key-monastery-winter.svg",
       alt: "Key Monastery stepped across its hilltop above the snow-covered Spiti valley",
     },
     {
-      src: "/images/gallery/spiti-kalpa-kinner-kailash.svg",
       alt: "Snow-covered Kalpa under the Kinner Kailash range",
     },
   ],

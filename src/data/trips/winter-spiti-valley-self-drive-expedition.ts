@@ -96,31 +96,24 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
   */
   gallery: [
     {
-      src: "/images/gallery/spiti-4x4-convoy-lineup.svg",
       alt: "Eight 4x4s lined up across a snowfield beneath Spiti's snow-covered peaks",
     },
     {
-      src: "/images/gallery/spiti-4x4-convoy-snowfall.svg",
       alt: "The convoy nose-to-tail on a forest road under heavy snowfall, headlights on",
     },
     {
-      src: "/images/gallery/spiti-4x4-convoy-dusk-aerial.svg",
       alt: "The convoy's headlights strung along a snowbound mountain road, seen from above at dusk",
     },
     {
-      src: "/images/gallery/spiti-chicham-bridge-winter.svg",
       alt: "Chicham bridge spanning the gorge above Kaza, both rims deep in winter snow",
     },
     {
-      src: "/images/gallery/spiti-key-monastery-winter.svg",
       alt: "Key Monastery stacked up its ridge above the snowbound Spiti valley",
     },
     {
-      src: "/images/gallery/spiti-river-gorge-winter.svg",
       alt: "The Spiti river running between snow-covered cliffs under a bright winter sky",
     },
     {
-      src: "/images/gallery/spiti-shimla-snow.svg",
       alt: "Snow over the deodar slopes and stacked houses of Shimla at first light",
     },
   ],

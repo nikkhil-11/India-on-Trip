@@ -76,31 +76,24 @@ export const exploreKeralaWithHouseboat: Trip = {
   */
   gallery: [
     {
-      src: "/images/gallery/kerala-fort-kochi-fishing-nets.svg",
       alt: "Chinese fishing nets silhouetted against a pink and blue dusk sky at Fort Kochi",
     },
     {
-      src: "/images/gallery/kerala-munnar-hills-reservoir.svg",
       alt: "Tea-covered hills falling away to a reservoir below the Western Ghats near Munnar",
     },
     {
-      src: "/images/gallery/kerala-munnar-tea-hills.svg",
       alt: "Contour-planted tea bushes curving across the rolling hills around Munnar",
     },
     {
-      src: "/images/gallery/kerala-munnar-tea-sunrise.svg",
       alt: "Sunrise burning orange over the Munnar tea estates and the ridges beyond",
     },
     {
-      src: "/images/gallery/kerala-kalaripayattu.svg",
       alt: "Two Kalaripayattu performers mid-leap with sword and shield on a Kerala beach",
     },
     {
-      src: "/images/gallery/kerala-houseboat-moored.svg",
       alt: "A traditional thatched Kerala houseboat moored among coconut palms on the Alleppey backwaters",
     },
     {
-      src: "/images/gallery/kerala-houseboat-cruise.svg",
       alt: "A Kerala houseboat cruising open backwater between palm-lined banks near Alleppey",
     },
   ],
