@@ -6,7 +6,7 @@ import WeekendRow from "@/components/home/WeekendRow";
 import DomesticTrips from "@/components/home/DomesticTrips";
 import WhyTravel from "@/components/home/WhyTravel";
 import Recognitions from "@/components/home/Recognitions";
-import ReviewCarousel from "@/components/home/ReviewCarousel";
+import GoogleReviews from "@/components/home/GoogleReviews";
 import BookingSteps from "@/components/home/BookingSteps";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { departuresByPackage } from "@/data/departures";
@@ -53,15 +53,14 @@ export default function Home() {
       <DomesticTrips />
       <WhyTravel />
       <Recognitions />
+      <GoogleReviews />
 
-      <section id="enquiry" className="section-y bg-light">
+      {/* The reviews section above also sits on `bg-light`, so this one needs a
+          rule to keep the seam between the two legible. */}
+      <section id="enquiry" className="section-y border-t border-line bg-light">
         <div className="container-page grid gap-10 max-b640:gap-7 b1100:grid-cols-[1fr_440px]">
           <div className="min-w-0">
-            <ReviewCarousel />
-
-            <div className="mt-14 max-b640:mt-10">
-              <BookingSteps />
-            </div>
+            <BookingSteps />
           </div>
 
           <div className="min-w-0">

@@ -476,29 +476,6 @@ export const exploreKeralaWithHouseboat: Trip = {
     },
   ],
 
-  reviews: [
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Kerala with Houseboat",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Kerala with Houseboat",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Kerala with Houseboat",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-  ],
 
   relatedTrips: keralaPackagesExcept(["Explore Kerala with Houseboat"]),
 

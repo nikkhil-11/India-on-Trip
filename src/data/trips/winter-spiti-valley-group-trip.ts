@@ -746,29 +746,6 @@ export const winterSpitiValleyGroupTrip: Trip = {
     },
   ],
 
-  reviews: [
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti Valley",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti Valley",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti Valley",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-  ],
 
   relatedTrips: spitiPackagesExcept([
     "Spiti Valley Winter Group Trip",

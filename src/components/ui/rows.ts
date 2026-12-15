@@ -30,11 +30,6 @@ export const rowStyles = {
     item: "w-[80%] shrink-0 snap-start b640:w-auto",
   },
 
-  /** Traveller reviews: 3 columns, rail at <=900. */
-  reviews: {
-    container: `${RAIL_BASE} b900:mx-0 b900:grid b900:grid-cols-3 b900:gap-6 b900:overflow-visible b900:px-0`,
-    item: "w-[86%] shrink-0 snap-start b900:w-auto",
-  },
 
   /** "Best Places to Visit" rail — always a rail, 240x300 cards. */
   places: {

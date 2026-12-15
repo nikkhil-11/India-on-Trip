@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/kerala`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${site.url}/contact`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/about`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${site.url}/payments`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${site.url}/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/terms-conditions`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/cancellation-policy`, changeFrequency: "yearly", priority: 0.4 },

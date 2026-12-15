@@ -40,16 +40,22 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
  * block — with the social icons moved down to the bottom bar, centred between
  * the copyright and the registration line.
  *
- * The Spiti column carries every package from the packages data, with the
- * "Spiti Valley" prefix stripped off each title: the column heading already
- * says it, and repeating it six times reads as noise. Each `href` is whatever
- * the data decided — a trip page where one exists, the contact form with the
- * package pre-filled where it does not — so this list never points at a page
- * that has not been built.
+ * The Spiti column carries every package from the packages data, under its
+ * `shortTitle` — "Winter Self-Drive", not "Spiti Valley 4x4 Winter Self-Drive
+ * Expedition". The column heading already says Spiti Valley, so repeating it
+ * six times reads as noise, and the full titles wrapped to two lines each,
+ * which stopped the column scanning as a list. The fallback strips the
+ * "Spiti Valley" prefix, so a package added without a `shortTitle` still
+ * reads sensibly here, just possibly over two lines.
+ *
+ * Only the labels are short. Each `href` is whatever the data decided — a trip
+ * page where one exists, the contact form with the full package name pre-filled
+ * where it does not — so this list never points at a page that has not been
+ * built, and an enquiry still arrives naming the trip in full.
  */
 const spitiLinks = spitiPackages.map((pkg) => ({
   href: pkg.href,
-  label: pkg.title.replace(/^Spiti Valley\s+/, ""),
+  label: pkg.shortTitle ?? pkg.title.replace(/^Spiti Valley\s+/, ""),
 }));
 
 export default function Footer() {
@@ -84,7 +90,7 @@ export default function Footer() {
                   {pkg.label}
                 </FooterLink>
               ))}
-              <FooterLink href="/spiti-valley">All Spiti Valley packages</FooterLink>
+              <FooterLink href="/spiti-valley">All packages</FooterLink>
             </ul>
           </div>
 

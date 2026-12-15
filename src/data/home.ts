@@ -117,31 +117,3 @@ export const bookingSteps: { icon: IconName; title: string; text: string }[] = [
   { icon: "checkcircle", title: "Get Confirmation", text: "Receive trip details, cost and availability." },
   { icon: "bag", title: "Pack & Travel", text: "Get ready for an unforgettable journey!" },
 ];
-
-/**
- * Placeholder testimonials. Every field is bracketed so nothing here can be
- * mistaken for a real traveller review — replace once reviews are collected.
- */
-export const sampleReviews = [
-  {
-    name: "[Traveller Name]",
-    initials: "TN",
-    city: "[City]",
-    dest: "Winter Spiti Valley",
-    text: "[Sample review text — replace with a real traveller review once collected. Nothing on this card is a genuine quote.]",
-  },
-  {
-    name: "[Traveller Name]",
-    initials: "TN",
-    city: "[City]",
-    dest: "Himachal",
-    text: "[Sample review text — replace with a real traveller review once collected. Nothing on this card is a genuine quote.]",
-  },
-  {
-    name: "[Traveller Name]",
-    initials: "TN",
-    city: "[City]",
-    dest: "Weekend Group Trip",
-    text: "[Sample review text — replace with a real traveller review once collected. Nothing on this card is a genuine quote.]",
-  },
-];

@@ -10,6 +10,16 @@ export type Season = "Winter" | "Summer" | "Year-Round";
 /** One card in a package / destination / weekend-trip row. */
 export type PackageCardItem = {
   title: string;
+  /**
+   * Short label for narrow lists — the footer's package column, where a full
+   * title wraps to two lines and the column stops scanning as a list.
+   *
+   * Only for places that have already established the destination: the footer
+   * sets it in the column heading, so "Winter Self-Drive" is unambiguous
+   * there and would not be on a card. Cards, trip pages and enquiry
+   * pre-fills all keep `title`. Omit it and callers fall back to `title`.
+   */
+  shortTitle?: string;
   season?: Season;
   /** e.g. "Group Trip", "Self-Drive", "Private". */
   type?: string;

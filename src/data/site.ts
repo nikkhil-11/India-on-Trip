@@ -96,7 +96,7 @@ export const utilityLinks: { label: string; href: string }[] = [
   { label: "About Us", href: "/about" },
   { label: "Blogs", href: "/contact" },
   { label: "Careers", href: "/contact" },
-  { label: "Payments", href: "/contact" },
+  { label: "Payments", href: "/payments" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -124,7 +124,7 @@ export const quickLinks: { label: string; href: string }[] = [
   { label: "Contact Us", href: "/contact" },
   { label: "Blogs", href: "/contact" },
   { label: "Careers", href: "/contact" },
-  { label: "Payments", href: "/contact" },
+  { label: "Payments", href: "/payments" },
   { label: "FAQs", href: "/contact#faqs" },
   { label: "Terms & Conditions", href: "/terms-conditions" },
   { label: "Privacy Policy", href: "/privacy-policy" },

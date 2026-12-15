@@ -31,6 +31,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
   {
     slug: "winter-spiti-valley-group-trip",
     title: "Spiti Valley Winter Group Trip",
+    shortTitle: "Winter Group Trip",
     season: "Winter",
     type: "Group Trip",
     typeIcon: "users",
@@ -45,6 +46,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
   {
     slug: "winter-spiti-valley-self-drive-expedition",
     title: "Spiti Valley 4x4 Winter Self-Drive Expedition",
+    shortTitle: "Winter Self-Drive",
     season: "Winter",
     type: "Self-Drive",
     typeIcon: "car",
@@ -59,6 +61,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
   {
     slug: "winter-spiti-valley-private-trip",
     title: "Spiti Valley Winter Private Customized Trip",
+    shortTitle: "Winter Private Trip",
     season: "Winter",
     type: "Private",
     typeIcon: "user",
@@ -73,6 +76,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
   {
     slug: "summer-spiti-valley-group-trip",
     title: "Spiti Valley Summer Group Trip",
+    shortTitle: "Summer Group Trip",
     season: "Summer",
     type: "Group Trip",
     typeIcon: "users",
@@ -87,6 +91,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
   {
     slug: "summer-spiti-valley-self-drive-expedition",
     title: "Spiti Valley 4x4 Summer Self-Drive Expedition",
+    shortTitle: "Summer Self-Drive",
     season: "Summer",
     type: "Self-Drive",
     typeIcon: "car",
@@ -101,6 +106,7 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
   {
     slug: "summer-spiti-valley-private-trip",
     title: "Spiti Valley Summer Private Customized Trip",
+    shortTitle: "Summer Private Trip",
     season: "Summer",
     type: "Private",
     typeIcon: "user",
