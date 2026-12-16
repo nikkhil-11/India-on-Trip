@@ -73,48 +73,50 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
   ],
 
   /*
-    Wired 2026-12-11 from the Take Your Yatra deck named in the file header.
-    Same caution as the itinerary and the rates: the photographs were used, the
-    operator's identity was not.
+    Photographs are openly licensed frames from Wikimedia Commons, chosen to
+    follow the itinerary place by place; each alt describes the photo that is
+    actually there. Source, author and licence for every file are listed in
+    `public/images/CREDITS.md`, and the CC BY / CC BY-SA terms need that
+    attribution to be reachable from the site.
 
-    Two of the deck's images were deliberately left out. One is a finished
-    social-media poster for ECOSPHERE — a different Himalayan operator
-    altogether — carrying that firm's logo and its own headline copy, which
-    suggests the deck's picture research was not careful about provenance. The
-    other shows a convoy vehicle wearing a hexagonal operator decal on its
-    door; the decal is illegible at the deck's resolution, but it is somebody's
-    branding and there were enough clean frames without it.
+    The operator's own deck photographs that filled these slots until
+    2026-12-12 were unlinked by the owner (they showed another operator's
+    travellers and branding); replace any frame here with the operator's own
+    photography as it lands.
 
-    Alts describe the photo that is there. The old slots asked for Kalpa, Nako,
-    Tabo and Malling Nala; the deck has none of those, so those slots now carry
-    what it does have, honestly labelled.
-
-    All are 800–1120px against the 1600 x 1200 gallery spec, so the lightbox
-    will be soft. The deck stores them as PNG; they are re-encoded to JPEG here
-    because a lossless raster of a photograph is several times the bytes for no
-    visible gain.
+    Commons holds no usable frame of a 4x4 convoy in Spiti snow, so the road
+    itself leads: snowbound hairpins, the Kinnaur snow, the river gorge, then
+    Chicham, Key, Tabo and the Shimla halt. Swap the first frame for a convoy
+    shot the moment one exists.
   */
   gallery: [
     {
-      alt: "Eight 4x4s lined up across a snowfield beneath Spiti's snow-covered peaks",
+      src: "/images/gallery/himachal-snow-hairpins.webp",
+      alt: "Hairpin bends climbing a snow-covered pass, the kind of road the expedition is driven on",
     },
     {
-      alt: "The convoy nose-to-tail on a forest road under heavy snowfall, headlights on",
+      src: "/images/gallery/sangla-snow-forest.webp",
+      alt: "Fresh snow over forest and village in the Baspa valley, on the Kinnaur leg",
     },
     {
-      alt: "The convoy's headlights strung along a snowbound mountain road, seen from above at dusk",
+      src: "/images/gallery/spiti-river-cliffs.webp",
+      alt: "The Spiti river running between snow-topped cliffs under a bright winter sky",
     },
     {
-      alt: "Chicham bridge spanning the gorge above Kaza, both rims deep in winter snow",
+      src: "/images/gallery/chicham-bridge-towers.webp",
+      alt: "The towers of Chicham bridge above the gorge near Kaza",
     },
     {
-      alt: "Key Monastery stacked up its ridge above the snowbound Spiti valley",
+      src: "/images/gallery/key-monastery-sunrise.webp",
+      alt: "Key Monastery on its ridge above the Spiti valley at sunrise",
     },
     {
-      alt: "The Spiti river running between snow-covered cliffs under a bright winter sky",
+      src: "/images/gallery/tabo-monastery-chortens.webp",
+      alt: "The mud-brick chortens inside the walls of Tabo monastery",
     },
     {
-      alt: "Snow over the deodar slopes and stacked houses of Shimla at first light",
+      src: "/images/gallery/shimla-snow-rooftops.webp",
+      alt: "Snow over the rooftops and deodar slopes of Shimla, the last halt before Chandigarh",
     },
   ],
 

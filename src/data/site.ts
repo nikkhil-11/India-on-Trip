@@ -94,7 +94,7 @@ export const navLinks: NavLink[] = [
 
 export const utilityLinks: { label: string; href: string }[] = [
   { label: "About Us", href: "/about" },
-  { label: "Blogs", href: "/contact" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Careers", href: "/contact" },
   { label: "Payments", href: "/payments" },
   { label: "Contact Us", href: "/contact" },
@@ -122,13 +122,14 @@ export const footerDestinations: { label: string; href: string }[] = [
 export const quickLinks: { label: string; href: string }[] = [
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
-  { label: "Blogs", href: "/contact" },
+  { label: "Our Blogs", href: "/blogs" },
   { label: "Careers", href: "/contact" },
   { label: "Payments", href: "/payments" },
   { label: "FAQs", href: "/contact#faqs" },
   { label: "Terms & Conditions", href: "/terms-conditions" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Cancellation Policy", href: "/cancellation-policy" },
+  { label: "Photo Credits", href: "/photo-credits" },
 ];
 
 /**

@@ -12,7 +12,7 @@ export const keralaPage = {
   title: "Kerala Packages",
   subtitle:
     "Tea hills, spice country and a night afloat on the Alleppey backwaters — Kerala itineraries that start and end at Cochin.",
-  banner: "/images/hero/kerala-backwaters-houseboat.svg",
+  banner: "/images/hero/kerala-backwaters-houseboat.webp",
   bannerAlt: "A traditional Kerala houseboat moored among palms on the backwaters",
 } as const;
 

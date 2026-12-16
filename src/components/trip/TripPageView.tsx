@@ -120,7 +120,7 @@ export default function TripPageView({ trip }: { trip: Trip }) {
 
         <TripGallery images={trip.gallery} title={trip.title} />
 
-        <div className="mt-10 grid gap-10 max-b640:mt-6 max-b640:gap-7 b1100:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="mt-10 grid gap-10 max-b640:mt-6 max-b640:gap-5 b1100:grid-cols-[minmax(0,1fr)_400px]">
           <div className="min-w-0">
             <TripHeader trip={trip} />
             <QuickFacts facts={trip.facts} />

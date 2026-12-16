@@ -504,7 +504,7 @@ export default function EnquiryForm({
       </h2>
       <p className="mt-2.5 text-[14.5px] leading-[1.6] text-muted max-b640:mt-2 max-b640:text-[13.5px]">{subtext}</p>
 
-      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-2 text-[13px] font-semibold text-primary max-b640:mt-3 max-b640:text-[12.5px]">
+      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-2 text-[13px] font-semibold text-primary max-b640:mt-2.5 max-b640:px-3 max-b640:py-1.5 max-b640:text-[12.5px]">
         <Icon name="headset" size={17} strokeWidth={2} />
         Personalized trip assistance from our travel team.
       </p>
@@ -582,10 +582,10 @@ export default function EnquiryForm({
         noValidate
         onSubmit={handleSubmit(onSubmit)}
         aria-busy={loading}
-        className="mt-6"
+        className="mt-6 max-b640:mt-4"
       >
         <div
-          className="grid gap-4"
+          className="grid gap-4 max-b640:gap-3"
           style={{
             gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
           }}
@@ -898,7 +898,7 @@ export default function EnquiryForm({
           </div>
         </div>
 
-        <p className="mt-5 flex items-start gap-2 border-t border-line pt-4 text-[12.5px] leading-[1.6] text-muted">
+        <p className="mt-5 flex items-start gap-2 border-t border-line pt-4 text-[12.5px] leading-[1.6] text-muted max-b640:mt-3.5 max-b640:pt-3">
           <Icon
             name="lock"
             size={15}

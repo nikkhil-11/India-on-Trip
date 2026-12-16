@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function SpitiValleyPage() {
   return (
     <>
-      <section className="relative h-[400px] bg-deep max-b640:h-[330px]">
+      <section className="relative h-[400px] bg-deep max-b640:h-[270px]">
         {/* Fixed 400px height, so the needed width floors at ~600 CSS px
             rather than tracking the viewport. Same reasoning as HeroSlider. */}
         <PhotoSlot
@@ -39,7 +39,7 @@ export default function SpitiValleyPage() {
         <span className="scrim-lr absolute inset-0" aria-hidden="true" />
 
         <div className="container-page relative flex h-full flex-col justify-center">
-          <nav aria-label="Breadcrumb" className="mb-5">
+          <nav aria-label="Breadcrumb" className="mb-5 max-b640:mb-3">
             <ol className="flex items-center gap-2 text-[13px] text-white/75">
               <li>
                 <Link href="/" className="transition-colors hover:text-yellow">
@@ -52,11 +52,11 @@ export default function SpitiValleyPage() {
           </nav>
 
           <h1 className="t-h1 !text-white">{spitiPage.title}</h1>
-          <p className="mt-4 max-w-[580px] text-[17px] leading-[1.6] text-white/85 max-b640:text-[15px]">
+          <p className="mt-4 max-w-[580px] text-[17px] leading-[1.6] text-white/85 max-b640:mt-2.5 max-b640:text-[14.5px]">
             {spitiPage.subtitle}
           </p>
 
-          <div className="mt-7 max-b640:mt-5">
+          <div className="mt-7 max-b640:mt-4">
             <Button href="#spiti-enquiry" variant="primary" size="lg" iconRight="arrow">
               Plan Your Spiti Trip
             </Button>
@@ -74,7 +74,7 @@ export default function SpitiValleyPage() {
             subtitle="The basics, with anything unconfirmed left clearly marked."
           />
 
-          <ul className="mt-10 grid grid-cols-3 gap-6 max-b900:grid-cols-1 max-b640:mt-7 max-b640:gap-3">
+          <ul className="mt-10 grid grid-cols-3 gap-6 max-b900:grid-cols-1 max-b640:mt-5 max-b640:gap-3">
             {aboutSpiti.map((item) => (
               <li key={item.title} className="rounded-panel border border-line bg-white p-6 shadow-card max-b640:p-4">
                 <span
@@ -83,10 +83,10 @@ export default function SpitiValleyPage() {
                 >
                   <Icon name={item.icon} size={21} />
                 </span>
-                <h3 className="mt-4 font-display text-[18px] font-extrabold leading-[1.3] text-deep">
+                <h3 className="mt-4 font-display text-[18px] font-extrabold leading-[1.3] text-deep max-b640:mt-3">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-[1.65] text-muted">{item.text}</p>
+                <p className="mt-2.5 text-[15px] leading-[1.65] text-muted max-b640:mt-2 max-b640:text-[14.5px] max-b640:leading-[1.55]">{item.text}</p>
               </li>
             ))}
           </ul>
@@ -94,7 +94,7 @@ export default function SpitiValleyPage() {
       </section>
 
       <section id="spiti-enquiry" className="section-y">
-        <div className="container-page grid gap-10 max-b640:gap-7 b1100:grid-cols-[1fr_440px]">
+        <div className="container-page grid gap-10 max-b640:gap-5 b1100:grid-cols-[1fr_440px]">
           <div className="min-w-0">
             <h2 className="t-h2">Not sure which Spiti trip fits?</h2>
             <p className="mt-4 max-w-[560px] text-[16px] leading-[1.7] text-muted max-b640:mt-3 max-b640:text-[14.5px]">

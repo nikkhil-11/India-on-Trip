@@ -57,46 +57,50 @@ export const winterSpitiValleyPrivateTrip: Trip = {
   ],
 
   /*
-    Six of these are the operator's own winter photographs, lifted from the
-    private-trip deck. Which place each one shows was read off the page it sits
-    on rather than guessed: the deck runs one day per page, so the picture on
-    the Day 3 page is Nako and the one on the Day 6 page is Kalpa. That check
-    mattered — the Nako courtyard reads like Tabo until you see which day it
-    illustrates.
+    Photographs are openly licensed frames from Wikimedia Commons, chosen to
+    follow the itinerary place by place; each alt describes the photo that is
+    actually there. Source, author and licence for every file are listed in
+    `public/images/CREDITS.md`, and the CC BY / CC BY-SA terms need that
+    attribution to be reachable from the site.
 
-    Chicham is the exception: the deck's own bridge shot is only 578px wide, so
-    the slot keeps the sharper 1024px frame already on disk from the self-drive
-    deck. It is the same bridge on the same route.
+    The operator's own deck photographs that filled these slots until
+    2026-12-12 were unlinked by the owner (they showed another operator's
+    travellers and branding); replace any frame here with the operator's own
+    photography as it lands.
 
-    Left out on purpose: every frame carrying Go Vacationn's banner, logo, office
-    or UPI QR, the Google reviews from named individuals (see the source-doc
-    note), and the group photographs — those show other operators' customers,
-    whose faces are not ours to publish.
-
-    Sizes are the deck's own, 578–1080px wide, under the 1600 x 1200 gallery
-    spec. They are not padded out; `next/image` would not upscale them anyway.
+    Ordered along the route: Shimla/Narkanda, Sangla, Nako, the valley floor
+    before Kaza, Key, Chicham, Kalpa. The two Chicham and two Kalpa frames on
+    this trip and the group trip are different photographs of the same places,
+    so the related-trips row never shows the same frame twice.
   */
   gallery: [
     {
-      alt: "A snow-covered mountain road running past hillside houses on the climb to Narkanda",
+      src: "/images/gallery/shimla-snow-sunset.webp",
+      alt: "Evening light on the snow-covered houses of Shimla, the first halt on the climb to Narkanda",
     },
     {
-      alt: "Dawn light burning red on the peaks above Chitkul in the snow-covered Baspa valley",
+      src: "/images/gallery/sangla-snow-forest.webp",
+      alt: "Fresh snow over the forest and village at Sangla, in the Baspa valley below Chitkul",
     },
     {
-      alt: "The snow-covered monastery courtyard and stupa at Nako, ringed by Trans-Himalayan slopes",
+      src: "/images/gallery/nako-village-lake.webp",
+      alt: "Nako village and its lake, high above the Spiti–Sutlej confluence",
     },
     {
-      alt: "The frozen Spiti river winding across a snow-covered valley floor below Tabo",
+      src: "/images/gallery/spiti-village-winter.webp",
+      alt: "Khurik village under snow on the Spiti valley floor near Kaza",
     },
     {
-      alt: "Key Monastery stacked on its hilltop, half lost in falling snow",
+      src: "/images/gallery/key-monastery-fresh-snow.webp",
+      alt: "Key Monastery stacked on its hilltop after fresh snow",
     },
     {
-      alt: "Chicham bridge spanning the snow-covered gorge above Kaza",
+      src: "/images/gallery/chicham-bridge-gorge.webp",
+      alt: "Chicham bridge spanning the gorge above Kaza",
     },
     {
-      alt: "Snow-covered Kalpa under the Kinner Kailash range",
+      src: "/images/gallery/kalpa-winter-sunrise.webp",
+      alt: "Sunrise over the Kinner Kailash range from snow-covered Kalpa",
     },
   ],
 

@@ -145,7 +145,7 @@ export default function ContactPage() {
 
       {/* Contact details beside the forms. */}
       <section className="section-y">
-        <div className="container-page grid gap-10 max-b640:gap-7 b1100:grid-cols-[minmax(0,1fr)_minmax(0,560px)] b1100:gap-12">
+        <div className="container-page grid gap-10 max-b640:gap-5 b1100:grid-cols-[minmax(0,1fr)_minmax(0,560px)] b1100:gap-12">
           <div className="min-w-0">
             <h2 className="t-h2">Reach the travel team</h2>
             <p className="mt-3 max-w-[560px] text-[16px] leading-[1.65] text-muted max-b640:text-[14.5px]">

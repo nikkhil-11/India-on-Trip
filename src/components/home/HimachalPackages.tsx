@@ -35,15 +35,15 @@ export default function HimachalPackages() {
     <section id="himachal-packages" className="section-y bg-light">
       <div className="container-page">
         <div className="grid grid-cols-[340px_1fr] gap-6 max-b960:grid-cols-1 max-b640:gap-4">
-          <div className="flex flex-col justify-between overflow-hidden rounded-panel bg-primary p-7 text-white shadow-card max-b640:p-5">
+          <div className="flex flex-col justify-between overflow-hidden rounded-panel bg-primary p-7 text-white shadow-card max-b640:p-4">
             <div>
               <h2 className="t-h2 !text-white">Himachal Packages</h2>
-              <p className="mt-3 text-[16px] leading-[1.6] text-white/85 max-b640:text-[14.5px]">
+              <p className="mt-3 text-[16px] leading-[1.6] text-white/85 max-b640:mt-2 max-b640:text-[14.5px]">
                 Discover the Best of Himachal with Our Curated Trips.
               </p>
             </div>
 
-            <div className="my-7 max-b640:my-5" aria-hidden="true">
+            <div className="my-7 max-b640:my-3.5" aria-hidden="true">
               <PanelArt />
             </div>
 
@@ -57,7 +57,7 @@ export default function HimachalPackages() {
               <DestinationCard
                 key={item.title}
                 item={item}
-                heightClassName="h-[420px]"
+                heightClassName="h-[420px] max-b640:h-[280px]"
                 sizes="(max-width: 520px) 100vw, (max-width: 1024px) 45vw, 28vw"
               />
             ))}

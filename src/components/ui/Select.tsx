@@ -381,7 +381,7 @@ export default function Select({
           if (!open) onBlur?.();
         }}
         className={clsx(
-          "flex h-[50px] w-full items-center rounded-btn border-[1.5px] bg-white text-left text-[15px] outline-none transition-[border-color,box-shadow]",
+          "flex h-[50px] w-full items-center rounded-btn border-[1.5px] bg-white text-left text-[15px] outline-none transition-[border-color,box-shadow] max-b640:h-[46px]",
           compact ? "gap-1 px-2.5" : "gap-2 px-3.5",
           // Matches the 16px the real inputs take on phones, so a select and
           // the field beside it do not read at two different sizes.

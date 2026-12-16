@@ -58,7 +58,7 @@ export default function Home() {
       {/* The reviews section above also sits on `bg-light`, so this one needs a
           rule to keep the seam between the two legible. */}
       <section id="enquiry" className="section-y border-t border-line bg-light">
-        <div className="container-page grid gap-10 max-b640:gap-7 b1100:grid-cols-[1fr_440px]">
+        <div className="container-page grid gap-10 max-b640:gap-5 b1100:grid-cols-[1fr_440px]">
           <div className="min-w-0">
             <BookingSteps />
           </div>

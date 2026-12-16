@@ -61,11 +61,11 @@ const spitiLinks = spitiPackages.map((pkg) => ({
 export default function Footer() {
   return (
     <footer className="mt-auto bg-deep text-white">
-      <div className="container-page py-14 max-b640:py-9">
-        <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr_1.5fr] gap-x-8 gap-y-10 max-b1180:grid-cols-3 max-b640:grid-cols-2 max-b640:gap-x-5 max-b640:gap-y-7 max-b420:grid-cols-1">
-          <div className="max-b1180:col-span-3 max-b640:col-span-2 max-b420:col-span-1">
+      <div className="container-page py-14 max-b640:py-7">
+        <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr_1.5fr] gap-x-8 gap-y-10 max-b1180:grid-cols-3 max-b640:grid-cols-2 max-b640:gap-x-5 max-b640:gap-y-5">
+          <div className="max-b1180:col-span-3 max-b640:col-span-2">
             <Logo tone="dark" />
-            <p className="mt-4 max-w-[340px] text-[14px] leading-[1.7] text-white/72 max-b1180:max-w-[560px]">
+            <p className="mt-4 max-w-[340px] text-[14px] leading-[1.7] text-white/72 max-b1180:max-w-[560px] max-b640:mt-2.5 max-b640:leading-[1.55]">
               Curated group trips, self-drive expeditions and private journeys across the Himalaya and
               beyond — planned by a team that travels these routes.
             </p>
@@ -107,7 +107,7 @@ export default function Footer() {
 
           <div>
             <ColumnHeading>Contact Us</ColumnHeading>
-            <ul className="space-y-2.5 text-[14px] text-white/72">
+            <ul className="space-y-2.5 text-[14px] text-white/72 max-b640:space-y-2">
               <li className="flex items-start gap-2.5">
                 <Icon name="pin" size={17} className="mt-0.5 shrink-0 text-yellow" />
                 <span>{ADDRESS_LABEL}</span>
@@ -125,7 +125,7 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <Icon name="mail" size={17} className="mt-0.5 shrink-0 text-yellow" />
                 {EMAIL ? (
-                  <a href={`mailto:${EMAIL}`} className="whitespace-nowrap transition-colors hover:text-yellow">
+                  <a href={`mailto:${EMAIL}`} className="whitespace-nowrap transition-colors hover:text-yellow max-b640:whitespace-normal">
                     <EmailText email={EMAIL_LABEL} />
                   </a>
                 ) : (

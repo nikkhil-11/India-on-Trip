@@ -222,7 +222,7 @@ export function leadTemplateParams(lead: Lead, fields: TemplateField[] = []): st
  */
 export function buildLeadReplyMessage(lead: Lead): string {
   const name = oneLine(lead.customer_name).split(" ")[0] ?? "";
-  const greeting = name ? `Namaste ${name} 🙏` : "Namaste 🙏";
+  const greeting = name ? `Hello ${name},` : "Hello,";
 
   const request = [
     oneLine(lead.package_name),

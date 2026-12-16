@@ -113,7 +113,7 @@ traveller's own WhatsApp with the whole enquiry already written out. They press
 Send and it arrives as a normal chat from them.
 
 ```
-Namaste IndiaOnTrip 🙏
+Hello IndiaOnTrip,
 
 I would love to book the Winter Spiti Valley Group Trip. Here are my details:
 
@@ -159,7 +159,7 @@ a lead is one tap and Send. Built by `buildLeadReplyMessage()` in
 `src/lib/notify/leadMessage.ts`:
 
 ```
-Namaste Rahul 🙏
+Hello Rahul,
 
 Thank you so much for your enquiry — it is a pleasure to hear from you, and a warm welcome to IndiaOnTrip!
 
@@ -189,7 +189,7 @@ ordinary WhatsApp) on the number travellers message: Settings → Business tools
 hand-off arrives, including at 2am, and again after 14 days of silence.
 
 ```
-Namaste 🙏 Thank you for reaching out to IndiaOnTrip!
+Hello, thank you for reaching out to IndiaOnTrip!
 
 We have received your enquiry and a trip planner will reply here shortly
 with availability, the day-wise plan and the exact cost.

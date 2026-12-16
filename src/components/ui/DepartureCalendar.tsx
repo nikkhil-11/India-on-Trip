@@ -328,7 +328,7 @@ export default function DepartureCalendar({
           if (!open) onBlur?.();
         }}
         className={clsx(
-          "flex h-[50px] w-full items-center gap-2 rounded-btn border-[1.5px] bg-white px-3.5 text-left text-[15px] text-body outline-none transition-[border-color,box-shadow] max-b640:text-[16px]",
+          "flex h-[50px] w-full items-center gap-2 rounded-btn border-[1.5px] bg-white px-3.5 text-left text-[15px] text-body outline-none transition-[border-color,box-shadow] max-b640:h-[46px] max-b640:text-[16px]",
           open && "shadow-ring",
           invalid ? "border-danger" : open ? "border-primary" : "border-field",
         )}

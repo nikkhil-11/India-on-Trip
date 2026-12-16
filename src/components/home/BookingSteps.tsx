@@ -6,10 +6,10 @@ export default function BookingSteps() {
     <div>
       <h2 className="t-h2">How to Book Your Trip With Us?</h2>
 
-      <ol className="mt-6 grid grid-cols-4 gap-6 max-b760:grid-cols-2 max-b760:gap-4 max-b640:mt-5 max-b640:gap-3">
+      <ol className="mt-6 grid grid-cols-4 gap-6 max-b760:grid-cols-2 max-b760:gap-4 max-b640:mt-4 max-b640:gap-2.5">
         {bookingSteps.map((step, index) => (
           <li key={step.title} className="relative">
-            <div className="h-full rounded-card border border-line bg-white p-5 shadow-card max-b640:p-4">
+            <div className="h-full rounded-card border border-line bg-white p-5 shadow-card max-b640:p-3.5">
               <span
                 className="float-right font-display text-[30px] font-extrabold leading-none text-tint max-b640:text-[24px]"
                 aria-hidden="true"
@@ -22,7 +22,7 @@ export default function BookingSteps() {
               >
                 <Icon name={step.icon} size={20} />
               </span>
-              <h3 className="mt-3.5 font-display text-[15.5px] font-extrabold leading-[1.3] text-deep">
+              <h3 className="mt-3.5 font-display text-[15.5px] font-extrabold leading-[1.3] text-deep max-b640:mt-2.5">
                 {step.title}
               </h3>
               <p className="mt-1.5 text-[13.5px] leading-[1.6] text-muted">{step.text}</p>

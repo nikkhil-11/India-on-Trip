@@ -101,7 +101,7 @@
     padding-inline: var(--gutter);
   }
 
-  /* 88px desktop section rhythm, 56px at <=640px. */
+  /* 88px desktop section rhythm, 32px at <=640px. */
   .section-y {
     padding-block: 88px;
   }
@@ -249,12 +249,16 @@
    bound is what a 360px screen gets. */
 @layer components {
   @media (max-width: 640px) {
+    /* Two stacked sections used to put 96px of empty page between the last
+       card of one and the heading of the next — most of a phone screen spent
+       on nothing. 32px a side keeps the sections legibly apart (the tinted
+       ones also change background at the seam) at a third of the cost. */
     .section-y {
-      padding-block: 48px;
+      padding-block: 32px;
     }
 
     .section-y-sm {
-      padding-block: 34px;
+      padding-block: 24px;
     }
 
     /* Hero headline: was a flat 38px on every phone. */
@@ -286,7 +290,14 @@
 
     .t-body {
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.58;
+    }
+
+    /* The 1.65 body leading is set for 16px desktop copy. At 15px on a phone
+       it buys nothing but height, so paragraphs run a little tighter — still
+       well above the 1.5 minimum WCAG asks for body text. */
+    body {
+      line-height: 1.58;
     }
 
     .rail {

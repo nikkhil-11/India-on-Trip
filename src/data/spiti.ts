@@ -4,7 +4,7 @@ export const spitiPage = {
   title: "Spiti Valley Packages",
   subtitle:
     "Group trips, 4x4 self-drive expeditions and private journeys through Himachal's high-altitude cold desert.",
-  banner: "/images/hero/spiti-valley-banner.svg",
+  banner: "/images/hero/spiti-valley-banner.webp",
   bannerAlt: "The road into a Spiti Valley village below snow-covered peaks",
 } as const;
 

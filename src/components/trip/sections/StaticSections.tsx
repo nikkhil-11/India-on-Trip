@@ -15,7 +15,7 @@ import type { Trip } from "@/types/trip";
 
 export function InclusionsSection({ trip }: { trip: Trip }) {
   return (
-    <section id="inclusions" className="spy-section mt-14 max-b640:mt-10">
+    <section id="inclusions" className="spy-section mt-14 max-b640:mt-7">
       <h2 className="t-h2">Inclusions &amp; Exclusions</h2>
 
       <InclusionsTabs inclusions={trip.inclusions} exclusions={trip.exclusions} />
@@ -25,7 +25,7 @@ export function InclusionsSection({ trip }: { trip: Trip }) {
 
 export function PackingSection({ trip }: { trip: Trip }) {
   return (
-    <section id="packing" className="spy-section mt-14 max-b640:mt-10">
+    <section id="packing" className="spy-section mt-14 max-b640:mt-7">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 max-b640:gap-x-4 max-b640:gap-y-3">
         <div>
           <h2 className="t-h2">Things to Pack</h2>
@@ -48,7 +48,7 @@ export function PackingSection({ trip }: { trip: Trip }) {
 
 export function FaqSection({ trip }: { trip: Trip }) {
   return (
-    <section id="faqs" className="spy-section mt-14 max-b640:mt-10">
+    <section id="faqs" className="spy-section mt-14 max-b640:mt-7">
       <h2 className="t-h2">Frequently Asked Questions</h2>
 
       <ul className="mt-6 space-y-3">
@@ -80,7 +80,7 @@ export function ReviewsSection({ trip }: { trip: Trip }) {
   if (reviews.length === 0) return null;
 
   return (
-    <section className="mt-14 max-b640:mt-10">
+    <section className="mt-14 max-b640:mt-7">
       <ReviewRail
         reviews={reviews}
         label={`${reviews.length} Google reviews from travellers on this trip, scroll horizontally to browse`}
@@ -120,7 +120,7 @@ export function ReviewsSection({ trip }: { trip: Trip }) {
 
 export function RelatedTrips({ trip }: { trip: Trip }) {
   return (
-    <section className="mt-14 max-b640:mt-10">
+    <section className="mt-14 max-b640:mt-7">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 max-b640:gap-x-4 max-b640:gap-y-3">
         <h2 className="t-h2">More Ways to Explore {trip.destination.replace(/\s*Valley\s*/i, "")}</h2>
         <Link

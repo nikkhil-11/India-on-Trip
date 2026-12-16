@@ -29,7 +29,7 @@ export default function PackageCard({
       )}
     >
       <Link href={item.href} className="flex h-full flex-col">
-        <div className="relative h-[208px] shrink-0 max-b640:h-[176px]">
+        <div className="relative h-[208px] shrink-0 max-b640:h-[160px]">
           <PhotoSlot src={item.image} alt={item.title} sizes={sizes} imgClassName="zoom-img" hideLabel />
 
           {/*
@@ -119,7 +119,7 @@ export default function PackageCard({
             while its neighbours' sat at the bottom. Pushing the footer down
             lands them all on the same baseline whatever the copy above does.
           */}
-          <div className="mt-auto flex items-center justify-between gap-3 pt-6 max-b640:pt-4">
+          <div className="mt-auto flex items-center justify-between gap-3 pt-6 max-b640:pt-3">
             {item.type ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-3 py-1.5 text-[12.5px] font-bold text-primary">
                 {item.typeIcon ? <Icon name={item.typeIcon} size={15} strokeWidth={2} /> : null}

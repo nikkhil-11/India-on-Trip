@@ -61,39 +61,48 @@ export const exploreKeralaWithHouseboat: Trip = {
   ],
 
   /*
-    Wired 2026-12-11 from the owner's own "India On Trip Kerala Itinerary" PDF,
-    which is IndiaOnTrip-branded throughout — unlike the Spiti source decks.
-    Ordered to follow the itinerary: arrive Cochin, two days in Munnar,
-    Thekkady, then the Alleppey backwaters.
+    Photographs are openly licensed frames from Wikimedia Commons, chosen to
+    follow the itinerary place by place; each alt describes the photo that is
+    actually there. Source, author and licence for every file are listed in
+    `public/images/CREDITS.md`, and the CC BY / CC BY-SA terms need that
+    attribution to be reachable from the site.
 
-    Each alt describes the photo that is actually there, not the photo the slot
-    was waiting for. The deck carries no spice-plantation shot, so the Thekkady
-    slot that asked for one is filled by the Kalaripayattu performance the same
-    day includes, and the alt says so.
+    The operator's own deck photographs that filled these slots until
+    2026-12-12 were unlinked by the owner (they showed another operator's
+    travellers and branding); replace any frame here with the operator's own
+    photography as it lands.
 
-    These are under the 1600 x 1200 gallery spec — the deck's own embedded
-    rasters are 720–1440px wide, and nothing is gained by padding them out.
+    Ordered to follow the itinerary: Fort Kochi, two Munnar frames, Periyar
+    lake at Thekkady, the Kalaripayattu performance the Thekkady evening
+    includes, then two Alleppey houseboat frames.
   */
   gallery: [
     {
-      alt: "Chinese fishing nets silhouetted against a pink and blue dusk sky at Fort Kochi",
+      src: "/images/gallery/kochi-chinese-fishing-nets-dusk.webp",
+      alt: "Chinese fishing nets silhouetted against the setting sun at Fort Kochi",
     },
     {
-      alt: "Tea-covered hills falling away to a reservoir below the Western Ghats near Munnar",
+      src: "/images/gallery/munnar-tea-hills.webp",
+      alt: "Tea estates rolling across the hills around Munnar",
     },
     {
-      alt: "Contour-planted tea bushes curving across the rolling hills around Munnar",
+      src: "/images/gallery/munnar-sunrise-tea-valley.webp",
+      alt: "Sunrise over the tea estates at Kolukkumalai, in the hills above Munnar",
     },
     {
-      alt: "Sunrise burning orange over the Munnar tea estates and the ridges beyond",
+      src: "/images/gallery/thekkady-periyar-lake.webp",
+      alt: "Dead trees standing in Periyar lake at Thekkady",
     },
     {
-      alt: "Two Kalaripayattu performers mid-leap with sword and shield on a Kerala beach",
+      src: "/images/gallery/kalaripayattu-leap.webp",
+      alt: "A Kalaripayattu performer mid-leap with swords on a Kerala field",
     },
     {
+      src: "/images/gallery/alleppey-houseboat-moored.webp",
       alt: "A traditional thatched Kerala houseboat moored among coconut palms on the Alleppey backwaters",
     },
     {
+      src: "/images/gallery/alleppey-houseboat-cruising.webp",
       alt: "A Kerala houseboat cruising open backwater between palm-lined banks near Alleppey",
     },
   ],
