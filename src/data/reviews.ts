@@ -110,23 +110,6 @@ export const googleRatingBreakdown = [
  */
 export const googleReviews: GoogleReview[] = [
   {
-    id: "gr-01-amit-kumar",
-    reviewerName: "Amit Kumar",
-    profileImage:
-      "https://lh3.googleusercontent.com/a/ACg8ocLsBQBnJggV7lNdfRS1wFcbNIoXvO1M-0GH4x621hB4biuL4g=w36-h36-p-rp-mo-br100",
-    rating: 4,
-    relativeDate: "2 weeks ago",
-    reviewText:
-      "My first solo group trip and honestly it was a wonderful experience. Initially I was a little nervous but the group was very welcoming. Loved exploring Kaza, Langza and Hikkim. The star gazing night was something I will never forget. Thank you India On Trip for the lovely memories.",
-    isLocalGuide: false,
-    contributions: "1 review · 1 photo",
-    photos: [
-      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhvKSE1Mo-LilcSe_cRGC5p8avcPqdo1ZjUyqwGiRW76U0iYfpmPhfOaV3QrWvs8sRlTdazgGL1_aPUlXa2PARDya_rGjlNcHWgI8HQ8mKgN-aDW2g3MmXohnm3khcSguHYRJmwk6m2XriA=w600-h450-p-k-no",
-    ],
-    tripSlugs: ["winter-spiti-valley-group-trip"],
-    source: "Google Maps",
-  },
-  {
     id: "gr-02-rk-rajpoot",
     reviewerName: "Rk Rajpoot",
     profileImage:
@@ -248,6 +231,23 @@ export const googleReviews: GoogleReview[] = [
     contributions: "4 reviews",
     photos: [],
     tripSlugs: ["winter-spiti-valley-self-drive-expedition"],
+    source: "Google Maps",
+  },
+  {
+    id: "gr-01-amit-kumar",
+    reviewerName: "Amit Kumar",
+    profileImage:
+      "https://lh3.googleusercontent.com/a/ACg8ocLsBQBnJggV7lNdfRS1wFcbNIoXvO1M-0GH4x621hB4biuL4g=w36-h36-p-rp-mo-br100",
+    rating: 4,
+    relativeDate: "2 weeks ago",
+    reviewText:
+      "My first solo group trip and honestly it was a wonderful experience. Initially I was a little nervous but the group was very welcoming. Loved exploring Kaza, Langza and Hikkim. The star gazing night was something I will never forget. Thank you India On Trip for the lovely memories.",
+    isLocalGuide: false,
+    contributions: "1 review · 1 photo",
+    photos: [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhvKSE1Mo-LilcSe_cRGC5p8avcPqdo1ZjUyqwGiRW76U0iYfpmPhfOaV3QrWvs8sRlTdazgGL1_aPUlXa2PARDya_rGjlNcHWgI8HQ8mKgN-aDW2g3MmXohnm3khcSguHYRJmwk6m2XriA=w600-h450-p-k-no",
+    ],
+    tripSlugs: ["winter-spiti-valley-group-trip"],
     source: "Google Maps",
   },
   {
@@ -438,7 +438,7 @@ export const googleReviews: GoogleReview[] = [
     rating: 5,
     relativeDate: "6 months ago",
     reviewText:
-      "My trip was amazing! Everything went so smoothly, from the travel to the stay. I got to explore some really cool local spots, meet wonderful people, and just soak in the culture. It was definitely a trip to remember, and I’m already missing it.\"",
+      'My trip was amazing! Everything went so smoothly, from the travel to the stay. I got to explore some really cool local spots, meet wonderful people, and just soak in the culture. It was definitely a trip to remember, and I’m already missing it."',
     isLocalGuide: false,
     contributions: "1 review",
     photos: [],
@@ -482,7 +482,8 @@ export const googleReviews: GoogleReview[] = [
       "https://lh3.googleusercontent.com/a-/ALV-UjWOohgFBcPvoyk3CE4ttGfxuT5J68UqGGZcHZuKe4UHLuKEiOi-=w36-h36-p-rp-mo-ba12-br100",
     rating: 5,
     relativeDate: "6 months ago",
-    reviewText: "Thanks india on trip for my budget friendly travel. You make my trip affordable and easy.",
+    reviewText:
+      "Thanks india on trip for my budget friendly travel. You make my trip affordable and easy.",
     isLocalGuide: true,
     contributions: "Local Guide · 7 reviews",
     photos: [],
@@ -547,21 +548,6 @@ export const googleReviews: GoogleReview[] = [
     source: "Google Maps",
   },
   {
-    id: "gr-30-sonu",
-    reviewerName: "Sonu",
-    profileImage:
-      "https://lh3.googleusercontent.com/a-/ALV-UjXCr5ymBNyo76kD6WdEglTXpV7wxD90WrTFNwPQiZmDBNpncZ-X=w36-h36-p-rp-mo-br100",
-    rating: 5,
-    relativeDate: "3 days ago",
-    reviewText:
-      "We booked our Himachal honeymoon package through India ontrip and everything turned out really well. The hotel stays were lovely, all the sightseeing locations were beautiful, and the cab was comfortable...we especially enjoyed spending peaceful time in the mountains. our drive cum captain bhiya was helpful whenever we needed assistance. A very nice experience for our first holiday together. surely recommend to everyone",
-    isLocalGuide: false,
-    contributions: "3 reviews",
-    photos: [],
-    tripSlugs: [],
-    source: "Google Maps",
-  },
-  {
     id: "gr-31-rahul-singh",
     reviewerName: "Rahul singh",
     profileImage:
@@ -576,6 +562,21 @@ export const googleReviews: GoogleReview[] = [
       "https://lh3.googleusercontent.com/grass-cs/AABkmLfJuGEPxbD7DV4qUJZiCrXg7XGpqzSHP9X9glWQNlBEXoMjOpKweAlkPl1Nr98UO6GzqKAfnAf9WILXJ-kItVS6hNqG7fYXBYpiPjqoALao_nFug_Q-8PWPrxPm7iM77F3eEKtkEOaWmC_n=w600-h450-p-k-no",
     ],
     tripSlugs: ["winter-spiti-valley-private-trip"],
+    source: "Google Maps",
+  },
+  {
+    id: "gr-30-sonu",
+    reviewerName: "Sonu",
+    profileImage:
+      "https://lh3.googleusercontent.com/a-/ALV-UjXCr5ymBNyo76kD6WdEglTXpV7wxD90WrTFNwPQiZmDBNpncZ-X=w36-h36-p-rp-mo-br100",
+    rating: 5,
+    relativeDate: "3 days ago",
+    reviewText:
+      "We booked our Himachal honeymoon package through India ontrip and everything turned out really well. The hotel stays were lovely, all the sightseeing locations were beautiful, and the cab was comfortable...we especially enjoyed spending peaceful time in the mountains. our drive cum captain bhiya was helpful whenever we needed assistance. A very nice experience for our first holiday together. surely recommend to everyone",
+    isLocalGuide: false,
+    contributions: "3 reviews",
+    photos: [],
+    tripSlugs: [],
     source: "Google Maps",
   },
   {
