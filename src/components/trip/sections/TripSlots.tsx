@@ -118,7 +118,7 @@ export function FinalCta() {
   }
 
   return (
-    <section className="mt-14 max-b640:mt-10 rounded-panel bg-deep p-9 max-b640:p-5">
+    <section className="mt-14 max-b640:mt-7 rounded-panel bg-deep p-9 max-b640:p-5">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 max-b640:gap-x-4 max-b640:gap-y-4">
         <div className="max-w-[560px]">
           <h2 className="font-display text-[30px] font-extrabold leading-[1.15] !text-white max-b640:text-[24px]">
@@ -166,7 +166,7 @@ export function TripEnquiry() {
   const formProps = useFormProps();
 
   return (
-    <section id="trip-enquiry" className="spy-section mt-14 max-b640:mt-10 max-w-[920px]">
+    <section id="trip-enquiry" className="spy-section mt-14 max-b640:mt-7 max-w-[920px]">
       <EnquiryForm {...formProps} variant="inline" uid={INLINE_FORM_UID} />
     </section>
   );

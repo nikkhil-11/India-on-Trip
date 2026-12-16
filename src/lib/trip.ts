@@ -2,6 +2,18 @@ import { formatPrice } from "./format";
 import { isoFromDayMonthYear } from "./date";
 import type { OccupancyId, Trip, TripBatch } from "@/types/trip";
 
+/**
+ * A trip's URL, e.g. "/kerala/explore-kerala-with-houseboat".
+ *
+ * Built from the trip's own destination section rather than written out at
+ * each call site, so the link, the canonical, the sitemap entry and the
+ * JSON-LD `url` can never drift apart — and a second destination needs no new
+ * copies of any of them.
+ */
+export function tripPath(trip: Trip): string {
+  return `${trip.destinationHref}/${trip.slug}`;
+}
+
 /** Human label for a departure, e.g. "[DD] Nov 2026 → [DD] Nov 2026". */
 export function batchLabel(batch: TripBatch): string {
   return `${batch.start} → ${batch.end}`;

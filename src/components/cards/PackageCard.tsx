@@ -2,6 +2,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import Icon from "@/components/ui/Icon";
 import PhotoSlot from "@/components/ui/PhotoSlot";
+import { formatPrice, routeEndpoints } from "@/lib/format";
 import type { PackageCardItem } from "@/types/package";
 
 /**
@@ -28,7 +29,7 @@ export default function PackageCard({
       )}
     >
       <Link href={item.href} className="flex h-full flex-col">
-        <div className="relative h-[208px] shrink-0 max-b640:h-[176px]">
+        <div className="relative h-[208px] shrink-0 max-b640:h-[160px]">
           <PhotoSlot src={item.image} alt={item.title} sizes={sizes} imgClassName="zoom-img" hideLabel />
 
           {/*
@@ -61,8 +62,55 @@ export default function PackageCard({
         </div>
 
         <div className="flex flex-1 flex-col p-5 max-b640:p-4">
-          <h3 className="font-display text-[19px] font-extrabold leading-[1.28] text-deep max-b640:text-[17px]">{item.title}</h3>
-          {item.meta ? <p className="mt-2 text-[14px] leading-[1.6] text-muted">{item.meta}</p> : null}
+          {/*
+            `min-h-[2.56em]` — two lines of this exact type (2 x the 1.28
+            leading), reserved whether the title uses them or not. Titles in a
+            row are rarely the same length: "Spiti Valley Winter Group Trip"
+            sits on one line while "Spiti Valley 4x4 Winter Self-Drive
+            Expedition" takes two, and without a floor the shorter card pulls
+            its route and price up by a whole line, so neither the "Round trip
+            from ..." row nor the amounts line up across the row. The em unit
+            keeps the reservation correct at the 640px breakpoint, where the
+            title drops to 17px.
+          */}
+          <h3 className="min-h-[2.56em] font-display text-[19px] font-extrabold leading-[1.28] text-deep max-b640:text-[17px]">{item.title}</h3>
+          {/*
+            Where the trip runs, and what it costs — paired on one row because
+            they are the two things someone compares across a grid, and reading
+            them together ("round trip from Delhi, from ₹17,999") is the whole
+            decision in one glance.
+
+            `justify-between` pushes the price to the right margin, so the
+            amounts stack down a shared edge and a row of cards can be scanned
+            as a price column. `items-end` keeps the route's baseline sitting
+            with the amount rather than with the smaller "From" above it. On a
+            narrow card the two sides wrap onto separate lines and each keeps
+            its own margin.
+
+            Only the start and end are shown. The stops in between are what the
+            trip page is for; these two are what a traveller books their own
+            flights and trains around.
+          */}
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-x-3 gap-y-1.5">
+            <span className="inline-flex min-w-0 items-center gap-1.5 text-[13.5px] leading-[1.5] text-muted">
+              <Icon name="route" size={15} strokeWidth={2} className="text-primary" />
+              <span className="min-w-0">{routeEndpoints(item.startPoint, item.endPoint)}</span>
+            </span>
+
+            {/*
+              "+ GST" is appended only when there is a real amount to qualify —
+              on a ₹[Price] placeholder it would be qualifying nothing.
+            */}
+            <span className="flex flex-wrap items-baseline justify-end gap-x-1.5 text-right">
+              <span className="text-[13px] font-semibold text-muted">From</span>
+              <span className="font-display text-[20px] font-extrabold leading-none text-primary max-b640:text-[18px]">
+                {formatPrice(item.priceFrom)}
+              </span>
+              <span className="text-[13px] leading-[1.5] text-muted">
+                {typeof item.priceFrom === "number" ? "per person + GST" : "per person"}
+              </span>
+            </span>
+          </div>
 
           {/*
             `mt-auto`, not a fixed `mt-5`. Grid rows stretch every card to the
@@ -71,7 +119,7 @@ export default function PackageCard({
             while its neighbours' sat at the bottom. Pushing the footer down
             lands them all on the same baseline whatever the copy above does.
           */}
-          <div className="mt-auto flex items-center justify-between gap-3 pt-6 max-b640:pt-4">
+          <div className="mt-auto flex items-center justify-between gap-3 pt-6 max-b640:pt-3">
             {item.type ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-3 py-1.5 text-[12.5px] font-bold text-primary">
                 {item.typeIcon ? <Icon name={item.typeIcon} size={15} strokeWidth={2} /> : null}

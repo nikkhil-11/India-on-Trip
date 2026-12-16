@@ -267,13 +267,30 @@ export default function Header() {
               })}
             </nav>
 
-            <div className="flex flex-wrap gap-x-5 gap-y-2 py-4">
+            {/*
+              One row at every width, never two.
+
+              The five labels measure 282px set at 13.5px and 251px at 12px.
+              Inside the 16px phone gutter that leaves 288px to play with on a
+              360px screen and 288px on a 320px one, so the row only fits below
+              420px once the type steps down to 12px — the floor the type scale
+              sets — and the fixed gap gives way to `justify-between`, which
+              hands whatever is left over to the four gaps rather than demanding
+              a width the screen has not got. Above 420px the labels are back at
+              13.5px with a 20px gap, which needs 362px and has at least 388px.
+
+              `flex-nowrap` and the per-link `whitespace-nowrap` are what hold
+              the line: without them "Contact Us" breaks across two rows before
+              the row itself does. A sixth link would not fit at 320px — the
+              budget above is the thing to re-measure if one is ever added.
+            */}
+            <div className="flex flex-nowrap items-center gap-x-5 py-4 max-b420:justify-between max-b420:gap-x-1.5">
               {utilityLinks.map((link) => (
                 <Link
                   key={link.label}
                   href={link.href}
                   onClick={closeMenu}
-                  className="text-[13.5px] font-medium text-muted"
+                  className="whitespace-nowrap text-[13.5px] font-medium text-muted max-b420:text-[12px]"
                 >
                   {link.label}
                 </Link>

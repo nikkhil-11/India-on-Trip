@@ -72,14 +72,52 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
     { name: "Chandigarh", note: "Expedition ends" },
   ],
 
+  /*
+    Photographs are openly licensed frames from Wikimedia Commons, chosen to
+    follow the itinerary place by place; each alt describes the photo that is
+    actually there. Source, author and licence for every file are listed in
+    `public/images/CREDITS.md`, and the CC BY / CC BY-SA terms need that
+    attribution to be reachable from the site.
+
+    The operator's own deck photographs that filled these slots until
+    2026-12-12 were unlinked by the owner (they showed another operator's
+    travellers and branding); replace any frame here with the operator's own
+    photography as it lands.
+
+    Commons holds no usable frame of a 4x4 convoy in Spiti snow, so the road
+    itself leads: snowbound hairpins, the Kinnaur snow, the river gorge, then
+    Chicham, Key, Tabo and the Shimla halt. Swap the first frame for a convoy
+    shot the moment one exists.
+  */
   gallery: [
-    { alt: "A convoy of 4x4 SUVs on a snow-covered Himalayan road" },
-    { alt: "Snow-clad Kalpa village below the Kinner Kailash range" },
-    { alt: "Nako village and its frozen lake in the Trans-Himalaya" },
-    { alt: "Tabo monastery under winter snow" },
-    { alt: "Key Monastery above the frozen Spiti river" },
-    { alt: "A 4x4 crossing Chicham bridge over the gorge above Kaza" },
-    { alt: "Black ice and snow on the road through Malling Nala" },
+    {
+      src: "/images/gallery/himachal-snow-hairpins.webp",
+      alt: "Hairpin bends climbing a snow-covered pass, the kind of road the expedition is driven on",
+    },
+    {
+      src: "/images/gallery/sangla-snow-forest.webp",
+      alt: "Fresh snow over forest and village in the Baspa valley, on the Kinnaur leg",
+    },
+    {
+      src: "/images/gallery/spiti-river-cliffs.webp",
+      alt: "The Spiti river running between snow-topped cliffs under a bright winter sky",
+    },
+    {
+      src: "/images/gallery/chicham-bridge-towers.webp",
+      alt: "The towers of Chicham bridge above the gorge near Kaza",
+    },
+    {
+      src: "/images/gallery/key-monastery-sunrise.webp",
+      alt: "Key Monastery on its ridge above the Spiti valley at sunrise",
+    },
+    {
+      src: "/images/gallery/tabo-monastery-chortens.webp",
+      alt: "The mud-brick chortens inside the walls of Tabo monastery",
+    },
+    {
+      src: "/images/gallery/shimla-snow-rooftops.webp",
+      alt: "Snow over the rooftops and deodar slopes of Shimla, the last halt before Chandigarh",
+    },
   ],
 
   facts: [
@@ -493,10 +531,11 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
 
   cancellationPolicy: {
     rows: [
-      { period: "[30+ days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[15–29 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[7–14 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[Less than 7 days or no-show — confirm]", refund: "[Placeholder]" },
+      { period: "45 days or more before departure", refund: "90% refunded" },
+      { period: "30 – 44 days before departure", refund: "75% refunded" },
+      { period: "15 – 29 days before departure", refund: "60% refunded" },
+      { period: "7 – 14 days before departure", refund: "40% refunded" },
+      { period: "Less than 7 days, or no-show", refund: "No refund" },
     ],
     link: "/cancellation-policy",
   },
@@ -556,29 +595,6 @@ export const winterSpitiValleySelfDriveExpedition: Trip = {
     },
   ],
 
-  reviews: [
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti 4x4 Expedition",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti 4x4 Expedition",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti 4x4 Expedition",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-  ],
 
   relatedTrips: spitiPackagesExcept([
     "Spiti Valley 4x4 Winter Self-Drive Expedition",

@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import clsx from "clsx";
 import Icon from "./Icon";
@@ -23,9 +26,11 @@ export type PhotoSlotProps = {
  * scrims, badges and overlay copy as siblings in normal flow — if this element
  * were `relative` it would consume the full height and push them out of view.
  *
- * While real photography is pending, a missing `src` renders a brand-tinted
- * layered-mountain illustration captioned with the alt text, so every layout
- * looks finished before the shoot lands.
+ * A missing `src` renders a brand-tinted layered-mountain illustration
+ * captioned with the alt text, so a slot without a photo still looks
+ * finished. The same art is the fallback when a photo fails to load (a
+ * renamed file, a bad deploy): the `<img>` would otherwise collapse to its
+ * alt text over a bare grey box, with the badges and scrims stacked on top.
  */
 export default function PhotoSlot({
   src,
@@ -36,7 +41,9 @@ export default function PhotoSlot({
   hideLabel = false,
   imgClassName,
 }: PhotoSlotProps) {
-  if (src) {
+  const [failed, setFailed] = useState(false);
+
+  if (src && !failed) {
     return (
       <div className={clsx("absolute inset-0 overflow-hidden bg-light", className)}>
         <Image
@@ -46,6 +53,7 @@ export default function PhotoSlot({
           sizes={sizes}
           priority={priority}
           className={clsx("object-cover", imgClassName)}
+          onError={() => setFailed(true)}
         />
       </div>
     );

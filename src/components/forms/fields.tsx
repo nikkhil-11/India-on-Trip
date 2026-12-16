@@ -16,10 +16,19 @@ import Icon, { type IconName } from "@/components/ui/Icon";
   desktop form keeps its 15px.
 */
 export const INPUT_CLASS =
-  "h-[50px] w-full rounded-btn border-[1.5px] border-field bg-white px-3.5 text-[15px] text-body outline-none transition-[border-color,box-shadow] focus:border-primary focus:shadow-ring aria-invalid:border-danger max-b640:text-[16px]";
+  "h-[50px] w-full rounded-btn border-[1.5px] border-field bg-white px-3.5 text-[15px] text-body outline-none transition-[border-color,box-shadow] focus:border-primary focus:shadow-ring aria-invalid:border-danger max-b640:h-[46px] max-b640:text-[16px]";
 
-/** The same class with the height released, for a <textarea>. */
-export const TEXTAREA_CLASS = clsx(INPUT_CLASS, "h-auto min-h-[104px] resize-y py-3 leading-[1.6]");
+/**
+ * The same class with the fixed heights taken out rather than overridden —
+ * a second `h-*` in the string only wins if Tailwind happens to emit it later,
+ * which is not something to rely on. Phones get a shorter box: 104px is five
+ * empty lines of a message nobody has typed yet, and the field grows as they
+ * do.
+ */
+export const TEXTAREA_CLASS = clsx(
+  INPUT_CLASS.replace("h-[50px] ", "").replace(" max-b640:h-[46px]", ""),
+  "h-auto min-h-[104px] resize-y py-3 leading-[1.6] max-b640:min-h-[84px]",
+);
 
 export function Field({
   label,
@@ -49,7 +58,7 @@ export function Field({
     <div className="min-w-0">
       <label
         htmlFor={htmlFor}
-        className="mb-1.5 flex items-center gap-1.5 text-[13px] font-bold text-deep"
+        className="mb-1.5 flex items-center gap-1.5 text-[13px] font-bold text-deep max-b640:mb-1"
       >
         <Icon name={icon} size={15} strokeWidth={2} className="text-primary" />
         {label}

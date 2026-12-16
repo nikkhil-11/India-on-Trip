@@ -63,8 +63,12 @@ export const packageOptionGroups: { label: string; options: string[] }[] = [
     ],
   },
   {
+    label: "Kerala",
+    options: ["Explore Kerala with Houseboat (4N / 5D)", "Kerala Tour"],
+  },
+  {
     label: "Domestic Trips",
-    options: ["Ladakh Tour", "Kerala Tour", "Rajasthan Tour", "Kashmir Tour"],
+    options: ["Ladakh Tour", "Rajasthan Tour", "Kashmir Tour"],
   },
   {
     label: "Other",

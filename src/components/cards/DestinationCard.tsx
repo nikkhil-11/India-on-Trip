@@ -35,7 +35,7 @@ export default function DestinationCard({
           </span>
         ) : null}
 
-        <div className={clsx("absolute inset-x-0 bottom-0", compact ? "p-4" : "p-5 max-b640:p-4")}>
+        <div className={clsx("absolute inset-x-0 bottom-0", compact ? "p-4" : "p-5 max-b640:p-3.5")}>
           <h3
             className={clsx(
               "font-display font-extrabold !text-white",
@@ -45,13 +45,13 @@ export default function DestinationCard({
             {item.title}
           </h3>
           {item.text ? (
-            <p className={clsx("mt-2 leading-[1.55] text-white/82", compact ? "text-[13px]" : "text-[14px]")}>
+            <p className={clsx("mt-2 leading-[1.55] text-white/82", compact ? "text-[13px]" : "text-[14px] max-b640:mt-1.5 max-b640:text-[13.5px]")}>
               {item.text}
             </p>
           ) : null}
 
           {compact ? null : (
-            <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-bold text-yellow">
+            <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-bold text-yellow max-b640:mt-2.5">
               Explore
               <span
                 aria-hidden="true"

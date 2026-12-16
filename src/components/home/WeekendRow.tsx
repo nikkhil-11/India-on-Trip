@@ -37,7 +37,7 @@ export default function WeekendRow({
 
         <div
           className={clsx(
-            "mt-10 grid gap-6 max-b760:grid-cols-1",
+            "mt-10 grid gap-6 max-b760:grid-cols-1 max-b640:mt-5 max-b640:gap-4",
             columns === 3 ? "grid-cols-3" : "grid-cols-2",
           )}
         >

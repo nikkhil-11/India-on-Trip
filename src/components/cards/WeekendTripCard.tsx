@@ -22,7 +22,7 @@ export default function WeekendTripCard({
       )}
     >
       <Link href={item.href} className="flex h-full flex-col">
-        <div className="relative h-[180px] shrink-0 max-b640:h-[156px]">
+        <div className="relative h-[180px] shrink-0 max-b640:h-[140px]">
           <PhotoSlot src={item.image} alt={item.title} sizes={sizes} imgClassName="zoom-img" hideLabel />
           <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-yellow px-2.5 py-1 text-[12px] font-bold text-deep">
             <Icon name="clock" size={14} strokeWidth={2} />
@@ -31,10 +31,10 @@ export default function WeekendTripCard({
         </div>
 
         <div className="flex flex-1 flex-col p-5 max-b640:p-4">
-          <h3 className="font-display text-[18px] font-extrabold leading-[1.3] text-deep">{item.title}</h3>
-          {item.meta ? <p className="mt-2 text-[14px] leading-[1.6] text-muted">{item.meta}</p> : null}
+          <h3 className="font-display text-[18px] font-extrabold leading-[1.3] text-deep max-b640:text-[17px]">{item.title}</h3>
+          {item.meta ? <p className="mt-2 text-[14px] leading-[1.6] text-muted max-b640:mt-1.5">{item.meta}</p> : null}
 
-          <div className="mt-4 flex items-center justify-between gap-3 pt-1">
+          <div className="mt-4 flex items-center justify-between gap-3 pt-1 max-b640:mt-3 max-b640:pt-0">
             <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary">
               <Icon name="users" size={16} strokeWidth={2} />
               Group trip

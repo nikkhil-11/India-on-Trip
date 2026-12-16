@@ -21,7 +21,7 @@ export default function ItinerarySection({ trip }: { trip: Trip }) {
   const hasPdf = Boolean(trip.itineraryPdf);
 
   return (
-    <section id="itinerary" className="spy-section mt-14 max-b640:mt-10">
+    <section id="itinerary" className="spy-section mt-14 max-b640:mt-7">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 max-b640:gap-x-4 max-b640:gap-y-3">
         <div>
           <h2 className="t-h2">Itinerary</h2>

@@ -56,14 +56,52 @@ export const winterSpitiValleyPrivateTrip: Trip = {
     { name: "Delhi / Chandigarh", note: "Drop" },
   ],
 
+  /*
+    Photographs are openly licensed frames from Wikimedia Commons, chosen to
+    follow the itinerary place by place; each alt describes the photo that is
+    actually there. Source, author and licence for every file are listed in
+    `public/images/CREDITS.md`, and the CC BY / CC BY-SA terms need that
+    attribution to be reachable from the site.
+
+    The operator's own deck photographs that filled these slots until
+    2026-12-12 were unlinked by the owner (they showed another operator's
+    travellers and branding); replace any frame here with the operator's own
+    photography as it lands.
+
+    Ordered along the route: Shimla/Narkanda, Sangla, Nako, the valley floor
+    before Kaza, Key, Chicham, Kalpa. The two Chicham and two Kalpa frames on
+    this trip and the group trip are different photographs of the same places,
+    so the related-trips row never shows the same frame twice.
+  */
   gallery: [
-    { alt: "Snow-covered road through Narkanda in winter" },
-    { alt: "Chitkul village and the Baspa river under snow" },
-    { alt: "Nako village and monastery in the Trans-Himalaya" },
-    { alt: "The frozen Spiti river seen from above Tabo" },
-    { alt: "Key Monastery on its hilltop in falling snow" },
-    { alt: "Chicham bridge spanning the gorge above Kaza" },
-    { alt: "Snow-covered Kalpa below the Kinner Kailash range" },
+    {
+      src: "/images/gallery/shimla-snow-sunset.webp",
+      alt: "Evening light on the snow-covered houses of Shimla, the first halt on the climb to Narkanda",
+    },
+    {
+      src: "/images/gallery/sangla-snow-forest.webp",
+      alt: "Fresh snow over the forest and village at Sangla, in the Baspa valley below Chitkul",
+    },
+    {
+      src: "/images/gallery/nako-village-lake.webp",
+      alt: "Nako village and its lake, high above the Spiti–Sutlej confluence",
+    },
+    {
+      src: "/images/gallery/spiti-village-winter.webp",
+      alt: "Khurik village under snow on the Spiti valley floor near Kaza",
+    },
+    {
+      src: "/images/gallery/key-monastery-fresh-snow.webp",
+      alt: "Key Monastery stacked on its hilltop after fresh snow",
+    },
+    {
+      src: "/images/gallery/chicham-bridge-gorge.webp",
+      alt: "Chicham bridge spanning the gorge above Kaza",
+    },
+    {
+      src: "/images/gallery/kalpa-winter-sunrise.webp",
+      alt: "Sunrise over the Kinner Kailash range from snow-covered Kalpa",
+    },
   ],
 
   facts: [
@@ -439,10 +477,11 @@ export const winterSpitiValleyPrivateTrip: Trip = {
 
   cancellationPolicy: {
     rows: [
-      { period: "[30+ days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[15–29 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[7–14 days before departure — confirm]", refund: "[Placeholder]" },
-      { period: "[Less than 7 days or no-show — confirm]", refund: "[Placeholder]" },
+      { period: "45 days or more before departure", refund: "90% refunded" },
+      { period: "30 – 44 days before departure", refund: "75% refunded" },
+      { period: "15 – 29 days before departure", refund: "60% refunded" },
+      { period: "7 – 14 days before departure", refund: "40% refunded" },
+      { period: "Less than 7 days, or no-show", refund: "No refund" },
     ],
     link: "/cancellation-policy",
   },
@@ -491,29 +530,6 @@ export const winterSpitiValleyPrivateTrip: Trip = {
     { q: "Is there an age limit?", a: "[Confirm.]" },
   ],
 
-  reviews: [
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti Valley",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti Valley",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-    {
-      name: "[Traveller Name]",
-      initials: "TN",
-      city: "[City]",
-      dest: "Winter Spiti Valley",
-      text: "[Sample review text — replace with a real traveller review. Nothing on this card is a genuine quote.]",
-    },
-  ],
 
   relatedTrips: spitiPackagesExcept(["Spiti Valley Winter Private Customized Trip", "Spiti Valley 4x4 Summer Self-Drive Expedition"]),
 

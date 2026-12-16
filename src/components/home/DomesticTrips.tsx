@@ -13,13 +13,13 @@ export default function DomesticTrips() {
           subtitle="Explore Incredible India Beyond the Himalayas."
         />
 
-        <div className={`mt-10 max-b640:mt-6 ${rowStyles.domestic.container}`}>
+        <div className={`mt-10 max-b640:mt-5 ${rowStyles.domestic.container}`}>
           {domesticDestinations.map((item) => (
             <DestinationCard
               key={item.title}
               item={item}
               className={rowStyles.domestic.item}
-              heightClassName="h-[440px]"
+              heightClassName="h-[440px] max-b640:h-[320px]"
               sizes="(max-width: 640px) 80vw, (max-width: 1024px) 48vw, 24vw"
             />
           ))}

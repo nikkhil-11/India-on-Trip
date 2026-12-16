@@ -1,12 +1,12 @@
 import Link from "next/link";
-import clsx from "clsx";
 import Icon from "@/components/ui/Icon";
 import Button from "@/components/ui/Button";
 import EmailText from "@/components/ui/EmailText";
 import PageBanner from "@/components/layout/PageBanner";
-import PolicyTable from "./PolicyTable";
+import ProseBlocks from "@/components/prose/ProseBlocks";
+import PolicyControls from "./PolicyControls";
 import { EMAIL, EMAIL_LABEL, PHONE, PHONE_LABEL, legalLinks } from "@/data/site";
-import type { LegalBlock, LegalDocument } from "@/types/legal";
+import type { LegalDocument } from "@/types/legal";
 
 /**
  * Renderer for the three policy pages.
@@ -38,7 +38,7 @@ export default function LegalDoc({ doc }: { doc: LegalDocument }) {
       />
 
       <div className="container-page section-y">
-        <div className="grid gap-12 max-b640:gap-8 b1100:grid-cols-[260px_minmax(0,1fr)] b1100:gap-14">
+        <div className="grid gap-12 max-b640:gap-5 b1100:grid-cols-[260px_minmax(0,1fr)] b1100:gap-14">
           {/* Contents, twice over. A nineteen-clause rail would push the
               policy itself most of a screen down a phone, so narrow screens
               get a collapsed <details> and wide ones the sticky rail. Only one
@@ -73,41 +73,80 @@ export default function LegalDoc({ doc }: { doc: LegalDocument }) {
           </div>
 
           <article className="min-w-0">
-            {doc.intro.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="max-w-[72ch] text-[16.5px] leading-[1.75] text-body max-b640:text-[15px]"
-              >
-                {paragraph}
-              </p>
-            ))}
+            {/* Preflight strips the default paragraph margin, so the gap
+                between consecutive intro paragraphs has to be put back here. */}
+            <div className="max-w-[72ch] space-y-4">
+              {doc.intro.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-[16.5px] leading-[1.75] text-body max-b640:text-[15px]"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
 
-            {doc.sections.map((section, index) => (
-              <section
-                key={section.id}
-                id={section.id}
-                className="mt-11 scroll-mt-[calc(var(--chrome-h)+24px)] max-b640:mt-8"
-              >
-                <h2 className="flex gap-3 font-display text-[22px] font-extrabold leading-[1.25] text-deep max-b640:gap-2.5 max-b640:text-[19px]">
-                  <span
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-btn bg-tint font-sans text-[14px] font-extrabold tabular-nums text-primary max-b640:h-7 max-b640:w-7 max-b640:text-[13px]"
-                    aria-hidden="true"
-                  >
-                    {index + 1}
-                  </span>
-                  <span className="pt-0.5">{section.title}</span>
-                </h2>
+            {/* Clauses are collapsed by default.
+                Read end to end these three documents run 13 to 19 phone
+                screens, which is most of a Terms page spent scrolling past
+                clauses that do not apply to you. Collapsed, the whole contract
+                is a list of its own headings — still every word of it, since
+                nothing here is dropped, just folded. The first clause is left
+                open so the page never opens on what looks like an empty page.
 
-                <div className="mt-4 max-w-[72ch] space-y-4 max-b640:mt-3">
-                  {section.blocks.map((block, blockIndex) => (
-                    <Block key={blockIndex} block={block} label={section.title} />
-                  ))}
-                </div>
-              </section>
-            ))}
+                Native <details>, not a scripted panel: it opens without
+                JavaScript, is keyboard operable and announced for free, and
+                Chrome expands it for find-in-page, which is how someone
+                looking for "refund" or "GST" actually reads a policy.
+                `PolicyControls` adds expand-all and opens a clause a contents
+                link points into. */}
+            <PolicyControls count={doc.sections.length} />
+
+            <div className="space-y-3 max-b640:space-y-2.5">
+              {doc.sections.map((section, index) => (
+                <details
+                  key={section.id}
+                  id={section.id}
+                  data-policy-section=""
+                  open={index === 0}
+                  className="group scroll-mt-[calc(var(--chrome-h)+24px)] overflow-hidden rounded-card border border-line bg-white"
+                >
+                  <summary className="flex cursor-pointer list-none items-center gap-3 p-4 max-b640:gap-2.5 max-b640:p-3.5 [&::-webkit-details-marker]:hidden">
+                    <span
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-btn bg-tint font-sans text-[14px] font-extrabold tabular-nums text-primary max-b640:h-7 max-b640:w-7 max-b640:text-[13px]"
+                      aria-hidden="true"
+                    >
+                      {index + 1}
+                    </span>
+
+                    <h2 className="min-w-0 flex-1 font-display text-[17px] font-extrabold leading-[1.35] text-deep max-b640:text-[15.5px]">
+                      {section.title}
+                    </h2>
+
+                    <span
+                      aria-hidden="true"
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-btn bg-light text-primary transition-colors group-open:bg-yellow group-open:text-deep max-b640:h-8 max-b640:w-8"
+                    >
+                      <Icon
+                        name="chevron"
+                        size={18}
+                        strokeWidth={2.4}
+                        className="transition-transform group-open:-rotate-180"
+                      />
+                    </span>
+                  </summary>
+
+                  <ProseBlocks
+                    blocks={section.blocks}
+                    label={section.title}
+                    className="max-w-[72ch] border-t border-line p-4 max-b640:p-3.5"
+                  />
+                </details>
+              ))}
+            </div>
 
             {/* Closing: who to contact about this document. */}
-            <section className="mt-12 rounded-panel border border-line bg-light p-7 max-b640:mt-9 max-b640:p-5">
+            <section className="mt-12 rounded-panel border border-line bg-light p-7 max-b640:mt-6 max-b640:p-5">
               <h2 className="font-display text-[20px] font-extrabold leading-[1.3] text-deep max-b640:text-[18px]">
                 {doc.closing.title}
               </h2>
@@ -150,7 +189,7 @@ export default function LegalDoc({ doc }: { doc: LegalDocument }) {
 
             {/* The other two policies, so a traveller reading one can reach
                 the rest without going back to the footer. */}
-            <nav aria-label="Other policies" className="mt-10 max-b640:mt-8">
+            <nav aria-label="Other policies" className="mt-10 max-b640:mt-6">
               <h2 className="font-display text-[13px] font-extrabold uppercase tracking-[0.1em] text-muted">
                 Other policies
               </h2>
@@ -204,136 +243,5 @@ function TocList({ sections }: { sections: LegalDocument["sections"] }) {
         </li>
       ))}
     </ol>
-  );
-}
-
-function Block({ block, label }: { block: LegalBlock; label: string }) {
-  switch (block.kind) {
-    case "text":
-      return (
-        <p className="text-[16.5px] leading-[1.75] text-body max-b640:text-[15px]">{block.text}</p>
-      );
-
-    case "list": {
-      const tone = block.tone ?? "bullet";
-
-      return (
-        <div>
-          {block.intro ? (
-            <p className="mb-3 text-[16.5px] leading-[1.75] text-body max-b640:text-[15px]">
-              {block.intro}
-            </p>
-          ) : null}
-          <ul className="space-y-2.5">
-            {block.items.map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
-                {tone === "bullet" ? (
-                  <span
-                    className="mt-[9px] h-[6px] w-[6px] shrink-0 rounded-full bg-primary"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Icon
-                    name={tone === "check" ? "checkcircle" : "cross"}
-                    size={18}
-                    className={clsx(
-                      "mt-[3px] shrink-0",
-                      tone === "check" ? "text-success" : "text-danger",
-                    )}
-                  />
-                )}
-                <span className="text-[15.5px] leading-[1.7] text-body max-b640:text-[14.5px]">
-                  {item}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      );
-    }
-
-    case "pairs":
-      return (
-        <div>
-          {block.intro ? (
-            <p className="mb-3 text-[16.5px] leading-[1.75] text-body max-b640:text-[15px]">
-              {block.intro}
-            </p>
-          ) : null}
-          <dl className="space-y-3">
-            {block.items.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-card border border-line bg-white p-4 shadow-card"
-              >
-                <dt className="font-display text-[14.5px] font-extrabold leading-[1.35] text-deep">
-                  {item.label}
-                </dt>
-                <dd className="mt-1.5 text-[14.5px] leading-[1.7] text-muted">{item.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      );
-
-    case "table":
-      return (
-        <div>
-          {block.intro ? (
-            <p className="text-[16.5px] leading-[1.75] text-body max-b640:text-[15px]">
-              {block.intro}
-            </p>
-          ) : null}
-          <PolicyTable
-            columns={block.columns}
-            rows={block.rows}
-            note={block.note}
-            label={label}
-          />
-        </div>
-      );
-
-    case "note":
-      return <Note tone={block.tone} text={block.text} />;
-  }
-}
-
-const noteStyles = {
-  info: {
-    wrapper: "border-line bg-light",
-    icon: "text-primary",
-    text: "text-body",
-    name: "info" as const,
-  },
-  warn: {
-    wrapper: "border-[#E8D9A6] bg-[#FFF8E6]",
-    icon: "text-[#7A5200]",
-    text: "text-[#5C4600]",
-    name: "alert" as const,
-  },
-  confirm: {
-    wrapper: "border-2 border-dashed border-[#E0C64B] bg-[#FFF8D6]",
-    icon: "text-[#7A5200]",
-    text: "text-[#5C4600]",
-    name: "alert" as const,
-  },
-};
-
-/**
- * The `confirm` variant deliberately matches the dashed-amber panel the
- * enquiry form and the sample batch tables use, so an unconfirmed figure looks
- * the same wherever it appears on the site instead of being mistaken for a
- * design flourish on this page alone.
- */
-function Note({ tone, text }: { tone: "info" | "warn" | "confirm"; text: string }) {
-  const style = noteStyles[tone];
-
-  return (
-    <div className={clsx("rounded-card border p-4", style.wrapper)}>
-      <p className={clsx("flex items-start gap-2.5 text-[14.5px] leading-[1.7]", style.text)}>
-        <Icon name={style.name} size={18} className={clsx("mt-[3px] shrink-0", style.icon)} />
-        <span>{text}</span>
-      </p>
-    </div>
   );
 }

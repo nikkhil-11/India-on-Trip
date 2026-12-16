@@ -46,7 +46,7 @@ export type WhatsAppMessageInput = {
 /** Builds the prefilled message, leaving out any line we have no value for. */
 export function buildWhatsAppMessage(input: WhatsAppMessageInput = {}): string {
   const lines = [
-    "Namaste IndiaOnTrip 🙏 I would love to plan a trip with you.",
+    "Hello IndiaOnTrip, I would love to plan a trip with you.",
     input.name && `Name: ${input.name}`,
     input.packageName && `Package: ${input.packageName}`,
     input.destination && `Destination: ${input.destination}`,
@@ -132,7 +132,7 @@ export function buildEnquiryWhatsAppMessage(input: EnquiryHandoffInput = {}): st
     .map(([label, value]) => `${label}: ${value}`);
 
   return [
-    "Namaste IndiaOnTrip 🙏",
+    "Hello IndiaOnTrip,",
     "",
     `${wish} Here are my details:`,
     "",

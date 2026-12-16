@@ -18,11 +18,11 @@ export default function Recognitions() {
           align="center"
         />
 
-        <ul className="mx-auto mt-12 grid max-w-[640px] grid-cols-2 gap-5 max-b640:mt-8 max-b640:gap-3">
+        <ul className="mx-auto mt-12 grid max-w-[640px] grid-cols-2 gap-5 max-b640:mt-6 max-b640:gap-3">
           {recognitions.map((item) => (
             <li
               key={item.title}
-              className="rounded-card border border-line bg-white p-5 text-center shadow-card max-b640:p-4"
+              className="rounded-card border border-line bg-white p-5 text-center shadow-card max-b640:p-3"
             >
               <span className="grid h-[72px] place-items-center max-b640:h-[60px]">
                 <Image
@@ -33,7 +33,7 @@ export default function Recognitions() {
                   className={`object-contain ${item.logoClass}`}
                 />
               </span>
-              <h3 className="mt-4 font-display text-[15px] font-extrabold leading-[1.35] text-deep">
+              <h3 className="mt-4 font-display text-[15px] font-extrabold leading-[1.35] text-deep max-b640:mt-2.5">
                 {item.title}
               </h3>
               <p className="mt-1.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-muted">

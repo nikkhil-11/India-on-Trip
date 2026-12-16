@@ -91,7 +91,10 @@ export default function Button(props: ButtonProps) {
   if (props.href !== undefined) {
     const { href, ...rest } = props;
     const anchorProps = stripCommon(rest) as React.AnchorHTMLAttributes<HTMLAnchorElement>;
-    const isExternal = /^(https?:|mailto:|tel:)/.test(href);
+    // `upi:` is here so the UPI intent link on the payments page leaves as a
+    // plain anchor for the OS to hand to a payment app, rather than going
+    // through next/link, which exists to route paths inside this site.
+    const isExternal = /^(https?:|mailto:|tel:|upi:)/.test(href);
 
     if (isExternal) {
       return (

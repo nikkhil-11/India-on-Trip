@@ -132,7 +132,6 @@ export type Trip = {
   };
   cancellationPolicy: { rows: { period: string; refund: string }[]; link: string };
   faqs: { q: string; a: string }[];
-  reviews: { name: string; initials: string; city: string; dest: string; text: string }[];
   relatedTrips: PackageCardItem[];
   cta: { heading: string; text: string };
   enquiryConfig: { packageName: string; sourcePage: string };

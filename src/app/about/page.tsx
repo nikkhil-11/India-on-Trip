@@ -29,7 +29,7 @@ export default function AboutPage() {
       <PageBanner
         current="About Us"
         tone="photo"
-        image="/images/hero/spiti-key-monastery-mist.svg"
+        image="/images/hero/spiti-key-monastery-mist.webp"
         imageAlt="Key Monastery above the Spiti river, seen through morning mist"
         eyebrow={aboutPage.eyebrow}
         title={aboutPage.title}
@@ -91,7 +91,7 @@ export default function AboutPage() {
             align="center"
           />
 
-          <ul className="mt-12 grid gap-5 max-b640:mt-8 max-b640:gap-3 b640:grid-cols-2 b1100:grid-cols-3">
+          <ul className="mt-12 grid gap-5 max-b640:mt-6 max-b640:gap-3 b640:grid-cols-2 b1100:grid-cols-3">
             {coreValues.map((value) => (
               <li
                 key={value.title}
@@ -115,7 +115,7 @@ export default function AboutPage() {
 
       {/* Our story, with the photo rail beside it. */}
       <section className="section-y">
-        <div className="container-page grid items-start gap-12 max-b640:gap-8 b1100:grid-cols-[minmax(0,1fr)_440px] b1100:gap-14">
+        <div className="container-page grid items-start gap-12 max-b640:gap-5 b1100:grid-cols-[minmax(0,1fr)_440px] b1100:gap-14">
           <div className="min-w-0">
             <p className="t-eyebrow">{story.eyebrow}</p>
             <h2 className="t-h2 mt-3 max-b640:mt-2">{story.title}</h2>
@@ -163,7 +163,7 @@ export default function AboutPage() {
           <div className="min-w-0 space-y-5 max-b640:space-y-3">
             <figure className="relative h-[280px] overflow-hidden rounded-panel shadow-card max-b640:h-[210px]">
               <PhotoSlot
-                src="/images/hero/spiti-4x4-convoy.svg"
+                src="/images/hero/spiti-4x4-convoy.webp"
                 alt="A convoy of 4x4 SUVs on the snow beside Chicham bridge in Spiti"
                 sizes="(max-width: 1100px) 100vw, 440px"
                 hideLabel
@@ -171,7 +171,7 @@ export default function AboutPage() {
             </figure>
             <figure className="relative h-[280px] overflow-hidden rounded-panel shadow-card max-b640:h-[210px]">
               <PhotoSlot
-                src="/images/hero/himachal-snow-village.svg"
+                src="/images/hero/himachal-snow-village.webp"
                 alt="Snow-covered wooden houses and deodar forest in a Himachal valley"
                 sizes="(max-width: 1100px) 100vw, 440px"
                 hideLabel
@@ -259,7 +259,7 @@ export default function AboutPage() {
       <Recognitions />
 
       {/* Closing CTA. */}
-      <section className="bg-deep py-16 max-b640:py-11">
+      <section className="bg-deep py-16 max-b640:py-7">
         <div className="container-page flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
           <div className="max-w-[640px]">
             <h2 className="t-h2 !text-white">{aboutCta.title}</h2>

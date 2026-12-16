@@ -56,8 +56,8 @@ export default function PageBanner({
       className={clsx(
         "relative bg-deep",
         photo
-          ? "h-[400px] max-b640:h-[330px]"
-          : "py-14 max-b640:py-9",
+          ? "h-[400px] max-b640:h-[270px]"
+          : "py-14 max-b640:py-7",
       )}
     >
       {photo ? (
@@ -79,7 +79,7 @@ export default function PageBanner({
           photo && "flex h-full flex-col justify-center",
         )}
       >
-        <nav aria-label="Breadcrumb" className="mb-5 max-b640:mb-4">
+        <nav aria-label="Breadcrumb" className="mb-5 max-b640:mb-3">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-white/70">
             <li>
               <Link href="/" className="transition-colors hover:text-yellow">
@@ -107,17 +107,17 @@ export default function PageBanner({
 
         {eyebrow ? <p className="t-eyebrow !text-yellow">{eyebrow}</p> : null}
 
-        <h1 className={clsx("t-h1 !text-white", eyebrow && "mt-3 max-b640:mt-2")}>{title}</h1>
+        <h1 className={clsx("t-h1 !text-white", eyebrow && "mt-3 max-b640:mt-1.5")}>{title}</h1>
 
         {lede ? (
-          <p className="mt-4 max-w-[680px] text-[17px] leading-[1.65] text-white/80 max-b640:mt-3 max-b640:text-[15px]">
+          <p className="mt-4 max-w-[680px] text-[17px] leading-[1.65] text-white/80 max-b640:mt-2.5 max-b640:text-[14.5px] max-b640:leading-[1.55]">
             {lede}
           </p>
         ) : null}
 
-        {meta ? <div className="mt-5 max-b640:mt-4">{meta}</div> : null}
+        {meta ? <div className="mt-5 max-b640:mt-3">{meta}</div> : null}
 
-        {children ? <div className="mt-7 max-b640:mt-5">{children}</div> : null}
+        {children ? <div className="mt-7 max-b640:mt-4">{children}</div> : null}
       </div>
     </section>
   );

@@ -91,7 +91,7 @@ export default function HeroSlider() {
 
   return (
     <section
-      className="relative h-[640px] overflow-hidden bg-deep max-b640:h-[600px]"
+      className="relative h-[640px] overflow-hidden bg-deep max-b640:h-[560px]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Featured trips"
@@ -118,7 +118,7 @@ export default function HeroSlider() {
           >
             {/*
               Not `100vw`. The hero's height is fixed while its width is not, so
-              `object-cover` scales the master to the 640px (600px on phones)
+              `object-cover` scales the master to the 640px (560px on phones)
               height first and the width it actually needs bottoms out around
               960 CSS px — it never follows the viewport down. Declaring 100vw
               had phones asking for a 640w file and upscaling it to cover.
@@ -133,19 +133,19 @@ export default function HeroSlider() {
             />
             <span className="scrim-lr absolute inset-0" aria-hidden="true" />
 
-            <div className="container-page relative flex h-full flex-col justify-center pb-28 max-b640:pb-24 max-b640:pt-6">
+            <div className="container-page relative flex h-full flex-col justify-center pb-28 max-b640:pb-20 max-b640:pt-5">
               <div className="max-w-[660px]">
                 <p className="inline-block rounded-full bg-yellow px-3.5 py-1.5 text-[12.5px] font-extrabold uppercase tracking-[0.1em] text-deep max-b640:text-[12px] max-b640:tracking-[0.06em]">
                   {slide.eyebrow}
                 </p>
 
-                <h1 className="t-display mt-5 !text-white max-b640:mt-3.5">{slide.title}</h1>
+                <h1 className="t-display mt-5 !text-white max-b640:mt-3">{slide.title}</h1>
 
-                <p className="mt-4 max-w-[560px] text-[17px] leading-[1.6] text-white/85 max-b640:mt-3 max-b640:text-[15px]">
+                <p className="mt-4 max-w-[560px] text-[17px] leading-[1.6] text-white/85 max-b640:mt-2.5 max-b640:text-[15px]">
                   {slide.text}
                 </p>
 
-                <ul className="mt-7 grid grid-cols-2 gap-2.5 max-b640:mt-5 b640:flex b640:flex-wrap">
+                <ul className="mt-7 grid grid-cols-2 gap-2.5 max-b640:mt-4 max-b640:gap-2 b640:flex b640:flex-wrap">
                   {slide.chips.map((chip) => (
                     <li
                       key={chip.label}
@@ -157,7 +157,7 @@ export default function HeroSlider() {
                   ))}
                 </ul>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3 max-b640:mt-6">
+                <div className="mt-8 flex flex-wrap items-center gap-3 max-b640:mt-5">
                   <Button href={slide.cta.href} variant="primary" size="xl">
                     {slide.cta.label}
                   </Button>
@@ -176,9 +176,18 @@ export default function HeroSlider() {
       })}
 
       {/* Controls */}
-      <div className="container-page pointer-events-none absolute inset-x-0 bottom-7">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="pointer-events-auto flex items-center gap-4">
+      <div className="container-page pointer-events-none absolute inset-x-0 bottom-7 max-b640:bottom-5">
+        {/*
+          `flex-wrap` is the desktop safety net. On a phone it was the bug: the
+          dots, the counter, the pause button and the two arrows add up to more
+          than 360px, so the arrows dropped to a second row, the strip grew to
+          ~108px tall and the slide's own CTA — centred against a bottom padding
+          sized for one row — sat underneath it. Below 640px every control is
+          sized to fit one row instead, each still clearing the 24x24 minimum
+          WCAG 2.5.8 asks of a target.
+        */}
+        <div className="flex flex-wrap items-center justify-between gap-4 max-b640:flex-nowrap max-b640:gap-2">
+          <div className="pointer-events-auto flex items-center gap-4 max-b640:gap-2">
             <ul className="flex items-center gap-2">
               {heroSlides.map((slide, slideIndex) => {
                 const active = slideIndex === index;
@@ -189,7 +198,7 @@ export default function HeroSlider() {
                       onClick={() => setIndex(slideIndex)}
                       aria-label={`Show slide ${slideIndex + 1}: ${slide.title}`}
                       aria-current={active ? "true" : undefined}
-                      className="grid h-11 min-w-11 place-items-center px-0.5"
+                      className="grid h-11 min-w-11 place-items-center px-0.5 max-b640:h-10 max-b640:w-6 max-b640:min-w-6 max-b640:px-0"
                     >
                       <span
                         className={clsx(
@@ -208,7 +217,7 @@ export default function HeroSlider() {
               autoplay it would interrupt a screen reader every 3 seconds.
             */}
             <p
-              className="font-display text-[14px] font-extrabold text-white/90"
+              className="font-display text-[14px] font-extrabold text-white/90 max-b640:whitespace-nowrap max-b640:text-[12.5px]"
               aria-live={autoplay ? "off" : "polite"}
             >
               {String(index + 1).padStart(2, "0")}{" "}
@@ -228,18 +237,18 @@ export default function HeroSlider() {
               type="button"
               onClick={() => setPaused((current) => !current)}
               aria-label={paused ? "Play automatic slide changes" : "Pause automatic slide changes"}
-              className="grid h-11 w-11 place-items-center rounded-full border border-white/35 bg-white/14 text-white backdrop-blur-[2px] transition-colors hover:bg-white/25 motion-reduce:hidden"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/35 bg-white/14 text-white backdrop-blur-[2px] transition-colors hover:bg-white/25 motion-reduce:hidden max-b640:h-9 max-b640:w-9"
             >
               <Icon name={paused ? "play" : "pause"} size={18} strokeWidth={2} />
             </button>
           </div>
 
-          <div className="pointer-events-auto flex items-center gap-2.5">
+          <div className="pointer-events-auto flex shrink-0 items-center gap-2.5 max-b640:gap-2">
             <button
               type="button"
               onClick={() => step(-1)}
               aria-label="Previous slide"
-              className="grid h-12 w-12 place-items-center rounded-full bg-white text-deep transition-colors hover:bg-light"
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-deep transition-colors hover:bg-light max-b640:h-10 max-b640:w-10"
             >
               <Icon name="left" size={20} strokeWidth={2} />
             </button>
@@ -247,7 +256,7 @@ export default function HeroSlider() {
               type="button"
               onClick={() => step(1)}
               aria-label="Next slide"
-              className="grid h-12 w-12 place-items-center rounded-full bg-yellow text-deep transition-colors hover:bg-[#F0C800]"
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-yellow text-deep transition-colors hover:bg-[#F0C800] max-b640:h-10 max-b640:w-10"
             >
               <Icon name="right" size={20} strokeWidth={2} />
             </button>

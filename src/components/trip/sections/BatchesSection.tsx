@@ -14,7 +14,7 @@ export default function BatchesSection() {
   const monthBatches = grouped[month] ?? [];
 
   return (
-    <section id="batches" className="spy-section mt-14 max-b640:mt-10">
+    <section id="batches" className="spy-section mt-14 max-b640:mt-7">
       {/* On phones the panel below carries its own "Batches Available" title,
           so this one is kept for structure and screen readers only. */}
       <h2 className="t-h2 max-b640:sr-only">Batches &amp; Pricing</h2>
