@@ -175,12 +175,70 @@ export function keralaPackagesExcept(titles: string[]): PackageCardItem[] {
   return keralaPackages.filter((item) => !titles.includes(item.title));
 }
 
+/**
+ * Himachal, for the `/himachal` section page and the related-trips row on a
+ * Himachal trip page. One written-up itinerary, the honeymoon package, plus
+ * the two open cards the homepage's Himachal row already offers; those two
+ * still route to the enquiry page until they have itineraries of their own.
+ *
+ * The honeymoon package is priced per couple, so its card says so instead of
+ * the default "per person + GST", whose GST claim the source PDF never makes.
+ */
+export const himachalPackages: (PackageCardItem & { slug: string })[] = [
+  {
+    slug: "shimla-manali-honeymoon-package",
+    title: "Shimla – Manali Romantic Honeymoon Package",
+    shortTitle: "Shimla – Manali Honeymoon",
+    season: "Year-Round",
+    type: "Honeymoon",
+    typeIcon: "heart",
+    badge: "5N / 6D",
+    /** Deluxe, Chandigarh to Chandigarh, per couple. */
+    priceFrom: 25999,
+    priceSuffix: "per couple",
+    startPoint: "Delhi / Chandigarh",
+    endPoint: "Delhi / Chandigarh",
+    href: tripHref("shimla-manali-honeymoon-package", "Shimla – Manali Honeymoon Package (5N / 6D)"),
+    /** Landscape crop of the operator deck's cover: a couple on a balcony over the valley. */
+    image: "/images/packages/shimla-manali-honeymoon-package.webp",
+  },
+  {
+    slug: "grand-himachal",
+    title: "Grand Himachal",
+    badge: "8N / 9D",
+    /** No trip data file yet. */
+    priceFrom: null,
+    startPoint: null,
+    endPoint: null,
+    href: enquiryHref("Grand Himachal"),
+    image: "/images/packages/himachal-grand-himachal.webp",
+  },
+  {
+    slug: "himachal-private-customized-trip",
+    title: "Himachal Private Customized Trip",
+    type: "Private",
+    typeIcon: "user",
+    badge: "Flexible Plans",
+    /** Quoted per enquiry; no published rate. */
+    priceFrom: null,
+    startPoint: null,
+    endPoint: null,
+    href: enquiryHref("Himachal Private Customized Trip"),
+    image: "/images/packages/himachal-private-customized.webp",
+  },
+];
+
+/** Related-trips row on a Himachal trip page: the Himachal line-up minus itself. */
+export function himachalPackagesExcept(titles: string[]): PackageCardItem[] {
+  return himachalPackages.filter((item) => !titles.includes(item.title));
+}
+
 export const himachalDestinations: DestinationItem[] = [
   {
     title: "Shimla – Manali",
     badge: "5N / 6D",
     text: "Colonial ridges, deodar forests and the Beas valley.",
-    href: enquiryHref("Shimla – Manali"),
+    href: tripHref("shimla-manali-honeymoon-package", "Shimla – Manali Honeymoon Package (5N / 6D)"),
     image: "/images/packages/himachal-shimla-manali.webp",
   },
   {

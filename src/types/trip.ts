@@ -82,6 +82,13 @@ export type Trip = {
     }[];
     gst: string;
     booking: string;
+    /**
+     * What one price buys, e.g. "per couple" on a honeymoon package. Defaults
+     * to "per person". The booking panel and sticky bar print it beside the
+     * price, and `tripFromPrice` only counts `privateRates` tables quoted in
+     * the same unit.
+     */
+    unit?: string;
     /** Optional line under the occupancy table, e.g. a separate festive tier. */
     note?: string;
   };

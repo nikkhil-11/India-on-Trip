@@ -125,7 +125,8 @@ export const googleReviews: GoogleReview[] = [
       "https://lh3.googleusercontent.com/grass-cs/AL4_8WhgHzzZGY776iJia6u_b1JXEzvqzIblKdkwKveGm_9jwHVu896kv5fxVmq4iwKDDk-qtiT0MXZFKVeFNe-O-hxu01s3hgSH9hOe6jom-dhF2MdR-BJ00MtZMvKvntIxR-X63alQ0fkAReY=w300-h225-p-k-no",
       "https://lh3.googleusercontent.com/grass-cs/AL4_8WhaFqm4YeMGGgtvxt0CgavRJYTS75arpRzZVnSikJIj4N8TvUkonkJz6Kkjz7eZSmOJtIZzr14QEjsg_KzrJkdMiA1zqdkxQmj14pOunq0OKHhsKVqV5HdBpJHcj-AXOmK-3kxSD2OK-fo=w300-h225-p-k-no",
     ],
-    tripSlugs: [],
+    /** Names the format outright: "a 5 Nights 6 Days Shimla-Manali tour", the package's own route and length. */
+    tripSlugs: ["shimla-manali-honeymoon-package"],
     source: "Google Maps",
   },
   {
@@ -576,7 +577,8 @@ export const googleReviews: GoogleReview[] = [
     isLocalGuide: false,
     contributions: "3 reviews",
     photos: [],
-    tripSlugs: [],
+    /** Names the format outright: "our Himachal honeymoon package". */
+    tripSlugs: ["shimla-manali-honeymoon-package"],
     source: "Google Maps",
   },
   {

@@ -47,7 +47,7 @@ export default function HimachalPackages() {
               <PanelArt />
             </div>
 
-            <Button href="#enquiry" variant="primary" size="lg" iconRight="arrow" full>
+            <Button href="/himachal" variant="primary" size="lg" iconRight="arrow" full>
               Explore Himachal
             </Button>
           </div>

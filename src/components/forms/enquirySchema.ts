@@ -40,7 +40,12 @@ export const packageOptionGroups: { label: string; options: string[] }[] = [
   },
   {
     label: "Himachal",
-    options: ["Shimla – Manali", "Grand Himachal", "Himachal Private Customized Trip"],
+    options: [
+      "Shimla – Manali Honeymoon Package (5N / 6D)",
+      "Shimla – Manali",
+      "Grand Himachal",
+      "Himachal Private Customized Trip",
+    ],
   },
   {
     label: "Weekend Group Trips (2N/3D)",

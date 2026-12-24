@@ -40,6 +40,13 @@ export type PackageCardItem = {
    */
   priceFrom?: number | null;
   /**
+   * Replaces the "per person + GST" line beside the price, for a trip that is
+   * not sold per head or whose GST treatment is unconfirmed — the honeymoon
+   * package reads "per couple". Must agree with the trip's `pricing.unit`;
+   * `trips/index.ts` checks that at build time.
+   */
+  priceSuffix?: string;
+  /**
    * Where the trip starts and ends — the two stops a traveller plans their own
    * travel around, which is why these two are on the card and the stops in
    * between are not.

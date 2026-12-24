@@ -39,7 +39,8 @@ export default function PrivateRates({ trip }: { trip: Trip }) {
               {table.rows.map((row) => (
                 <div key={row.label} className="flex items-baseline justify-between gap-4 px-5 py-3.5">
                   <dt className="text-[14.5px] font-semibold text-body">{row.label}</dt>
-                  <dd className="text-right">
+                  {/* The price and its unit stay on one line; the route label wraps instead. */}
+                  <dd className="shrink-0 whitespace-nowrap text-right">
                     <span className="font-display text-[18px] font-extrabold text-deep">
                       {formatPrice(row.price)}
                     </span>

@@ -1,7 +1,9 @@
 import type { Trip } from "@/types/trip";
 import { AVAILABLE_TRIP_SLUGS, tripBasePath } from "../trip-slugs";
-import { keralaPackages, spitiPackages } from "../packages";
+import { himachalPackages, keralaPackages, spitiPackages } from "../packages";
+import { priceUnit } from "@/lib/trip";
 import { exploreKeralaWithHouseboat } from "./explore-kerala-with-houseboat";
+import { shimlaManaliHoneymoonPackage } from "./shimla-manali-honeymoon-package";
 import { winterSpitiValleyGroupTrip } from "./winter-spiti-valley-group-trip";
 import { winterSpitiValleyPrivateTrip } from "./winter-spiti-valley-private-trip";
 import { winterSpitiValleySelfDriveExpedition } from "./winter-spiti-valley-self-drive-expedition";
@@ -17,6 +19,7 @@ export const trips: Trip[] = [
   winterSpitiValleySelfDriveExpedition,
   winterSpitiValleyPrivateTrip,
   exploreKeralaWithHouseboat,
+  shimlaManaliHoneymoonPackage,
 ];
 
 export const tripsBySlug: Record<string, Trip> = Object.fromEntries(
@@ -50,23 +53,25 @@ const misfiled = trips
   .map((trip) => `${trip.slug} (data says ${trip.destinationHref}, listed under ${tripBasePath(trip.slug)})`);
 
 /**
- * The lowest per-person rate a trip actually publishes.
+ * The lowest rate a trip actually publishes, in the trip's own price unit —
+ * per person by default, per couple on the honeymoon package.
  *
- * Occupancy rates plus any `privateRates` table quoted per person. Tables with
- * their own `unit` — the self-drive hire cars, at "per vehicle" — are skipped:
- * those buy a vehicle, not a place on the trip, and the cheapest of them is
- * lower than the entry fee, so counting them would advertise a price nobody
- * can actually join for.
+ * Occupancy rates plus any `privateRates` table quoted in that same unit.
+ * Tables in another unit — the self-drive hire cars, at "per vehicle" — are
+ * skipped: those buy a vehicle, not a place on the trip, and the cheapest of
+ * them is lower than the entry fee, so counting them would advertise a price
+ * nobody can actually join for.
  */
 export function tripFromPrice(trip: Trip): number | null {
-  const perPerson: number[] = [
+  const unit = priceUnit(trip);
+  const rates: number[] = [
     ...trip.pricing.occupancy.map((row) => row.price),
     ...(trip.privateRates?.tables ?? [])
-      .filter((table) => !table.unit || table.unit === "per person")
+      .filter((table) => (table.unit ?? "per person") === unit)
       .flatMap((table) => table.rows.map((row) => row.price)),
   ].filter((price): price is number => typeof price === "number");
 
-  return perPerson.length > 0 ? Math.min(...perPerson) : null;
+  return rates.length > 0 ? Math.min(...rates) : null;
 }
 
 /*
@@ -76,7 +81,7 @@ export function tripFromPrice(trip: Trip): number | null {
   trip file but not on its card is wrong information in front of a customer,
   which is the drift worth failing a build over.
 */
-const cardDrift = [...spitiPackages, ...keralaPackages]
+const cardDrift = [...spitiPackages, ...keralaPackages, ...himachalPackages]
   .flatMap((item) => {
     const trip = tripsBySlug[item.slug];
     if (!trip) return [];
@@ -84,10 +89,14 @@ const cardDrift = [...spitiPackages, ...keralaPackages]
     const price = tripFromPrice(trip);
     const start = trip.route[0] ?? null;
     const end = trip.route[trip.route.length - 1] ?? null;
+    // A per-couple trip on a card still reading "per person" would quote half the real figure per head.
+    const unit = priceUnit(trip);
+    const cardUnit = item.priceSuffix ?? "per person";
 
     return [
       price !== (item.priceFrom ?? null) &&
         `${item.slug} priceFrom (card ${item.priceFrom ?? "null"}, trip data ${price ?? "null"})`,
+      !cardUnit.startsWith(unit) && `${item.slug} price unit (card "${cardUnit}", trip data "${unit}")`,
       start !== (item.startPoint ?? null) &&
         `${item.slug} startPoint (card ${item.startPoint ?? "null"}, route starts ${start ?? "null"})`,
       end !== (item.endPoint ?? null) &&

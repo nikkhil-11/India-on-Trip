@@ -2,7 +2,7 @@
 
 import Icon from "@/components/ui/Icon";
 import { track } from "@/lib/track";
-import { batchLabel, findBatch, occupancyLabel, priceLabel } from "@/lib/trip";
+import { batchLabel, findBatch, occupancyLabel, priceLabel, priceUnit } from "@/lib/trip";
 import { whatsappEnabled, whatsappHrefOrFallback } from "@/lib/whatsapp";
 import type { OccupancyId, Trip } from "@/types/trip";
 
@@ -38,7 +38,8 @@ export default function StickyBookingBar({
       <div className="flex items-center justify-between gap-4 px-5 py-3 pb-[max(12px,env(safe-area-inset-bottom))] max-b640:gap-3 max-b640:px-4">
         <div className="min-w-0">
           <p className="font-display text-[17px] font-extrabold leading-none text-deep max-b640:text-[15.5px]">
-            From {price} <span className="text-[13px] font-semibold text-muted">/person</span>
+            From {price}{" "}
+            <span className="text-[13px] font-semibold text-muted">/{priceUnit(trip).replace(/^per\s+/, "")}</span>
           </p>
           <p className="mt-1.5 truncate text-[12.5px] text-muted">
             {batch ? batchLabel(batch) : "No departure selected"} · {occupancyLabel(trip, occupancy)}
