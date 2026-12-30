@@ -4,6 +4,7 @@ import { himachalPackages, keralaPackages, spitiPackages } from "../packages";
 import { priceUnit } from "@/lib/trip";
 import { exploreKeralaWithHouseboat } from "./explore-kerala-with-houseboat";
 import { shimlaManaliHoneymoonPackage } from "./shimla-manali-honeymoon-package";
+import { summerSpitiValleyGroupTrip } from "./summer-spiti-valley-group-trip";
 import { winterSpitiValleyGroupTrip } from "./winter-spiti-valley-group-trip";
 import { winterSpitiValleyPrivateTrip } from "./winter-spiti-valley-private-trip";
 import { winterSpitiValleySelfDriveExpedition } from "./winter-spiti-valley-self-drive-expedition";
@@ -18,6 +19,7 @@ export const trips: Trip[] = [
   winterSpitiValleyGroupTrip,
   winterSpitiValleySelfDriveExpedition,
   winterSpitiValleyPrivateTrip,
+  summerSpitiValleyGroupTrip,
   exploreKeralaWithHouseboat,
   shimlaManaliHoneymoonPackage,
 ];

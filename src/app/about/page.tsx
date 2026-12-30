@@ -6,8 +6,22 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import PageBanner from "@/components/layout/PageBanner";
 import WhyTravel from "@/components/home/WhyTravel";
 import Recognitions from "@/components/home/Recognitions";
-import { aboutCta, aboutPage, coreValues, expertise, missionVision, story } from "@/data/about";
-import { ADDRESS, EMAIL, EMAIL_LABEL, PHONE, PHONE_LABEL, site } from "@/data/site";
+import {
+  aboutCta,
+  aboutPage,
+  coreValues,
+  expertise,
+  missionVision,
+  story,
+} from "@/data/about";
+import {
+  ADDRESS,
+  EMAIL,
+  EMAIL_LABEL,
+  PHONE,
+  PHONE_LABEL,
+  site,
+} from "@/data/site";
 import EmailText from "@/components/ui/EmailText";
 
 export const metadata: Metadata = {
@@ -36,7 +50,12 @@ export default function AboutPage() {
         lede={aboutPage.lede}
       >
         <div className="flex flex-wrap gap-3">
-          <Button href="/spiti-valley" variant="primary" size="lg" iconRight="arrow">
+          <Button
+            href="/spiti-valley"
+            variant="primary"
+            size="lg"
+            iconRight="arrow"
+          >
             See Our Trips
           </Button>
           <Button href="/contact" variant="ghost" size="lg">
@@ -106,7 +125,9 @@ export default function AboutPage() {
                 <h3 className="mt-4 font-display text-[17px] font-extrabold leading-[1.3] text-deep">
                   {value.title}
                 </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.7] text-muted">{value.text}</p>
+                <p className="mt-2.5 text-[14.5px] leading-[1.7] text-muted">
+                  {value.text}
+                </p>
               </li>
             ))}
           </ul>
@@ -131,7 +152,7 @@ export default function AboutPage() {
               ))}
             </div>
 
-            <dl className="mt-9 grid gap-4 max-b640:mt-7 max-b640:gap-3 b520:grid-cols-2 b900:grid-cols-4">
+            <dl className="mt-9 grid gap-4 max-b640:mt-7 max-b640:gap-3 b520:grid-cols-2 ">
               {story.stats.map((stat) => (
                 <div
                   key={stat.label}
@@ -150,10 +171,10 @@ export default function AboutPage() {
             <p className="mt-4 flex items-start gap-2.5 rounded-card border-2 border-dashed border-[#E0C64B] bg-[#FFF8D6] p-4 text-[13.5px] leading-[1.65] text-[#5C4600]">
               <Icon name="alert" size={17} className="mt-0.5 shrink-0" />
               <span>
-                Three of the four figures above are bracketed on purpose. A traveller count and a
-                founding year are the easiest things on an About page to invent and the easiest to
-                check, so they wait on the owner rather than being filled in with something
-                plausible.
+                Three of the four figures above are bracketed on purpose. A
+                traveller count and a founding year are the easiest things on an
+                About page to invent and the easiest to check, so they wait on
+                the owner rather than being filled in with something plausible.
               </span>
             </p>
           </div>
@@ -184,11 +205,19 @@ export default function AboutPage() {
               </h3>
               <ul className="mt-4 space-y-3.5 text-[14.5px] leading-[1.6] text-body">
                 <li className="flex items-start gap-3">
-                  <Icon name="pin" size={18} className="mt-0.5 shrink-0 text-primary" />
+                  <Icon
+                    name="pin"
+                    size={18}
+                    className="mt-0.5 shrink-0 text-primary"
+                  />
                   <span>{ADDRESS}</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Icon name="phone" size={18} className="mt-0.5 shrink-0 text-primary" />
+                  <Icon
+                    name="phone"
+                    size={18}
+                    className="mt-0.5 shrink-0 text-primary"
+                  />
                   {PHONE ? (
                     <a
                       href={`tel:${PHONE.replace(/\s/g, "")}`}
@@ -201,7 +230,11 @@ export default function AboutPage() {
                   )}
                 </li>
                 <li className="flex items-start gap-3">
-                  <Icon name="mail" size={18} className="mt-0.5 shrink-0 text-primary" />
+                  <Icon
+                    name="mail"
+                    size={18}
+                    className="mt-0.5 shrink-0 text-primary"
+                  />
                   {EMAIL ? (
                     <a
                       href={`mailto:${EMAIL}`}
@@ -243,7 +276,9 @@ export default function AboutPage() {
                 <h3 className="mt-4 font-display text-[16.5px] font-extrabold leading-[1.3] text-deep">
                   {role.title}
                 </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.7] text-muted">{role.text}</p>
+                <p className="mt-2.5 text-[14.5px] leading-[1.7] text-muted">
+                  {role.text}
+                </p>
               </li>
             ))}
           </ul>
@@ -269,7 +304,12 @@ export default function AboutPage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <Button href="/contact#enquiry" variant="primary" size="lg" iconRight="arrow">
+            <Button
+              href="/contact#enquiry"
+              variant="primary"
+              size="lg"
+              iconRight="arrow"
+            >
               Send an Enquiry
             </Button>
             <Button href="/spiti-valley" variant="outlineLight" size="lg">

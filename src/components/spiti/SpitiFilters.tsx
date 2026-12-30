@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import clsx from "clsx";
 import Icon from "@/components/ui/Icon";
+import FilterChip from "@/components/ui/FilterChip";
 import PackageCard from "@/components/cards/PackageCard";
 import { spitiPackages } from "@/data/packages";
 import {
@@ -18,32 +18,6 @@ const TYPE_MATCH: Record<Exclude<TravelTypeFilter, "All">, string> = {
   "Self-Drive": "Self-Drive",
   Private: "Private",
 };
-
-function Chip({
-  label,
-  pressed,
-  onClick,
-}: {
-  label: string;
-  pressed: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={pressed}
-      className={clsx(
-        "inline-flex h-11 items-center rounded-full border px-4 text-[14px] font-bold transition-colors",
-        pressed
-          ? "border-primary bg-primary text-white"
-          : "border-field bg-white text-body hover:border-primary hover:text-primary",
-      )}
-    >
-      {label}
-    </button>
-  );
-}
 
 export default function SpitiFilters() {
   const [season, setSeason] = useState<SeasonFilter>("All");
@@ -77,7 +51,7 @@ export default function SpitiFilters() {
                 Season
               </span>
               {seasonFilters.map((option) => (
-                <Chip
+                <FilterChip
                   key={option}
                   label={option}
                   pressed={season === option}
@@ -92,7 +66,7 @@ export default function SpitiFilters() {
                 Travel type
               </span>
               {travelTypeFilters.map((option) => (
-                <Chip
+                <FilterChip
                   key={option}
                   label={option}
                   pressed={travelType === option}

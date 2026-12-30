@@ -30,6 +30,8 @@ import {
 import { isTestDeploy } from "@/lib/deployEnv";
 import { sendLeadToWeb3Forms, web3formsEnabled } from "@/lib/web3forms";
 import ThankYouModal from "@/components/forms/ThankYouModal";
+import EmailText from "@/components/ui/EmailText";
+import { EMAIL } from "@/data/site";
 
 export type EnquiryFormVariant = "sidebar" | "inline" | "page" | "modal" | "tab";
 
@@ -561,6 +563,19 @@ export default function EnquiryForm({
                 Send it on WhatsApp instead
               </a>
             ) : null}
+
+            {EMAIL ? (
+              <p className="mt-3 text-[13.5px] leading-[1.6] text-body">
+                Or email it to{" "}
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="font-semibold text-primary underline-offset-2 hover:underline"
+                >
+                  <EmailText email={EMAIL} />
+                </a>
+                .
+              </p>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -943,6 +958,18 @@ function SuccessPanel({
       </p>
       {leadId ? (
         <p className="mt-2 pl-7 text-[12px] text-muted">Reference: {leadId}</p>
+      ) : null}
+      {EMAIL ? (
+        <p className="mt-2 pl-7 text-[13px] leading-[1.6] text-muted">
+          Anything to add? Email{" "}
+          <a
+            href={`mailto:${EMAIL}`}
+            className="font-semibold text-primary underline-offset-2 hover:underline"
+          >
+            <EmailText email={EMAIL} />
+          </a>
+          {leadId ? " and quote your reference" : ""}.
+        </p>
       ) : null}
     </div>
   );
