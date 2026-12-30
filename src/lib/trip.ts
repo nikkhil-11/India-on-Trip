@@ -94,6 +94,11 @@ export function resolvePrice(trip: Trip, batchId: string | null, occupancy: Occu
   return trip.pricing.fromPrice;
 }
 
+/** What one quoted price buys: "per person" unless the trip says otherwise. */
+export function priceUnit(trip: Trip): string {
+  return trip.pricing.unit ?? "per person";
+}
+
 export function priceLabel(trip: Trip, batchId: string | null, occupancy: OccupancyId): string {
   return formatPrice(resolvePrice(trip, batchId, occupancy));
 }

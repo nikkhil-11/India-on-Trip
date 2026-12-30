@@ -107,7 +107,9 @@ export default function PackageCard({
                 {formatPrice(item.priceFrom)}
               </span>
               <span className="text-[13px] leading-[1.5] text-muted">
-                {typeof item.priceFrom === "number" ? "per person + GST" : "per person"}
+                {typeof item.priceFrom === "number"
+                  ? (item.priceSuffix ?? "per person + GST")
+                  : (item.priceSuffix ?? "per person")}
               </span>
             </span>
           </div>

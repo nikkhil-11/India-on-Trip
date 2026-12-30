@@ -24,10 +24,13 @@ export type ButtonSize = "sm" | "md" | "lg" | "xl";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-yellow text-deep hover:bg-[#F0C800] border border-transparent",
-  secondary: "bg-primary text-white hover:bg-[#064a9d] border border-transparent",
+  secondary:
+    "bg-primary text-white hover:bg-[#064a9d] border border-transparent",
   outline: "bg-white text-primary border border-primary hover:bg-tint",
-  outlineLight: "bg-transparent text-white border border-white/55 hover:bg-white/12",
-  ghost: "bg-white/14 text-white border border-white/45 hover:bg-white/24 backdrop-blur-[2px]",
+  outlineLight:
+    "bg-transparent text-white border border-white/55 hover:bg-white/12",
+  ghost:
+    "bg-white/14 text-white border border-white/45 hover:bg-white/24 backdrop-blur-[2px]",
   white: "bg-white text-deep border border-line hover:bg-light",
 };
 
@@ -60,7 +63,12 @@ type ButtonAsLink = CommonProps &
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
-function classes({ variant = "primary", size = "md", full, className }: CommonProps) {
+function classes({
+  variant = "primary",
+  size = "md",
+  full,
+  className,
+}: CommonProps) {
   return clsx(
     "inline-flex items-center justify-center gap-2 rounded-btn font-sans font-bold leading-none",
     "transition-colors duration-200 disabled:opacity-55",
@@ -76,7 +84,8 @@ function classes({ variant = "primary", size = "md", full, className }: CommonPr
  * link — internal paths and in-page anchors go through next/link.
  */
 export default function Button(props: ButtonProps) {
-  const { variant, size, iconLeft, iconRight, full, className, children } = props;
+  const { variant, size, iconLeft, iconRight, full, className, children } =
+    props;
   const cls = classes({ variant, size, full, className });
   const iconSize = size === "sm" ? 18 : 20;
 
@@ -90,7 +99,9 @@ export default function Button(props: ButtonProps) {
 
   if (props.href !== undefined) {
     const { href, ...rest } = props;
-    const anchorProps = stripCommon(rest) as React.AnchorHTMLAttributes<HTMLAnchorElement>;
+    const anchorProps = stripCommon(
+      rest,
+    ) as React.AnchorHTMLAttributes<HTMLAnchorElement>;
     // `upi:` is here so the UPI intent link on the payments page leaves as a
     // plain anchor for the OS to hand to a payment app, rather than going
     // through next/link, which exists to route paths inside this site.
@@ -101,7 +112,9 @@ export default function Button(props: ButtonProps) {
         <a
           href={href}
           className={cls}
-          {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          {...(href.startsWith("http")
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           {...anchorProps}
         >
           {inner}
@@ -116,7 +129,9 @@ export default function Button(props: ButtonProps) {
     );
   }
 
-  const buttonProps = stripCommon(props) as React.ButtonHTMLAttributes<HTMLButtonElement>;
+  const buttonProps = stripCommon(
+    props,
+  ) as React.ButtonHTMLAttributes<HTMLButtonElement>;
   return (
     <button type={props.type ?? "button"} className={cls} {...buttonProps}>
       {inner}
@@ -124,9 +139,20 @@ export default function Button(props: ButtonProps) {
   );
 }
 
-const OWN_PROPS = new Set(["variant", "size", "iconLeft", "iconRight", "full", "className", "children", "href"]);
+const OWN_PROPS = new Set([
+  "variant",
+  "size",
+  "iconLeft",
+  "iconRight",
+  "full",
+  "className",
+  "children",
+  "href",
+]);
 
 /** Keeps only the native DOM attributes so they can be spread onto the element. */
 function stripCommon(props: Record<string, unknown>) {
-  return Object.fromEntries(Object.entries(props).filter(([key]) => !OWN_PROPS.has(key)));
+  return Object.fromEntries(
+    Object.entries(props).filter(([key]) => !OWN_PROPS.has(key)),
+  );
 }

@@ -6,7 +6,7 @@ import Icon from "@/components/ui/Icon";
 import Select, { type SelectItem } from "@/components/ui/Select";
 import { formatPrice } from "@/lib/format";
 import { track } from "@/lib/track";
-import { batchLabel, findBatch, priceLabel } from "@/lib/trip";
+import { batchLabel, findBatch, priceLabel, priceUnit } from "@/lib/trip";
 import { whatsappEnabled, whatsappHrefOrFallback } from "@/lib/whatsapp";
 import { PHONE, PHONE_LABEL } from "@/data/site";
 import type { OccupancyId, Trip } from "@/types/trip";
@@ -82,7 +82,7 @@ export default function BookingPanel({
           <span className="text-[14px] text-white/60 line-through">{oldPrice}</span>
         ) : null}
       </p>
-      <p className="mt-1 text-[13px] text-white/70">per person</p>
+      <p className="mt-1 text-[13px] text-white/70">{priceUnit(trip)}</p>
 
       <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/14 px-3 py-1.5 text-[12.5px] font-bold text-yellow">
         <Icon name="tag" size={14} strokeWidth={2} />

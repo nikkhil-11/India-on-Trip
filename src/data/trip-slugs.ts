@@ -17,6 +17,7 @@ export const AVAILABLE_TRIPS = {
   "winter-spiti-valley-self-drive-expedition": "/spiti-valley",
   "winter-spiti-valley-private-trip": "/spiti-valley",
   "explore-kerala-with-houseboat": "/kerala",
+  "shimla-manali-honeymoon-package": "/himachal",
 } as const;
 
 export type AvailableTripSlug = keyof typeof AVAILABLE_TRIPS;

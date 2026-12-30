@@ -63,6 +63,14 @@ export const imageCredits: ImageCredit[] = [
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Alleppey_Backwaters_(15865677189).jpg",
   },
   {
+    file: "/images/gallery/beas-river-manali.webp",
+    title: "Beas River at Nehru Kund, Manali (2).jpg",
+    author: "In Transit",
+    license: "CC BY 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Beas_River_at_Nehru_Kund,_Manali_(2).jpg",
+  },
+  {
     file: "/images/gallery/chicham-bridge-gorge.webp",
     title: "Chicham Bridge East Spiti Jun18 D72 7453.jpg",
     author: "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but pl",
@@ -93,6 +101,14 @@ export const imageCredits: ImageCredit[] = [
     license: "CC BY-SA 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Kinnaur_344_(9527158279).jpg",
+  },
+  {
+    file: "/images/gallery/hadimba-devi-temple.webp",
+    title: "Hidimba Devi Temple, Dhungri Manali.jpg",
+    author: "Ganesh Mohan T",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Hidimba_Devi_Temple,_Dhungri_Manali.jpg",
   },
   {
     file: "/images/gallery/himachal-snow-hairpins.webp",
@@ -159,6 +175,14 @@ export const imageCredits: ImageCredit[] = [
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Sunset_with_Chinese_Fishing_Nets,_Fort_Kochi_1.jpg",
   },
   {
+    file: "/images/gallery/kufri-meadow.webp",
+    title: "Kufri Simla Himachal India (14).jpg",
+    author: "Shahnoor Habib Munmun",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Kufri_Simla_Himachal_India_(14).jpg",
+  },
+  {
     file: "/images/gallery/langza-buddha-walk.webp",
     title: "Budhha Statue from back in Langza spiti valley.jpg",
     author: "Sumita Roy Dutta",
@@ -191,6 +215,14 @@ export const imageCredits: ImageCredit[] = [
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Nako_Lake_and_Nako_Village,_Himachal_Pradesh.jpg",
   },
   {
+    file: "/images/gallery/old-manali-riverside.webp",
+    title: "Old manali.jpg",
+    author: "Nrr1729",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Old_manali.jpg",
+  },
+  {
     file: "/images/gallery/sangla-baspa-valley-snow.webp",
     title: "Baspa Valley at Sangla, Himachal Pradesh, India.jpg",
     author: "UnpetitproleX",
@@ -221,6 +253,14 @@ export const imageCredits: ImageCredit[] = [
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Shimla_skyline.jpg",
+  },
+  {
+    file: "/images/gallery/solang-valley-snow.webp",
+    title: "Solang valley under snow, 2015.jpg",
+    author: "Bleezebub",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Solang_valley_under_snow,_2015.jpg",
   },
   {
     file: "/images/gallery/spiti-river-cliffs.webp",

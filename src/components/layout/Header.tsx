@@ -12,12 +12,17 @@ import { whatsappEnabled, whatsappHrefOrFallback } from "@/lib/whatsapp";
 
 /** Stable DOM id for a nav section's mobile submenu. */
 function slugify(label: string) {
-  return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 }
 
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
+
   // Which mobile section has its product submenu expanded; one at a time so
   // the panel never becomes a wall of links.
   const [openSection, setOpenSection] = useState<string | null>(null);
@@ -41,6 +46,23 @@ export default function Header() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  // Scrolling the page closes the panel. The panel scrolls on its own
+  // (`overscroll-contain`), so scrolling through the menu itself never
+  // reaches the window and never trips this. A small allowance stops the
+  // jitter of a tap from counting as a scroll.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const openedAt = window.scrollY;
+
+    function onScroll() {
+      if (Math.abs(window.scrollY - openedAt) > 24) closeMenu();
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
+
   function closeMenu() {
     setMenuOpen(false);
     setOpenSection(null);
@@ -55,6 +77,51 @@ export default function Header() {
     track("whatsapp_click", { source_page: pathname, variant: "header" });
   }
 
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    function handleScroll() {
+      // Your mobile navigation uses the b960 breakpoint.
+      if (window.innerWidth >= 960) {
+        setHeaderVisible(true);
+        return;
+      }
+
+      const currentScrollY = window.scrollY;
+      const difference = currentScrollY - lastScrollY;
+
+      // Always show header near the top.
+      if (currentScrollY <= 50) {
+        setHeaderVisible(true);
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      // Ignore small movements to prevent flickering.
+      if (Math.abs(difference) < 8) return;
+
+      if (difference > 0) {
+        // Scrolling down.
+        if (!menuOpen) {
+          setHeaderVisible(false);
+        }
+      } else {
+        // Scrolling up.
+        setHeaderVisible(true);
+      }
+
+      lastScrollY = currentScrollY;
+    }
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [menuOpen]);
+
   return (
     <>
       {/* Utility bar — stays stuck above the nav for the whole scroll. Its
@@ -64,13 +131,18 @@ export default function Header() {
       <div className="sticky top-0 z-[60] h-[var(--utility-h)] bg-deep text-white">
         <div className="container-page flex h-full items-center justify-between gap-6 max-b640:gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
-            <p className="truncate text-[13.5px] text-white/90 max-b640:text-[12px]">{site.utilityMessage}</p>
+            <p className="truncate text-[13.5px] text-white/90 max-b640:text-[12px]">
+              {site.utilityMessage}
+            </p>
             <span className="hidden shrink-0 rounded-full bg-yellow px-3 py-1 text-[12.5px] font-bold text-deep b1000:inline-block">
               {site.promoChip}
             </span>
           </div>
 
-          <nav aria-label="Secondary" className="hidden shrink-0 items-center gap-5 b780:flex">
+          <nav
+            aria-label="Secondary"
+            className="hidden shrink-0 items-center gap-5 b780:flex"
+          >
             {utilityLinks.map((link) => (
               <Link
                 key={link.label}
@@ -84,11 +156,21 @@ export default function Header() {
         </div>
       </div>
 
-      <header className="sticky top-[var(--utility-h)] z-50 border-b border-line bg-white shadow-nav">
+      <header
+        className={clsx(
+          "sticky top-[var(--utility-h)] z-50 border-b border-line bg-white shadow-nav",
+          "transform transition-transform duration-300 ease-in-out",
+          headerVisible ? "translate-y-0" : "-translate-y-full",
+          "b960:translate-y-0",
+        )}
+      >
         <div className="container-page flex h-[var(--nav-h)] items-center justify-between gap-6 max-b640:gap-2">
           <Logo priority showTagline={false} height={58} />
 
-          <nav aria-label="Main" className="hidden items-center gap-1 b960:flex">
+          <nav
+            aria-label="Main"
+            className="hidden items-center gap-1 b960:flex"
+          >
             {navLinks.map((link, index) => {
               const active = isActive(link.href);
               const children = link.children ?? [];
@@ -117,7 +199,10 @@ export default function Header() {
                       />
                     ) : null}
                     {active ? (
-                      <span className="absolute inset-x-3 -bottom-[18px] h-[3px] rounded-full bg-yellow" aria-hidden="true" />
+                      <span
+                        className="absolute inset-x-3 -bottom-[18px] h-[3px] rounded-full bg-yellow"
+                        aria-hidden="true"
+                      />
                     ) : null}
                   </Link>
 
@@ -135,7 +220,9 @@ export default function Header() {
                       <div
                         className={clsx(
                           "rounded-card border border-line bg-white p-2 shadow-hover",
-                          wide ? "grid w-[620px] grid-cols-2 gap-x-1" : "w-[340px]",
+                          wide
+                            ? "grid w-[620px] grid-cols-2 gap-x-1"
+                            : "w-[340px]",
                         )}
                       >
                         {children.map((child) => (
@@ -146,7 +233,9 @@ export default function Header() {
                           >
                             <span>{child.label}</span>
                             {child.meta ? (
-                              <span className="shrink-0 text-[12.5px] font-medium text-muted">{child.meta}</span>
+                              <span className="shrink-0 text-[12.5px] font-medium text-muted">
+                                {child.meta}
+                              </span>
                             ) : null}
                           </Link>
                         ))}
@@ -162,7 +251,9 @@ export default function Header() {
             <a
               href={waHref}
               onClick={onWhatsAppClick}
-              {...(waHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              {...(waHref.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-btn bg-yellow px-3 font-sans text-[15px] font-bold text-deep transition-colors hover:bg-[#F0C800] b520:px-5"
             >
               <Icon name="whatsapp" size={19} strokeWidth={2} />
@@ -171,7 +262,10 @@ export default function Header() {
                   text where there is one. */}
               <span className="max-b520:sr-only">WhatsApp Us</span>
               {whatsappEnabled ? null : (
-                <span className="sr-only"> — number not configured yet, opens the enquiry form</span>
+                <span className="sr-only">
+                  {" "}
+                  — number not configured yet, opens the enquiry form
+                </span>
               )}
             </a>
 
@@ -184,17 +278,25 @@ export default function Header() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               className="grid h-11 w-11 place-items-center rounded-btn border border-line text-deep transition-colors hover:bg-light b960:hidden"
             >
-              <Icon name={menuOpen ? "close" : "menu"} size={22} strokeWidth={2} />
+              <Icon
+                name={menuOpen ? "close" : "menu"}
+                size={22}
+                strokeWidth={2}
+              />
             </button>
           </div>
         </div>
 
-        {/* Mobile panel */}
+        {/* Mobile panel. Absolutely placed under the bar so it overlays the
+            page rather than pushing it down: in flow, opening it grew the
+            sticky header and the browser's scroll anchoring jumped the page
+            by the panel's height. Its own height is capped to the screen, and
+            it scrolls inside itself. */}
         <div
           id="mobile-menu"
           ref={panelRef}
           hidden={!menuOpen}
-          className="border-t border-line bg-white b960:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--utility-h)-var(--nav-h))] overflow-y-auto overscroll-contain border-t border-line bg-white b960:hidden"
         >
           <div className="container-page py-3">
             <nav aria-label="Main (mobile)" className="flex flex-col">
@@ -216,14 +318,21 @@ export default function Header() {
                           active ? "text-deep" : "text-body",
                         )}
                       >
-                        {active ? <span className="h-5 w-[3px] rounded-full bg-yellow" aria-hidden="true" /> : null}
+                        {active ? (
+                          <span
+                            className="h-5 w-[3px] rounded-full bg-yellow"
+                            aria-hidden="true"
+                          />
+                        ) : null}
                         {link.label}
                       </Link>
 
                       {children.length > 0 ? (
                         <button
                           type="button"
-                          onClick={() => setOpenSection(expanded ? null : link.label)}
+                          onClick={() =>
+                            setOpenSection(expanded ? null : link.label)
+                          }
                           aria-expanded={expanded}
                           aria-controls={panelId}
                           className="grid h-12 w-12 shrink-0 place-items-center text-primary"
@@ -231,22 +340,36 @@ export default function Header() {
                           {/* The chevron alone has no accessible name, so the
                               control says which section it opens. */}
                           <span className="sr-only">
-                            {expanded ? `Hide packages under ${link.label}` : `Show packages under ${link.label}`}
+                            {expanded
+                              ? `Hide packages under ${link.label}`
+                              : `Show packages under ${link.label}`}
                           </span>
                           <Icon
                             name="chevron"
                             size={18}
-                            className={clsx("transition-transform duration-200", expanded && "rotate-180")}
+                            className={clsx(
+                              "transition-transform duration-200",
+                              expanded && "rotate-180",
+                            )}
                             aria-hidden="true"
                           />
                         </button>
                       ) : (
-                        <Icon name="right" size={18} className="mr-[13px] shrink-0 text-primary" aria-hidden="true" />
+                        <Icon
+                          name="right"
+                          size={18}
+                          className="mr-[13px] shrink-0 text-primary"
+                          aria-hidden="true"
+                        />
                       )}
                     </div>
 
                     {children.length > 0 ? (
-                      <div id={panelId} hidden={!expanded} className="pb-2 pl-2.5">
+                      <div
+                        id={panelId}
+                        hidden={!expanded}
+                        className="pb-2 pl-2.5"
+                      >
                         {children.map((child) => (
                           <Link
                             key={`${child.label}-${child.href}`}
@@ -256,7 +379,9 @@ export default function Header() {
                           >
                             <span>{child.label}</span>
                             {child.meta ? (
-                              <span className="shrink-0 text-[12.5px] text-muted/80">{child.meta}</span>
+                              <span className="shrink-0 text-[12.5px] text-muted/80">
+                                {child.meta}
+                              </span>
                             ) : null}
                           </Link>
                         ))}
@@ -300,7 +425,9 @@ export default function Header() {
             <a
               href={waHref}
               onClick={onWhatsAppClick}
-              {...(waHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              {...(waHref.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               className="mb-3 flex h-12 w-full items-center justify-center gap-2 rounded-btn bg-yellow font-sans text-[15px] font-bold text-deep"
             >
               <Icon name="whatsapp" size={19} strokeWidth={2} />
@@ -309,6 +436,18 @@ export default function Header() {
           </div>
         </div>
       </header>
+
+      {/* Tap-outside backdrop for the mobile panel. It sits outside <header>
+          because the header's transform would pin a fixed child to the
+          header instead of the viewport. Pointer-only: keyboard users close
+          with Escape or the ✕ button. */}
+      {menuOpen ? (
+        <div
+          aria-hidden="true"
+          onClick={closeMenu}
+          className="fixed inset-0 z-40 bg-deep/40 b960:hidden"
+        />
+      ) : null}
     </>
   );
 }

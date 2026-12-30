@@ -2,7 +2,7 @@ import type { BrandName } from "@/components/ui/BrandIcon";
 import type { IconName } from "@/components/ui/Icon";
 import {
   domesticDestinations,
-  himachalDestinations,
+  himachalPackages,
   keralaPackages,
   spitiPackages,
   weekendTrips2N3D,
@@ -66,8 +66,8 @@ export const navLinks: NavLink[] = [
   },
   {
     label: "Himachal",
-    href: "/#himachal-packages",
-    children: himachalDestinations.map((item) => ({
+    href: "/himachal",
+    children: himachalPackages.map((item) => ({
       label: item.title,
       href: item.href,
       meta: item.badge,
@@ -112,7 +112,7 @@ export const socialLinks: { label: string; icon: BrandName; href: string }[] = [
 ];
 
 export const footerDestinations: { label: string; href: string }[] = [
-  { label: "Himachal Packages", href: "/#himachal-packages" },
+  { label: "Himachal Packages", href: "/himachal" },
   { label: "Ladakh Tours", href: "/#domestic-trips" },
   { label: "Kerala Packages", href: "/kerala" },
   { label: "Rajasthan Tours", href: "/#domestic-trips" },
