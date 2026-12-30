@@ -16,6 +16,7 @@ export const AVAILABLE_TRIPS = {
   "winter-spiti-valley-group-trip": "/spiti-valley",
   "winter-spiti-valley-self-drive-expedition": "/spiti-valley",
   "winter-spiti-valley-private-trip": "/spiti-valley",
+  "summer-spiti-valley-group-trip": "/spiti-valley",
   "explore-kerala-with-houseboat": "/kerala",
   "shimla-manali-honeymoon-package": "/himachal",
 } as const;
@@ -26,7 +27,6 @@ export const AVAILABLE_TRIP_SLUGS = Object.keys(AVAILABLE_TRIPS) as AvailableTri
 
 /** Slugs planned but not yet written up; kept so the card copy stays stable. */
 export const PLANNED_TRIP_SLUGS = [
-  "summer-spiti-valley-group-trip",
   "summer-spiti-valley-self-drive-expedition",
   "summer-spiti-valley-private-trip",
 ] as const;

@@ -80,11 +80,11 @@ export const spitiPackages: (PackageCardItem & { slug: string })[] = [
     season: "Summer",
     type: "Group Trip",
     typeIcon: "users",
-    badge: "[Duration]",
-    /** No trip data file yet. */
-    priceFrom: null,
-    startPoint: null,
-    endPoint: null,
+    badge: "8N / 9D",
+    /** Delhi to Delhi, triple sharing. Joining at Shimla is ₹16,999 but starts elsewhere. */
+    priceFrom: 17999,
+    startPoint: "Delhi",
+    endPoint: "Delhi",
     href: tripHref("summer-spiti-valley-group-trip", "Spiti Valley Summer Group Trip"),
     image: "/images/packages/summer-spiti-valley-group-trip.webp",
   },

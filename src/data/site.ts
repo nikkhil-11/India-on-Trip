@@ -16,7 +16,7 @@ import {
  * somewhere else.
  */
 export const PHONE = process.env.NEXT_PUBLIC_PHONE || "+91 9988373814";
-export const EMAIL = process.env.NEXT_PUBLIC_EMAIL || "indiaontripofficial@gmail.com";
+export const EMAIL = process.env.NEXT_PUBLIC_EMAIL || "info@indiaontrip.com";
 export const ADDRESS = "SCO-103, Sector 119, SAS Nagar, Mohali, Punjab 160055, India";
 
 export const PHONE_LABEL = PHONE;
@@ -83,7 +83,7 @@ export const navLinks: NavLink[] = [
   },
   {
     label: "Weekend Group Trips",
-    href: "/#weekend-trips",
+    href: "/weekend-trips",
     children: [...weekendTrips2N3D, ...weekendTrips3N4D].map((item) => ({
       label: item.title,
       href: item.href,

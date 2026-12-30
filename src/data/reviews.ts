@@ -62,10 +62,10 @@ export type GoogleReview = {
    *    "Kerala holiday package". A review that is merely about Spiti, or that
    *    only praises the service, stays unassigned and appears on the homepage
    *    alone, where no package is implied.
-   * b. Drop a review whose details contradict the page. Every Spiti page here
-   *    sells a WINTER departure, and none of their itineraries reach
-   *    Chandratal because Kunzum Pass is shut in winter — so the two reviews
-   *    that describe Chandratal are summer trips and are left off.
+   * b. Drop a review whose details contradict the page. The winter Spiti
+   *    itineraries never reach Chandratal, because Kunzum Pass is shut in
+   *    winter, so a review that describes Chandratal goes on the summer
+   *    group trip only, never on a winter page.
    *
    * An empty array is normal and means "homepage only".
    */
@@ -248,7 +248,7 @@ export const googleReviews: GoogleReview[] = [
     photos: [
       "https://lh3.googleusercontent.com/grass-cs/AL4_8WhvKSE1Mo-LilcSe_cRGC5p8avcPqdo1ZjUyqwGiRW76U0iYfpmPhfOaV3QrWvs8sRlTdazgGL1_aPUlXa2PARDya_rGjlNcHWgI8HQ8mKgN-aDW2g3MmXohnm3khcSguHYRJmwk6m2XriA=w600-h450-p-k-no",
     ],
-    tripSlugs: ["winter-spiti-valley-group-trip"],
+    tripSlugs: ["winter-spiti-valley-group-trip", "summer-spiti-valley-group-trip"],
     source: "Google Maps",
   },
   {
@@ -413,7 +413,7 @@ export const googleReviews: GoogleReview[] = [
     isLocalGuide: true,
     contributions: "Local Guide · 14 reviews · 1 photo",
     photos: [],
-    tripSlugs: [],
+    tripSlugs: ["summer-spiti-valley-group-trip"],
     source: "Google Maps",
   },
   {
@@ -428,7 +428,7 @@ export const googleReviews: GoogleReview[] = [
     isLocalGuide: false,
     contributions: "6 reviews",
     photos: [],
-    tripSlugs: ["winter-spiti-valley-group-trip"],
+    tripSlugs: ["winter-spiti-valley-group-trip", "summer-spiti-valley-group-trip"],
     source: "Google Maps",
   },
   {

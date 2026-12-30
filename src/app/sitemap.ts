@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/spiti-valley`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${site.url}/kerala`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${site.url}/himachal`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${site.url}/weekend-trips`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${site.url}/blogs`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${site.url}/contact`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/about`, changeFrequency: "monthly", priority: 0.6 },

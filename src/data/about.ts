@@ -20,8 +20,7 @@ import {
 export const aboutPage = {
   eyebrow: "About IndiaOnTrip",
   title: "The mountains, planned by people who drive them",
-  lede:
-    "IndiaOnTrip runs group trips, 4x4 self-drive expeditions and private journeys through Spiti Valley, Himachal and the rest of India — from an office in Mohali, Punjab, a day's drive from the roads we sell.",
+  lede: "IndiaOnTrip runs group trips, 4x4 self-drive expeditions and private journeys through Spiti Valley, Himachal and the rest of India — from an office in Mohali, Punjab, a day's drive from the roads we sell.",
 } as const;
 
 /**
@@ -29,20 +28,23 @@ export const aboutPage = {
  * how big the company is, because the first is true today and the second is
  * not something we can state yet.
  */
-export const missionVision: { icon: IconName; label: string; title: string; text: string }[] = [
+export const missionVision: {
+  icon: IconName;
+  label: string;
+  title: string;
+  text: string;
+}[] = [
   {
     icon: "compass",
     label: "Our mission",
     title: "Trips you can judge before you pay for them",
-    text:
-      "Every itinerary we publish says where you sleep, how far you drive each day, which meals are covered and what is not included — before any money changes hands. A traveller who knows what the day looks like arrives ready for it, and that is most of what makes a high-altitude trip go well.",
+    text: "Every itinerary we publish says where you sleep, how far you drive each day, which meals are covered and what is not included — before any money changes hands. A traveller who knows what the day looks like arrives ready for it, and that is most of what makes a high-altitude trip go well.",
   },
   {
     icon: "mountain",
     label: "Our vision",
     title: "Himalayan travel that holds up in winter",
-    text:
-      "We want to be the operator people trust with the harder half of the year — frozen Spiti, snow-bound passes, roads that change with the weather. That means building routes around what is actually drivable in the season, not around what sells best in a brochure.",
+    text: "We want to be the operator people trust with the harder half of the year — frozen Spiti, snow-bound passes, roads that change with the weather. That means building routes around what is actually drivable in the season, not around what sells best in a brochure.",
   },
 ];
 
@@ -54,38 +56,32 @@ export const coreValues: { icon: IconName; title: string; text: string }[] = [
   {
     icon: "route",
     title: "We travel the routes we sell",
-    text:
-      "Our Spiti itineraries are built from the roads, stays and fuel stops we use ourselves — including the stretches where there is no fuel for 200 km.",
+    text: "Our Spiti itineraries are built from the roads, stays and fuel stops we use ourselves — including the stretches where there is no fuel for 200 km.",
   },
   {
     icon: "shield",
     title: "Altitude taken seriously",
-    text:
-      "Acclimatisation is planned into the day order rather than left to luck, and a trip captain travels with every group departure.",
+    text: "Acclimatisation is planned into the day order rather than left to luck, and a trip captain travels with every group departure.",
   },
   {
     icon: "tag",
     title: "Costs stated upfront",
-    text:
-      "Inclusions, exclusions and what the quoted price covers are published on each trip page. No price is confirmed to you in conversation and then revised at booking.",
+    text: "Inclusions, exclusions and what the quoted price covers are published on each trip page. No price is confirmed to you in conversation and then revised at booking.",
   },
   {
     icon: "sliders",
     title: "Plans that bend to the group",
-    text:
-      "Dates, pace, stays and vehicle can all be adjusted on a private trip. If a fixed departure does not suit you, we will quote the same route privately.",
+    text: "Dates, pace, stays and vehicle can all be adjusted on a private trip. If a fixed departure does not suit you, we will quote the same route privately.",
   },
   {
     icon: "leaf",
     title: "Light footprint in small villages",
-    text:
-      "Spiti's villages are tiny and their water comes from glacier melt. We keep groups small, carry waste back out, and stay with local homestays and hotels where we can.",
+    text: "Spiti's villages are tiny and their water comes from glacier melt. We keep groups small, carry waste back out, and stay with local homestays and hotels where we can.",
   },
   {
     icon: "headset",
     title: "Reachable while you are out there",
-    text:
-      "Enquiries come to a person, not a ticket queue, and the same team is on the phone while your trip is running.",
+    text: "Enquiries come to a person, not a ticket queue, and the same team is on the phone while your trip is running.",
   },
 ];
 
@@ -98,12 +94,12 @@ export const coreValues: { icon: IconName; title: string; text: string }[] = [
  * Counted from the card data rather than typed, so the one real number on the
  * page cannot drift out of step with the packages actually listed.
  */
-const TRIPS_ON_SALE =
-  spitiPackages.length +
-  himachalDestinations.length +
-  weekendTrips2N3D.length +
-  weekendTrips3N4D.length +
-  domesticDestinations.length;
+// const TRIPS_ON_SALE =
+//   spitiPackages.length +
+//   himachalDestinations.length +
+//   weekendTrips2N3D.length +
+//   weekendTrips3N4D.length +
+//   domesticDestinations.length;
 
 export const story = {
   eyebrow: "Our story",
@@ -119,10 +115,10 @@ export const story = {
    * fiction on a travel site, and it is checkable.
    */
   stats: [
-    { label: "Operating since", value: "[Year — confirm]" },
-    { label: "Travellers hosted", value: "[Confirm]" },
-    { label: "Departures run", value: "[Confirm]" },
-    { label: "Trips on sale today", value: `${TRIPS_ON_SALE}` },
+    { label: "Operating since", value: "2024" },
+    { label: "Travellers hosted", value: "500+" },
+    // { label: "Departures run", value: "[Confirm]" },
+    // { label: "Trips on sale today", value: `${TRIPS_ON_SALE}` },
   ],
 } as const;
 
@@ -135,26 +131,22 @@ export const expertise: { icon: IconName; title: string; text: string }[] = [
   {
     icon: "chat",
     title: "The travel desk",
-    text:
-      "Answers your enquiry, builds the quote, and stays your contact until you leave. One person per booking rather than whoever picks up.",
+    text: "Answers your enquiry, builds the quote, and stays your contact until you leave. One person per booking rather than whoever picks up.",
   },
   {
     icon: "flag",
     title: "Trip captains",
-    text:
-      "Travel with each group departure — route calls, stay check-ins, timings and the day's briefing. Included in the group trip cost.",
+    text: "Travel with each group departure — route calls, stay check-ins, timings and the day's briefing. Included in the group trip cost.",
   },
   {
     icon: "car",
     title: "Drivers and lead vehicles",
-    text:
-      "Hill-experienced drivers on group trips; on self-drive expeditions an expedition lead vehicle runs with the convoy and carries recovery support.",
+    text: "Hill-experienced drivers on group trips; on self-drive expeditions an expedition lead vehicle runs with the convoy and carries recovery support.",
   },
   {
     icon: "store",
     title: "On-ground partners",
-    text:
-      "Hotels, homestays and local operators we use repeatedly in Spiti, Kinnaur and Lahaul, so a late arrival or a changed route is a phone call rather than a problem.",
+    text: "Hotels, homestays and local operators we use repeatedly in Spiti, Kinnaur and Lahaul, so a late arrival or a changed route is a phone call rather than a problem.",
   },
 ];
 
@@ -164,6 +156,5 @@ export const expertise: { icon: IconName; title: string; text: string }[] = [
  */
 export const aboutCta = {
   title: "Tell us where you want to go",
-  text:
-    "Send us your dates and group size. You will get a plan, what it includes and what it costs — and nothing is confirmed until you say so.",
+  text: "Send us your dates and group size. You will get a plan, what it includes and what it costs — and nothing is confirmed until you say so.",
 } as const;
